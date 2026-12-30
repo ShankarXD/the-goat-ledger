@@ -1,6 +1,6 @@
 """One-time connect for The GOAT Ledger. You copy two keys, this puts them into GitHub's secret store. Nothing is shown on screen or saved on this Mac."""
 import getpass,json,subprocess,sys,time,urllib.parse
-R='ShankarXD/goat-ledger';NAME='The GOAT Ledger';A='https://graph.facebook.com/v25.0'
+R='ShankarXD/the-goat-ledger';NAME='The GOAT Ledger';A='https://graph.facebook.com/v25.0'
 MUST={'pages_show_list','pages_read_engagement','pages_manage_posts'}
 MORE={'instagram_basic','instagram_content_publish','instagram_manage_insights','read_insights','business_management'}
 def api(p,**d):

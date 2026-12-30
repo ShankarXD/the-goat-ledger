@@ -122,6 +122,7 @@ def prepare(dry=False,topic=None):
             for f in os.listdir('out'):
                 if f.startswith(i+'.'): os.remove('out/'+f)
             do([sys.executable,'topics.py','make',x['t'],i],600,ENTRY_NO=str(S['no']+1));do([sys.executable,'say.py',i],1500)
+            if json.load(open(f'out/{i}.json')).get('voiced')=='none': raise RuntimeError('no voice was recorded')
             J=json.load(open(f'out/{i}.json'));a,b=CFG['seconds'];c=J['caption']
             if not a<=J['dur']<=b: raise RuntimeError(f"{J['dur']:.1f} s long")
             if not(c['title'] and c['text'] and len(c['tags'].split())<=5 and os.path.exists(f'out/{i}.wav')): raise RuntimeError('caption or sound missing')
