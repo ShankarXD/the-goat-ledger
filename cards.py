@@ -73,11 +73,9 @@ TAG=lambda s:'#'+re.sub(r'[^A-Za-z0-9]','',__import__('unicodedata').normalize('
 SPT=dict(soccer=['#soccer','#football'],nba=['#nba','#basketball'],nfl=['#nfl','#americanfootball'],boxing=['#boxing','#boxinghistory'],tennis=['#tennis','#grandslam'])
 def tags(ks,sp,x=()): return ([*x]+[TAG(sn(k)) if k in P.P or k in U.P else '#'+re.sub(r'\W','',re.sub('^the ','',clname(k))) for k in ks[:2]]+SPT[sp]+['#sportshistory','#goat'])[:5]
 SRC='Numbers: Wikipedia.'
-ACT=dict(f=['celebrate:1.4','point:.8','juggle:.5','celebrate:.8','dribble:.3','hips:1'],m=['juggle:.5','point:.8','cross:1','hips:1','celebrate:1.4'],d=['cross:1','hips:1','point:.8','celebrate:1.4'],g=['cross:1','hips:1','celebrate:1.4'])
 def act(k,t,calm=0):
-    L=['cross:1','hips:1','stand:.4'] if calm or not IN(k) else ACT[P.P[k][12]]
-    if not IN(k) and not calm: L=['celebrate:1.4','cross:1','hips:1','point:.8']
-    a,b=pick(L,t+k).split(':');return Q(act=a,t=float(b))
+    """poses that look good cut off at the knee; calm ones where the arms must stay close"""
+    a,b=pick(['cross:1','hips:1','stand:.4'] if calm==1 else ['celebrate:1.4','point:.8','cross:1','hips:1'],t+k).split(':');return Q(act=a,t=float(b))
 one=lambda l,v:l if v!=1 else re.sub(r'(CUP|TITLE|BOWL|LEAGUE|SHIELD|FINAL|MVP|SEASON|MEDAL|GOLD|AWARD|CHAMPIONSHIP|GRAND SLAM|D’OR|WIMBLEDON|OPEN)S\b',r'\1',l)
 def pl_n(t):
     _,k,s=t.split(':');q=stats(k);v=q[s];f=ST[sport(k)][s][2];a=against(k,s,t)
@@ -260,8 +258,8 @@ def pl_t(t):
     if len(R)<5 or not R[-1][1]: raise ValueError('list too short')
     more=[x for x in L[5:] if x[1]==R[-1][1]];sub=(sub+'. ' if sub and more else sub)+(f'{len(more)} more with {val(R[-1][1],fm)}.' if more and len(L)<14 else 'Others have as many as number five.' if more else '')
     k=R[0][3];who=k if k in P.P or k in U.P else None;cloth=all(x[2] for x in R);lay=pick((['ribbons','ribbons'] if cloth else [])+['stack','stack','table'],t)
-    rs=[[x[0],val(x[1],fm)]+([float(x[1]),x[2]] if lay=='ribbons' else []) for x in R];a=act(who,t) if who else {}
-    return [Q(lay=lay,head=head,sub=sub,rows=rs,who=[look(who)] if who else [],prop={'nba':'basketball','nfl':'gridball','tennis':'racket','boxing':'glove'}.get(sp,'cup') if not who else None,**a)],post(head+(f' ({sub.split(",")[0].split(".")[0].lower()})' if re.match('(Wom|M)en',sub) else ''),f'{head}.\n\n'+'\n'.join(f'{j+1}. {cap(nameof(x))} {val(x[1],fm)}' for j,x in enumerate(R))+('' if not own else '\n\nOur choice of five, ranked by one number.')+f'\n\n{"Which name surprised you?" if not own else "Who is missing from this page?"}\n\n{SRC}',tags([x[3] for x in R if x[3]],sp))
+    rs=[[x[0],val(x[1],fm)]+([float(x[1]),x[2]] if lay=='ribbons' else []) for x in R];a=act(who,t,1) if who else {}
+    return [Q(lay=lay,head=head,sub=sub,rows=rs,who=[look(who)] if who else [],prop={'nba':'basketball','nfl':'gridball'}.get(sp,'cup') if not who else None,**a)],post(head+(f' ({sub.split(",")[0].split(".")[0].lower()})' if re.match('(Wom|M)en',sub) else ''),f'{head}.\n\n'+'\n'.join(f'{j+1}. {cap(nameof(x))} {val(x[1],fm)}' for j,x in enumerate(R))+('' if not own else '\n\nOur choice of five, ranked by one number.')+f'\n\n{"Which name surprised you?" if not own else "Who is missing from this page?"}\n\n{SRC}',tags([x[3] for x in R if x[3]],sp))
 def pl_r(t):
     i=t.split(':')[1];head,sub,f,sp,fm=lists()[i];L=sorted([x for x in f() if x[1]],key=lambda x:-x[1]);a,b=L[0],L[1]
     if not GOODR(i) or a[1]<b[1]*1.08 or not head.startswith('Most '): raise ValueError('no lonely record')
@@ -304,7 +302,7 @@ def facts(k,q):
         if q.get('ti') and q['ti']>=60: o['many']=(f'{int(q["ti"])} singles titles.',f'{f}, {q["gs"]} of them at Grand Slams.')
     return o
 def pl_f(t):
-    _,k,x=t.split(':');a,b=facts(k,stats(k))[x];return [Q(lay='fact',v=seed(t)%2,who=[look(k)],head=a,line=b,**act(k,t))],post(a if sn(k) in a else f'{sn(k)}: {a}',f'{a} {b}\n\n{pick(["What do you remember first?","Did you know that?","Who comes close today?"],t)}\n\n{SRC}',tags([k],sport(k)))
+    _,k,x=t.split(':');a,b=facts(k,stats(k))[x];return [Q(lay='fact',v=seed(t)%2,who=[look(k)],head=a,line=b,**act(k,t,1+seed(t)%2))],post(a if sn(k) in a else f'{sn(k)}: {a}',f'{a} {b}\n\n{pick(["What do you remember first?","Did you know that?","Who comes close today?"],t)}\n\n{SRC}',tags([k],sport(k)))
 # ---------- on this day: finals and birthdays. Dates are kept here for planning, everything else is read live and the date must agree
 MO='January February March April May June July August September October November December'.split()
 YR=lambda s:[tuple(x.split(':')) for x in s.split()]
@@ -340,13 +338,13 @@ def match(w):
 OLD={'West Germany':'Germany','Milan':'AC Milan','Oakland Raiders':'Las Vegas Raiders','Los Angeles Raiders':'Las Vegas Raiders','St. Louis Rams':'Los Angeles Rams','Washington Redskins':'Washington Commanders','China PR':'China'}
 def team(n):
     """name for a sentence, kit"""
-    m=OLD.get(n,n);k=next((k for D in(C.C,C.N,C.F) for k,r in D.items() if m in(r[2],r[3],r[2].replace('the ',''))),None);s={'Washington Redskins':'Washington','China PR':'China'}.get(n,n)
+    m=OLD.get(n,n);k=next((k for D in(C.C,C.N,C.F) for k,r in D.items() if m in(r[2],r[3],r[2].replace('the ',''))),None);s={'Washington Redskins':'Washington','China PR':'China','Milan':'AC Milan'}.get(n,n)
     return s,C.look(k)['kit'] if k else None,k
 def pl_o(t):
     if t.startswith('o:b:'):
         k=t.split(':')[2];q=stats(k);y,m,d=q['born'];b=best(k)
         if (m,d)!=tuple((off(k).get('born') or [0,m,d])[1:]): raise ValueError('birthday changed')
-        l=f'{nm(k)}. {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)}.';h=f'{sn(k)} was born on this day.' ;return [Q(lay='date',day=str(d),month=MO[m-1].upper(),year=str(y),who=[look(k)],head=h,line=l,**act(k,t))],post(f'{MO[m-1]} {d}, {y}: {sn(k)}',f'On this day in {y}, {nm(k)} was born. The number that stands out today: {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)}.\n\nWhat was the best moment?\n\n{SRC}',tags([k],sport(k),['#onthisday']))
+        J=[x for x in ranked(k) if x!='gpg'][:3];W=[f'{fnum(q[x],ST[sport(k)][x][2])} {words(k,x)}' for x in J];l=f'{nm(k)}. '+(', '.join(W[:-1])+' and '+W[-1] if len(W)>1 else W[0])+'.';h=f'{sn(k)} was born on this day.' ;return [Q(lay='date',day=str(d),month=MO[m-1].upper(),year=str(y),who=[look(k)],head=h,line=l,**act(k,t))],post(f'{MO[m-1]} {d}, {y}: {sn(k)}',f'On this day in {y}, {nm(k)} was born. The number that stands out today: {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)}.\n\nWhat was the best moment?\n\n{SRC}',tags([k],sport(k),['#onthisday']))
     p=t[2:].replace('_',' ').replace('~',"'").replace('Copa America','Copa América');D=days()[p];v=S.saved('matches',p,lambda:match(S.read('w',p)),lambda o,n,a:(n,n));y,m,d=v['d'];sb=p.startswith('Super')
     if (y,m,d)!=tuple(D): raise ValueError('the date does not agree '+p)
     (a,b),(x,z)=v['t'],v['s'];w=re.search(r'(\S.*?) won (\d+[–-]\d+) on penalties',re.sub(r'^After [\w ]*?extra time\s*','',v['x']))
@@ -389,7 +387,7 @@ def plan1(o,keep,off0):
             if fame(k)<7.5: continue
             sp=sport(k);n=0
             for s in sorted(ST[sp],key=lambda s:-ST[sp][s][3]*(1 if s!='gpg' else .8)):
-                if n<3 and s!='lo' and stats(k).get(s) and add(f'n:{k}:{s}',[k],fame(k)+ST[sp][s][3]/3-n*.8): n+=1
+                if n<3 and s!='lo' and stats(k).get(s) and add(f'n:{k}:{s}',[k],fame(k)+ST[sp][s][3]/1.8-1-n*.8): n+=1
             for i,x in enumerate(facts(k,stats(k))):
                 if i<4: add(f'f:{k}:{x}',[k],fame(k)+.8-i*.6)
             add(f'g:{k}',[k],fame(k)+.6)
@@ -432,7 +430,7 @@ def plan1(o,keep,off0):
                 n[u]+=1
                 for k in x: cnt[k]=cnt.get(k,0)+1
         for p,(y,m,d) in days().items():
-            if y<datetime.date.today().year or datetime.date(y,m,d)<datetime.date.today(): o.append(dict(t='o:'+p.replace(' ','_').replace("'",'~').replace('é','e'),kind='o',sport='nfl' if p[:5]=='Super' else 'soccer',who=[],w=9 if 'World Cup' in p or 'Super' in p else 8.6 if 'Champions' in p else 8.2,date=[m,d]))
+            if y<datetime.date.today().year or datetime.date(y,m,d)<datetime.date.today(): o.append(dict(t='o:'+p.replace(' ','_').replace("'",'~').replace('é','e'),kind='o',sport='nfl' if p[:5]=='Super' else 'soccer',who=[],w=9 if 'World Cup' in p else 8.7 if 'Super' in p else 8.6 if 'Champions' in p else 8.2,date=[m,d]))
         for k in A:
             b=off(k).get('born')
             if b and fame(k)>=8.4 and add(f'o:b:{k}',[k],fame(k)-.6): o[-1]['date']=b[1:]
@@ -447,7 +445,7 @@ def choose(used,recent,today=None):
     def val(x):
         if x['kind']=='o':
             if x['date']!=[today.month,today.day]: return -99
-            if 'o' in last: return -50
+            if any(t[0]=='o' for t in used[-7:]) and not 'FIFA_World_Cup' in x['t'] or 'o' in last: return -50   # a calendar gets boring
             return 60+x['w'] if x['w']>=8.6 else 8+x['w']
         lack=(N+6)*SHARE[x['kind']]/sum(SHARE.values())-cnt[x['kind']]
         return x['w']*1.5+2.2*lack-14*(x['kind'] in last)-9*len(set(x['who'])&seen)-4*len(set(x['who'])&reel)-7*((x['sport']!='soccer')!=us)+(seed(x['t']+str(today))%100)/60
