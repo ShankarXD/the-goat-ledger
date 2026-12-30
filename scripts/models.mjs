@@ -11,7 +11,7 @@ def('lid', { n: 40, tris: 160, ground: false }, lid);
 for (const k of ['relax', 'fist', 'open', 'point', 'hold']) def('hand_' + k, { n: 88, tris: 1000, ground: false, err: .006, keep: (x, y, z) => y < .0325 }, () => hand(k));
 def('glove_box', { n: 70, tris: 800, ground: false }, gloveBox);
 const ghostHead = () => { const H = headF('m'), S = bodyF('m'); free('#000000', (x, y, z) => H(x, y, z), [-.09, 1.55, -.12], [.09, 1.79, .12], { ghost: true, g: 'ghost' }); };
-const heavy = { dreads: 3600, braids: 2800, curlymop: 2600, curly: 2400, afro: 2400, crop: 1300, wedge: 500, shoulder: 3400, long70: 3400 };
+const heavy = { dreads: 3600, braids: 2800, curlymop: 4000, curly: 3200, afro: 4200, crop: 1300, wedge: 500, shoulder: 3400, long70: 3400 };
 for (const k in HAIR) def('hair_' + k, { n: k === 'dreads' ? 120 : 104, tris: heavy[k] || 3000, ground: false, err: .02, reach: .02, ao: .45 }, () => { ghostHead(); HAIR[k](); });
 for (const k in BEARD) def('beard_' + k, { n: 90, tris: k === 'full' ? 1500 : 700, ground: false, err: .012, reach: .02, ao: .4 }, () => { ghostHead(); beard(k); });
 def('helmet', { n: 110, tris: 3000, ground: false, err: .006 }, helmetF);
