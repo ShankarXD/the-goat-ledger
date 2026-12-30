@@ -47,3 +47,8 @@ Drawing runs on SwiftShader (no GPU): at most ~2.5 s per frame at 1080x1920 on o
 CHROME=$(ls /opt/pw-browsers/chromium*/chrome-linux*/chrome | head -1 or `find / -name chrome -type f -path '*chrome-linux*' 2>/dev/null | head -1`); `node render.mjs <id> still 0,120,…` writes out/s_<id>_<f>.jpg. Look at every picture yourself (Read tool). The cloud shell cannot reach Wikipedia; DATA tests on the user's Mac through mcp__remote-devices__Desktop_Commander__start_process, only inside /tmp/gl-*, nothing else there may be touched.
 Example films for tests: out/ex_duel.json, out/ex_club.json, out/ex_guess.json, out/ex_story.json, out/ex_race.json (timed, so JS agents need no voice).
 Commit only your own files: `git add <files> && git commit -m "…"` in /home/claude/gl. Never push, never post, never deploy.
+
+## Interface between DATA / CARDS / POSTING (added)
+1. `python3 topics.py list` prints one JSON array, offline and fast: [{"t":"<unique stable id, [A-Za-z0-9_.:-]{1,80}>","format":"duel|clubwar|goatrace|guess|story|top|number","sport":"soccer|nba|nfl|boxing|tennis|mixed","who":["messi","ronaldo"],"text":"one line pitch in English for scoring","d":<planned day 1..365, optional>}]. US entries keep their real format; sport tells that they are US. run.py chooses by viral score, plan.json's day is only a hint (first 14 days are preferred).
+2. `python3 topics.py make <t> <id>` writes out/<id>.json, exit 0; any failure = other exit code. Entry number comes in env ENTRY_NO (put it in "no").
+3. `python3 cards.py make auto <id>`: env CARD_USED = JSON array of card topic ids already used, CARD_RECENT = JSON array of reel topics of the last 7 days, newest first. out/<id>.card.json = {"topic","caption":{"title","text","tags"},"files":["out/<id>_1.jpg",…]}.
