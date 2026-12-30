@@ -90,8 +90,9 @@ def choose(L,day,worth):
     H=[R[k] for k in sorted(R)];today=[p for k,p in R.items() if k[:10]==str(day)];y=str(day-D.timedelta(days=1));near={w for k,p in R.items() if k[:10] in(y,str(day)) for w in p.get('w',[])}
     form={p.get('f') for p in today};yform={p.get('f') for k,p in R.items() if k[:10]==y};want=len(H)>2 and not any(us(p.get('s')) for p in H[-3:])
     week={w for k,p in R.items() if k[:10]>str(day-D.timedelta(days=7)) for w in p.get('w',[])}
+    news=sum(bool(p.get('n')) for p in today)
     def rank(x):
-        w=set(x.get('who') or []);broken=4*bool(w&near)+2*(x['format'] in form)+(us(x['sport'])!=want)
+        w=set(x.get('who') or []);broken=4*bool(w&near)+2*(x['format'] in form)+(us(x['sport'])!=want)-3*bool(x.get('fresh') and news<2)   # two of the day's reels are about today
         return broken,-(worth(x)-5*(x['format'] in yform)-6*bool(w&week)),x['t']
     return sorted(C,key=rank)
 def scorer(L):
@@ -112,6 +113,9 @@ def prepare(dry=False,topic=None):
         import learn
         try: learn.refresh(2)
         except Exception as e: say('learning skipped:',repr(e)[:100])
+        try: do([sys.executable,'topics.py','fresh'],1200)   # new films about what people look up today; works once a morning
+        except Exception as e: say('fresh films skipped:',repr(e)[:100])
+        t=now()
     L=topics()
     if topic and topic!='auto': C=[x for x in L if x['t']==topic]
     else: C=choose(L,s.day if s else t.date(),scorer(L))
@@ -127,7 +131,7 @@ def prepare(dry=False,topic=None):
             if not a<=J['dur']<=b: raise RuntimeError(f"{J['dur']:.1f} s long")
             if not(c['title'] and c['text'] and len(c['tags'].split())<=5 and os.path.exists(f'out/{i}.wav')): raise RuntimeError('caption or sound missing')
         except Exception as e: say('topic left out:',x['t'],repr(e)[:200]);fail.append(x['t']);continue
-        json.dump(dict(key=s and s.key,t=x['t'],f=x['format'],s=x['sport'],w=x.get('who') or []),open(f'out/{i}.slot.json','w'))
+        json.dump(dict(key=s and s.key,t=x['t'],f=x['format'],s=x['sport'],w=x.get('who') or [],**({'n':1} if x.get('fresh') else {})),open(f'out/{i}.slot.json','w'))
         for q in fail: S['bad'][q]=[S['bad'].get(q,[0])[0]+1,str(t.date())]   # only counted when another one worked, otherwise the internet was to blame
         if not dry: save(f"Entry {S['no']+1}: {x['t']} is being made",'viral.json','learn.json',*changed())
         say('chosen:',x['t']);out(id=i);return i

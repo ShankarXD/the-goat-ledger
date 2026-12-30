@@ -11,7 +11,7 @@ concurrency: {group: "${{ inputs.dry && format('test-{0}', github.run_id) || 'po
 jobs:
   start:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions: {contents: write}
     outputs: {do: '${{ steps.check.outputs.do }}', key: '${{ steps.check.outputs.key }}', topic: '${{ steps.check.outputs.topic }}', id: '${{ steps.make.outputs.id }}'}
     steps:
