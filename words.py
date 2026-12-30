@@ -37,7 +37,7 @@ def shown(v,fmt='n'):
 MC={'MCKENNIE':'McKennie','MCENROE':'McEnroe',"ETO'O":"Eto'o",'VINÍCIUS JR':'Vinícius','R9 RONALDO':'R9','J. ÁLVAREZ':'Álvarez','LEBRON':'LeBron','DONČIĆ':'Dončić','DE LA HOYA':'De La Hoya','J.J. WATT':'J.J. Watt','ROY JONES JR':'Roy Jones',"A'JA WILSON":"A'ja Wilson",'RAY ROBINSON':'Sugar Ray Robinson','RAY LEONARD':'Sugar Ray Leonard','EDWARDS':'Anthony Edwards','JEFFERSON':'Justin Jefferson','OSCAR':'Oscar Robertson','KAREEM':'Kareem','MANNING':'Peyton Manning','BILLIE JEAN':'Billie Jean King','DAVID VILLA':'Villa','HARRY KANE':'Kane'}
 def name(n): return MC.get(n) or ' '.join(w[:1]+w[1:].lower() for w in n.split(' ')).replace("'A ","'a ")
 cap=lambda s:s[:1].upper()+s[1:]
-PL=dict(has='have',takes='take',answers='answer',runs='run',laughs='laugh',stands='stand',reaches='reach',goes='go',signs='sign',wins='win')
+PL=dict(has='have',takes='take',answers='answer',runs='run',laughs='laugh',stands='stand',reaches='reach',goes='go',signs='sign',wins='win',**{'is':'are'})
 def many(s,n):
     """the Lakers have, not has"""
     return re.sub(rf'\b({re.escape(n)})( just)? ({"|".join(PL)})\b',lambda m:m[1]+(m[2] or '')+' '+PL[m[3]],s,flags=re.I)

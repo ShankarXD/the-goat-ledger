@@ -35,7 +35,7 @@ def folk(k):
     except Exception: return None
     return T.get({'neymar':'Neymar'}.get(k,full(k)))
 def values(k,d):
-    q=stats(k);return cross(k,q) if d=='cross' else q
+    q=stats(k);q={a:int(v) if isinstance(v,float) and v==int(v) and a not in('ht','gpg','ppg') else v for a,v in q.items()};return cross(k,q) if d=='cross' else q
 OLD=lambda d,t:M[d][t][5]=='old'
 # ---------- films
 def film(fmt,sp,title,hook,ask,who,clubs,beats,cap): return dict(format=fmt,sport=sp,title=title,hook=hook,ask=ask,who={k:look(k) for k in who},clubs={k:look(k) for k in clubs},beats=beats,caption=cap)
@@ -123,6 +123,10 @@ def intro(k,V):
     try: f=clues.fact(k,pg)
     except Exception: f=None
     return f"{full(k)}. "+(f[1] if f and W.count(f[1])<14 else '') if f else full(k)+'.'
+def color(s,k,V):
+    """adds the famous fact of the winner to the last line"""
+    if not(isP(k) or isU(k)): return s
+    x=intro(k,V);x=x[len(full(k))+2:];return s+(' '+x if x and W.count(s+x)<21 else '')
 # ---------- race
 RACE=dict(cg=('CLUB GOALS','ALL COMPETITIONS','goals','WHO GETS THERE FIRST?'),ig=('GOALS FOR COUNTRY','SENIOR NATIONAL TEAM','goals for country','WHO SCORED FASTER?'),pts=('NBA POINTS','REGULAR SEASON, ROUNDED','points','WHO SCORED FASTER?'),ptd=('TOUCHDOWN PASSES','REGULAR SEASON','touchdown passes','WHO THREW THEM FASTER?'),pyd=('PASSING YARDS','REGULAR SEASON','passing yards','WHO THREW FARTHER?'),ryd=('RUSHING YARDS','REGULAR SEASON','rushing yards','WHO RAN FASTER TO THE TOP?'),cyd=('RECEIVING YARDS','REGULAR SEASON','receiving yards','WHO CAUGHT MORE?'),gs=('GRAND SLAM TITLES','SINGLES','majors','WHO WON THEM FASTER?'),ko=('KNOCKOUTS','PROFESSIONAL','knockouts','WHO WAS THE FASTEST?'),lg=('LEAGUE TITLES','YEAR BY YEAR','titles','WHO TOOK OVER?'),uc=('EUROPEAN CUPS','YEAR BY YEAR','European Cups','WHO TOOK OVER EUROPE?'),wt=('WORLD CUPS','YEAR BY YEAR','World Cups','WHO TOOK OVER?'),ch=('CHAMPIONSHIPS','YEAR BY YEAR','rings','WHO TOOK OVER?'))
 def years_of(k,w):
@@ -168,6 +172,7 @@ def race(w,ks,R,V):
     s1=(f"{at(cut)}, {call(ld)} is in front." if ld else f"{at(cut)}, it is wide open.");second=o[1]
     s1=V(["And they are off!","Here we go.","Slow start, and then it explodes."])+' '+s1+' '+V(["Remember that.","But look behind.","Keep watching."])
     s2=(f"Now watch {call(o[0])}. " if ld and ld!=o[0] else f"Can anybody catch {call(o[0])}? ")+(f"{at(-1)}, " if not club else 'Today, ')+f"it is {W.said(fin[o[0]])} against {W.said(fin[second])}."
+    s1,s2=plural(s1,*ks),plural(s2,*ks)
     b=[beat('hook',W.cap(hs),who=list(ks),text=hk if club or R.random()<.4 else R.choice(['SAME AGE. WHO LEADS?','SAME AGE. WHO IS FASTER?','WHO WAS FASTER?'])),beat('race',s1,label=lab,sub=sub2,times=times[:cut+1],series={k:v[:cut+1] for k,v in ser.items()},txt={k:txt(v[cut]) for k,v in ser.items()}),
        beat('race',s2,label=lab,sub=sub2,times=times[cut:],series={k:v[cut:] for k,v in ser.items()},txt={k:txt(v[-1]) for k,v in ser.items()}),
        beat('rank',V(["The final order. {l} last, {s} second, {a} on top.","Write it down. {s} is second, {a} is first.","And that is the finish. {a}, then {s}."],l=call(o[-1]),s=call(second),a=call(o[0])),label=lab,sub=(f'BY AGE {times[-1]}' if not club else f'UNTIL {times[-1]}'),rows=[dict(k=k,v=fin[k],txt=txt(fin[k])) for k in reversed(o)]),
@@ -261,7 +266,7 @@ def clubkit(n):
 def short(n,m=22):
     n=re.sub(r"\s*\(.*|\s+(FC|CF|SC|FF)$|^(FC|AC|AS|SSC|SS|CF|CR|SE|CD|Sociedade Esportiva|Olympique de) ",'',n).replace('Los Angeles','LA').replace('Philadelphia / San Francisco','San Francisco').replace(' / <br />',' / ').strip()
     if '/' in n: n=n.split('/')[-1].strip()
-    n=n.replace('Paris Saint-Germain','Paris SG').upper();return n if len(n)<=m else n[:m].rsplit(' ',1)[0]
+    n=n.replace('Paris Saint-Germain','Paris SG').upper();n='AC MILAN' if n=='MILAN' else n;return n if len(n)<=m else n[:m].rsplit(' ',1)[0]
 def span(a,b,sp): return f'{a}-{b}' if b and b!=a else f'{a}' if b else f'SINCE {a}'
 def guess(k,R,V):
     import clues
@@ -378,7 +383,10 @@ def topfilm(id,rows,typ,sp,title,lab,sub,hook,say,fmt,R,V,names=None,capt=None,a
     g=top[1]/max(1e-9,next((x[1] for x in T if x[1]<top[1]),top[1]));more=' Nobody else is even close.' if g>=1.4 else ''
     if len(tied)==1: b.append(beat('rank',V(["And number one? {x}. {v}!","At the very top, {x}, with {v}.","The king of this page, {x}. {v}!" if typ=='p' and not(top[2] and woman(top[2])) and sp!='x' else "Number one, {x}. {v}!"],x=nm(top),v=sd(top[1]))+more,label=lab,sub=sub,rows=[row(x) for x in reversed(T)]))
     else: b.append(beat('rank',f"And the top is shared! {' and '.join(nm(x) for x in tied[:2]) if len(tied)==2 else W.cap(W.W(len(tied)))+' names'}, {sd(top[1])}{' each' if len(tied)>1 else ''}.",label=lab,sub=sub,rows=[row(x) for x in reversed(T)]))
-    if len(tied)==1 and top[2]: b.append(beat('verdict',V(["{x} signs the top of this page.","The first line of this page belongs to {x}.","Into the Ledger, in gold ink. {x}."],x=nm(top)),win=top[2],score=[top[1],T[1][1]],line=f'{txt(top[1])} {lab}'[:26] if len(f'{txt(top[1])} {lab}')<=26 else txt(top[1])))
+    if len(tied)>1:
+        for x in tied[:2]:
+            if x[2] and not club: b.append(beat('count',(intro(x[2],V) if x[2] not in X else nm(x)+'.')+f" {W.cap(sd(x[1]))}.",label=lab,sub='SHARED FIRST PLACE',k=x[2],v=x[1],txt=txt(x[1])))
+    if len(tied)==1 and top[2]: b.append(beat('verdict',color(V(["{x} signs the top of this page.","The first line of this page belongs to {x}.","Into the Ledger, in gold ink. {x}."],x=nm(top)),top[2],V),win=top[2],score=[top[1],T[1][1]],line=f'{txt(top[1])} {lab}'[:26] if len(f'{txt(top[1])} {lab}')<=26 else txt(top[1])))
     q=ask or R.choice([("WHO DID YOU EXPECT?","Honestly, who did you expect up there?"),("WHO CAN BREAK THIS?","Who can ever break this record?"),("WHO IS MISSING FOR YOU?","Who is missing for you?"),("DID YOU GET NUMBER ONE?","Did you get number one right?")])
     b.append(beat('ask',q[1],text=q[0]));who=[] if club else list(dict.fromkeys(H+ks+[x['k'] for x in b if x.get('k')]));cl=list(dict.fromkeys(H+ks)) if club else []
     return film('top',sp,title,hook,q[0],who,cl,b,caption(sp,capt or f"{say.split('. ')[0].rstrip('.?!')}?" if '?' in say.split('. ')[0] else capt or f'{title.title()}: the top {n}',f"{lab.capitalize() if not lab.startswith(('NBA','NFL','MLS','MVP','LA ')) else lab}{', '+sub.lower() if sub else ''}. Number one: {txt(top[1])}." ,q[1],[nm(x) for x in T[:2]] if typ=='p' else [title]))
@@ -401,9 +409,10 @@ def rank(t,ks,R,V):
     if any(D[i][1]==D[i+1][1] for i in range(len(D)-1)): raise Drop('a tie')
     f=max(ks,key=fame);p=[k for k,_ in D].index(f)+1;n=len(ks);o=[call(k) for k,_ in D];c=isC(ks[0]);sd=lambda v:W.said(v,fmt);row=lambda x:dict(k=x[0],v=x[1],txt=W.shown(x[1],fmt))
     hs=V([f"{W.cap(W.W(n))} {'clubs' if c else 'legends'}, one number. Where does {call(f)} land?",f"Put these {W.W(n)} in order. {sy[0].rstrip('.')}. Pause if you dare."]);hk=V(['PUT THEM IN ORDER','CAN YOU RANK THESE 5?' if n==5 else 'CAN YOU RANK THEM?','WHO IS ON TOP?'])
-    b=[beat('hook',W.cap(hs),text=hk,**({'clubs':list(ks)} if c else {'who':list(ks)})),beat('rank',f"At the bottom, {o[-1]}, {sd(D[-1][1])}. Then {o[-2]}, then {o[-3]}." if n>4 else f"At the bottom, {o[-1]}, {sd(D[-1][1])}.",label=lab,sub=sub,rows=[row(x) for x in reversed(D[2:])]),
+    b=[beat('hook',W.cap(hs),text=hk,**({'clubs':list(ks)} if c else {'who':list(ks)})),beat('rank',f"At the bottom, {o[-1]}, {sd(D[-1][1])}. Then {o[-2]}, {sd(D[-2][1])}.",label=lab,sub=sub,rows=[row(x) for x in reversed(D[-2:])]),
+       *([beat('count',f"In the middle, {o[2]}. {W.cap(sd(D[2][1]))}.",label=lab,sub='NUMBER 3',k=D[2][0],v=D[2][1],txt=W.shown(D[2][1],fmt))] if n>4 and not c else []),
        beat('count' if not c else 'rank',f"Second place, {o[1]}. {W.cap(sd(D[1][1]))}. So who is left?",label=lab,sub='NUMBER 2',**(dict(k=D[1][0],v=D[1][1],txt=W.shown(D[1][1],fmt)) if not c else dict(rows=[row(D[2]),row(D[1])]))),
-       beat('rank',V(["{x}! {v}. Top of the page.","{x}, with {v}. Did you have that?","Number one of these, {x}. {v}!"],x=W.cap(o[0]),v=W.cap(sd(D[0][1]))),label=lab,sub=sub,rows=[row(x) for x in reversed(D)]),beat('verdict',V(["{x} signs this page.","The Ledger underlines {x}."],x=W.cap(o[0])),win=D[0][0],score=[D[0][1],D[1][1]],line=f'NUMBER 1 OF {n}')]
+       beat('rank',V(["{x}! {v}. Top of the page.","{x}, with {v}. Did you have that?","Number one of these, {x}. {v}!"],x=W.cap(o[0]),v=W.cap(sd(D[0][1]))),label=lab,sub=sub,rows=[row(x) for x in reversed(D)]),beat('verdict',color(V(["{x} signs this page.","The Ledger underlines {x}."],x=W.cap(o[0])),D[0][0],V),win=D[0][0],score=[D[0][1],D[1][1]],line=f'NUMBER 1 OF {n}')]
     q=R.choice([("HOW MANY DID YOU GET?","How many did you put in the right place?"),("WHO DID YOU HAVE ON TOP?","Who did you have on top?")]);b.append(beat('ask',q[1],text=q[0]));s=sport(ks[0]) if d!='cross' else next(sport(k) for k in ks if sport(k)!='soccer')
     return film('top',s,'PUT THEM IN ORDER',hk,q[0],[] if c else list(ks),list(ks) if c else [],b,caption(s if d!='cross' else 'mixed',f"{', '.join(W.cap(call(k)) for k in ks[:-1])} and {W.cap(call(ks[-1]))}: can you put them in order?",f"The number: {lab.lower() if d not in('nba','nfl') else lab}{', '+sub.lower() if sub else ''}.",q[1],[W.name(look(k)['n']) for k in sorted(ks,key=lambda k:-fame(k))[:2]]))
 # ---------- one number that makes no sense

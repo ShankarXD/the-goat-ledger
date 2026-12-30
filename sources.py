@@ -60,6 +60,7 @@ def saved(name,key,live,check):
     if OFF:
         if not old: raise Offline(f'{name} {key}')
         return old['v']
+    if old and old['day']==str(today) and not os.environ.get('GL_FRESH'): return old['v']   # read today already
     age=(today-datetime.date.fromisoformat(old['day'])).days/365 if old else 0
     try: new=live()
     except Exception as e:
