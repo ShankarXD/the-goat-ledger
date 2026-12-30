@@ -4,16 +4,16 @@ import { sculpt, pack, free } from './sculpt.mjs'; import { body, head, lid, han
 const M = {}, def = (k, o, f) => { M[k] = [f, o]; };
 // ---------- bodies: sport + sex
 const wear = { soccer: { top: 'shirt', bottom: 'shorts', sock: .44, shoe: 'boot' }, nba: { top: 'tank', bottom: 'long', sock: .235, shoe: 'high' }, nfl: { top: 'pads', bottom: 'pants', sock: .46, shoe: 'boot' }, boxing: { top: 'bare', bottom: 'box', sock: .275, shoe: 'boxing' }, tennis: { top: 'shirt', bottom: 'shorts', sock: .165, shoe: 'trainer' } };
-for (const [k, o] of Object.entries(wear)) for (const g of ['m', 'f']) { if (g === 'f' && k === 'nfl') continue; const q = { ...o, g }; if (g === 'f' && k === 'boxing') q.top = 'bra'; if (g === 'f' && k === 'tennis') { q.top = 'tank'; q.bottom = 'skirt'; } def(`body_${k}_${g}`, { n: 160, tris: 8800, err: .004, reach: .009 }, () => body(q)); }
+for (const [k, o] of Object.entries(wear)) for (const g of ['m', 'f']) { if (g === 'f' && k === 'nfl') continue; const q = { ...o, g }; if (g === 'f' && k === 'boxing') q.top = 'bra'; if (g === 'f' && k === 'tennis') { q.top = 'tank'; q.bottom = 'skirt'; } def(`body_${k}_${g}`, { n: 160, tris: 8800, err: .02, reach: .009 }, () => body(q)); }
 // ---------- heads. keep: only what stands out of the collar
-for (const g of ['m', 'f']) for (const mood of [0, 1]) def(`head_${g}${mood}`, { n: 150, tris: 4600, ground: false, err: .003, ao: .48, keep: (x, y, z) => y > 1.499 }, () => head(g, mood));
+for (const g of ['m', 'f']) for (const mood of [0, 1, 2]) def(`head_${g}${mood}`, { n: 150, tris: 6000, ground: false, err: .02, ao: .48, keep: (x, y, z) => y > 1.499 }, () => head(g, mood));
 def('lid', { n: 40, tris: 160, ground: false }, lid);
 for (const k of ['relax', 'fist', 'open', 'point', 'hold']) def('hand_' + k, { n: 88, tris: 1000, ground: false, err: .006, keep: (x, y, z) => y < .0325 }, () => hand(k));
 def('glove_box', { n: 70, tris: 800, ground: false }, gloveBox);
 const ghostHead = () => { const H = headF('m'), S = bodyF('m'); free('#000000', (x, y, z) => H(x, y, z), [-.09, 1.55, -.12], [.09, 1.79, .12], { ghost: true, g: 'ghost' }); };
-const heavy = { dreads: 3600, braids: 2800, curlymop: 2600, curly: 2400, afro: 2400, crop: 1300, wedge: 500, shoulder: 2600, long70: 2600 };
-for (const k in HAIR) def('hair_' + k, { n: k === 'dreads' ? 120 : 104, tris: heavy[k] || 2200, ground: false, err: .006, reach: .02, ao: .45 }, () => { ghostHead(); HAIR[k](); });
-for (const k in BEARD) def('beard_' + k, { n: 90, tris: k === 'full' ? 1300 : 700, ground: false, err: .006, reach: .02, ao: .4 }, () => { ghostHead(); beard(k); });
+const heavy = { dreads: 3600, braids: 2800, curlymop: 2600, curly: 2400, afro: 2400, crop: 1300, wedge: 500, shoulder: 3400, long70: 3400 };
+for (const k in HAIR) def('hair_' + k, { n: k === 'dreads' ? 120 : 104, tris: heavy[k] || 3000, ground: false, err: .02, reach: .02, ao: .45 }, () => { ghostHead(); HAIR[k](); });
+for (const k in BEARD) def('beard_' + k, { n: 90, tris: k === 'full' ? 1500 : 700, ground: false, err: .012, reach: .02, ao: .4 }, () => { ghostHead(); beard(k); });
 def('helmet', { n: 110, tris: 3000, ground: false, err: .006 }, helmetF);
 props(def);
 // ---------- work on two cores
