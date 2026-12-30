@@ -55,7 +55,7 @@ def result(V,A,B,a,b,fmt,kind,v,w):
     if kind=='size': return V(["{A} stands {a}. {B}, {b}.","{a} against {b}. {A} takes the tall round."],**k)
     if kind=='reach': return V(["{a} for {A}, {b} for {B}. Longer arms win.","{A} reaches {a}. {B}, {b}."],**k)
     if b==0: return V(["{a} for {A}. {B}? Not one.","{A} has {a}. {B}, still zero.","{a} against zero. {A} runs away with it.","{A}, {a}. On the other side, an empty shelf."] if kind=='title' else ["{a} for {A}, zero for {B}.","{A} has {a}. {B}, none."],**k)
-    if fmt=='n' and a-b==1: return V(["{a} to {b}. {A}, by one!","{A} {a}, {B} {b}. One single one!","{a} against {b}. That is as close as it gets.","{B} has {b}. {A} has one more."],**k)
+    if fmt=='n' and a-b==1: return V(["{a} to {b}. {A}, by one!","{A} {a}, {B} {b}. Just one!","{a} against {b}. That is as close as it gets.","{B} has {b}. {A} has one more."],**k)
     if a<b*1.06: return V(["{a} against {b}. {A}, by a whisker!","{A} {a}, {B} {b}. So close it hurts.","{b} for {B}, {a} for {A}. Wow, that is tight."],**k)
     if a>=b*3: return V(["{a} against {b}. That is not even close.","{B} has {b}. And {A}? {a}!","{A} {a}, {B} {b}. Wow.","{b} for {B}. Now look at {A}. {a}."],**k)
     if a>=b*1.95: return V(["{a} for {A}, {b} for {B}. Nearly double." if a<b*2 else "{a} for {A}, {b} for {B}. Twice as many." if a==2*b else "{a} for {A}, {b} for {B}. More than double.","{A} {a}, {B} {b}. Big one.","{b} for {B}. {A} just laughs, {a}."],**k)

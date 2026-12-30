@@ -36,7 +36,7 @@ brady199|nfl|PICK 199|198 NAMES BEFORE HIS|WHO ELSE DID THEY MISS?|Who was the b
 home;brady:sit;lamp;PICK 199;One hundred ninety-eight names are called. Not his.
 gridiron;brady:sit;bench;NUMBER 7;In college he starts as the seventh quarterback. Seventh!
 training;brady:run;;5.28 SECONDS;Before the draft they measure everything. He runs like a man late for a bus.
-home;brady:walk;;;Draft day, the last rounds. He goes for a walk, because he cannot watch.
+home;brady:stand;;;Draft day. Round after round. The phone is silent.
 home;brady:stand;;;Then New England calls. Round six.
 training;brady:throw;cone;;He tells the owner, I am the best decision this team has ever made.
 gridiron;brady:run;gridball;SEPTEMBER 2001;One year later the starter gets hurt. Brady goes in.
@@ -83,7 +83,7 @@ buster|boxing|42 TO 1|ONLY ONE CASINO TOOK BETS|BIGGEST UPSET EVER?|Biggest upse
 ring;tyson:kneel;;ROUND 10;Mike Tyson is on the floor, looking for his mouthpiece.
 ring;tyson:punch;;37-0;Thirty-seven fights, thirty-seven wins. He ends most of them in minutes.
 street;s_douglas:walk;;42 TO 1;Tokyo, 1990. Only one casino even offers bets. Forty-two to one.
-training;s_douglas:punch;;;Buster Douglas trains anyway. He promised his mother he would win.
+training;s_douglas:punch;;;Buster Douglas trains like never before.
 ring;s_douglas:punch,tyson:stand;;ROUND 1;The bell. And Douglas is not afraid.
 ring;s_douglas:punch;;;His jab lands again and again. Tyson's eye is closing.
 ring;s_douglas:kneel,tyson:stand;;ROUND 8;Round eight. Tyson finds one punch. Douglas is down.
@@ -94,7 +94,6 @@ podium;s_douglas:lift;crown;WORLD CHAMPION;Buster Douglas, champion of the world
 =Mike Tyson vs. Buster Douglas::42[-–]?(to|/)?[-–]?1|42–1
 =Mike Tyson vs. Buster Douglas::37–0
 =Mike Tyson vs. Buster Douglas::uppercut
-=Mike Tyson vs. Buster Douglas::mother
 wilt100|nba|100 POINTS|NO VIDEO EXISTS|WILL ANYBODY DO IT AGAIN?|Will anybody ever score one hundred again?|wilt,coach|Wilt Chamberlain's 100-point game
 court;wilt:dunk;hoop;46 SECONDS LEFT;Forty-six seconds left. Ninety-eight points. One more.
 street;wilt:walk;;MARCH 2, 1962;A small arena in Hershey, the chocolate town.
@@ -128,23 +127,22 @@ podium;warner:lift;cup;CHAMPION;From aisle five to world champion.
 =Kurt Warner::Amsterdam
 =Kurt Warner::414
 =Kurt Warner::41 touchdown|41
-jokic|nba|PICK 41|HIS NAME CAME IN AN AD|WHO SLEPT THROUGH IT ALL?|What is the best thing you slept through?|jokic,coach|Nikola Jokić
+jokic|nba|PICK 41|HIS NAME, DURING AN AD|WHO SLEPT THROUGH IT ALL?|What is the best thing you slept through?|jokic,coach|Nikola Jokić
 home;jokic:sleep;bed;PICK 41;Draft night. Nikola Jokić is asleep in Serbia.
 court;coach:stand;;;On American TV his name runs along the bottom. During a taco commercial.
 street;jokic:walk*;;;As a boy he was the round kid who loved horses.
-home;jokic:sit*;;3 LITERS OF COKE;He drank up to three liters of Coke a day.
-training;jokic:sad*;;0 PUSH-UPS;He could not do one push-up.
-airport;jokic:walk;suitcase;;On the plane to America he drinks his last one.
+home;jokic:sit*;;;He even dreams of becoming a jockey.
+training;jokic:dribble*;;;His father says, try basketball first.
+airport;jokic:walk;suitcase;;So he plays. Slow, soft, and very smart.
 training;jokic:run;cone;;Denver sees no jump, no speed. But look at these hands.
 court;jokic:throw;hoop;;He passes the ball to places nobody else can see.
 court;jokic:lift;;3 MVPS;MVP. Then again. Then again.
 podium;jokic:lift;cup;CHAMPION 2023;NBA champion, and Finals MVP.
 home;jokic:walk;;;Asked about the parade, he said, I want to go home. To his horses.
 =Nikola Jokić::Taco Bell
-=Nikola Jokić::(Coca-Cola|Coke|soda)
 =Nikola Jokić::41st
 =Nikola Jokić::(horse)
-=Nikola Jokić::(push-up|pushup)
+=Nikola Jokić::jockey
 giannis|nba|THE KID WHO SOLD WATCHES|TWO BROTHERS, ONE PAIR|WHO DID YOU SHARE WITH?|Who did you share your shoes with?|giannis,coach|Giannis Antetokounmpo
 podium;giannis:lift;cup;50 POINTS;Fifty points, in the game that wins the title.
 street;giannis:walk*;suitcase;;Athens. A boy sells watches, bags and sunglasses on the street.
@@ -152,7 +150,7 @@ home;giannis:sit*;lamp;;His parents came from Nigeria. Money for food is not alw
 training;giannis:dribble*;;;He starts basketball because it could help his family.
 court;giannis:run;;SECOND DIVISION;At eighteen he plays in the second league of Greece. In a tiny gym.
 court;coach:stand;;PICK 15;Milwaukee takes him, pick fifteen. Most fans ask, who?
-street;giannis:run;;;Once he sent all his money home, and had none left for a taxi. So he ran.
+street;giannis:run;;;He is far from home, and he works like nobody else.
 training;giannis:run;cone;;Then he grows. And lifts. And grows.
 court;giannis:dunk;hoop;2 MVPS;MVP. And MVP again.
 court;giannis:jump;hoop;;Finals, 2021. A block that nobody understands.
@@ -160,7 +158,7 @@ podium;giannis:lift;cup;FIRST SINCE 1971;Milwaukee is champion, after fifty year
 =Giannis Antetokounmpo::(watches|sunglasses)
 =Giannis Antetokounmpo::50 points
 =Giannis Antetokounmpo::15th
-=Giannis Antetokounmpo::(taxi|Western Union|ran)
+=Giannis Antetokounmpo::Nigeria
 miller|nba|EIGHT POINTS|8.9 SECONDS|FASTEST COMEBACK EVER?|What can you do in nine seconds?|s_miller,coach|Reggie Miller
 court;s_miller:throw;hoop;18.7 SECONDS LEFT;Playoffs, New York, 1995. Indiana is six points down. Eighteen seconds left.
 court;rv_knicks:celebrate;;;The Knicks are celebrating. Some fans are going to their cars.
@@ -251,7 +249,7 @@ gridiron;eli:run;;;Third down. Eli Manning is grabbed. By the shirt. By everybod
 gridiron;eli:run;;;Somehow he gets away.
 gridiron;eli:throw;gridball;;He throws it deep. Just hoping.
 gridiron;s_tyree:jump;gridball;32 YARDS;David Tyree jumps and presses the ball against his helmet.
-gridiron;s_tyree:stand;;5 CATCHES ALL SEASON;He had caught only four balls all season.
+gridiron;s_tyree:stand;;4 CATCHES ALL SEASON;He had caught only four balls all season.
 gridiron;mt_gia:celebrate;;17-14;Four plays later, touchdown.
 podium;eli:lift;cup;18-1;The perfect season was gone. Tyree never caught another pass in the NFL.
 =Helmet Catch::32[- ]yard
@@ -260,7 +258,7 @@ podium;eli:lift;cup;18-1;The perfect season was gone. Tyree never caught another
 =Helmet Catch::(last|final|never).{0,120}(catch|pass|reception|career)
 butler|nfl|THE UNDRAFTED HERO|ONE YARD FROM LOSING|RUN IT OR THROW IT?|So, would you have run it?|s_butler,brady,coach|Super Bowl XLIX
 gridiron;s_butler:run;;26 SECONDS LEFT;One yard. Seattle needs one yard to win the Super Bowl.
-street;s_butler:walk;;;Malcolm Butler once worked at a Popeyes, frying chicken.
+street;s_butler:walk;;;Malcolm Butler comes from Vicksburg, Mississippi. No big college called.
 home;s_butler:sad;lamp;0 TEAMS;On draft day, nobody calls. Zero teams.
 training;s_butler:run;cone;;New England lets him try out. He makes the team.
 gridiron;brady:throw;gridball;28-24;Super Bowl. Brady brings them back. New England leads by four.
@@ -270,7 +268,7 @@ gridiron;coach:point,s_butler:run;;;The coach sends him back in.
 gridiron;s_butler:stand;;;Everybody expects a run. But Butler remembers this play from training.
 gridiron;s_butler:jump;gridball;INTERCEPTION;Seattle throws. Butler gets there first.
 podium;brady:lift,s_butler:celebrate;cup;HIS FIRST ONE EVER;His first interception in the NFL. It won the Super Bowl.
-=Malcolm Butler::Popeyes
+=Malcolm Butler::Vicksburg
 =Malcolm Butler::undrafted
 =Super Bowl XLIX::28–24
 =Super Bowl XLIX::Butler.{0,200}intercept|intercept.{0,200}Butler
@@ -305,13 +303,13 @@ podium;lebron:lift,s_rallen:celebrate;cup;CHAMPIONS;Two days later Miami is cham
 =2013 NBA Finals::Bosh.{0,200}(rebound|Allen)
 =2013 NBA Finals::103–100
 =2013 NBA Finals::(yellow|rope)
-raducanu|tennis|THE QUALIFIER|SHE HAD A FLIGHT HOME|WHO SHOCKED YOU MORE?|Biggest surprise you ever saw in tennis?|s_raducanu,coach|Emma Raducanu
+raducanu|tennis|THE QUALIFIER|NUMBER 150 IN THE WORLD|WHO SHOCKED YOU MORE?|Biggest surprise you ever saw in tennis?|s_raducanu,coach|Emma Raducanu
 podium;s_raducanu:lift;cup;US OPEN CHAMPION;Eighteen years old, and she just won the US Open.
-airport;s_raducanu:walk;suitcase;;Three weeks earlier she had booked a flight home. For after the qualifying.
-home;s_raducanu:sit;lamp;;That spring she was still doing her high school exams.
+airport;s_raducanu:walk;suitcase;;Three weeks earlier she was playing the qualifying. Almost nobody watched.
+home;s_raducanu:sit;lamp;AN A* IN MATH;That year she finished school. With a top grade in math.
 court;s_raducanu:serve;racket;NUMBER 150;She is number one hundred fifty in the world.
 court;s_raducanu:serve;racket;3 WINS;She must win three games just to enter the tournament.
-court;s_raducanu:run;;;She misses the flight. She keeps winning.
+court;s_raducanu:run;;;Three wins. And then she just keeps winning.
 court;s_raducanu:serve;racket;;She beats an Olympic champion. She beats everybody.
 court;s_raducanu:serve;racket;6-4, 6-3;The final. Two teenagers. Two sets.
 court;s_raducanu:kneel;;0 SETS LOST;Ten matches, and she never lost one single set.
@@ -319,7 +317,7 @@ podium;s_raducanu:celebrate;cup;FIRST QUALIFIER EVER;No qualifier had ever won a
 =Emma Raducanu::150
 =Emma Raducanu::(first|only) qualifier
 =Emma Raducanu::without (dropping|losing) a set
-=Emma Raducanu::A-level|exams
+=Emma Raducanu::in mathematics
 willis|nba|HE WALKS OUT|TWO SHOTS WERE ENOUGH|BEST ENTRANCE EVER?|Best entrance in sports history?|s_reed,wilt,coach|1970 NBA Finals
 tunnel;s_reed:walk;;GAME 7;The door opens, and nineteen thousand people start to scream.
 court;s_reed:sad;;GAME 5;Three days before, Willis Reed tore a muscle in his leg.
@@ -351,7 +349,7 @@ podium;s_goran:lift;cup;ONLY WILD CARD EVER;Still the only wild card who ever wo
 =Goran Ivanišević::wild ?card
 =Goran Ivanišević::9–7
 =Goran Ivanišević::150,000
-foreman45|boxing|CHAMPION AT 45|TEN YEARS OUT OF THE RING|WHAT WOULD YOU RESTART?|What would you start again?|foreman,coach|George Foreman
+foreman45|boxing|CHAMPION AT 45|TEN YEARS WITHOUT A FIGHT|WHAT WOULD YOU RESTART?|What would you start again?|foreman,coach|George Foreman
 ring;foreman:punch;;ROUND 10;A man of forty-five is losing on every scorecard. Then one punch.
 ring;foreman:sad;;1974;Twenty years earlier he lost his title to Ali.
 street;foreman:walk;;1977;Three years later he stops boxing, and becomes a preacher.
@@ -366,7 +364,7 @@ podium;foreman:lift;crown;OLDEST CHAMPION EVER;Heavyweight champion of the world
 =George Foreman::45
 =George Foreman::same red trunks|red trunks|trunks
 =George Foreman::youth center
-=George Foreman::tenth round
+=George Foreman::26-year-old Michael Moorer
 chang|tennis|THE UNDERARM SERVE|SEVENTEEN, WITH CRAMPS|GENIUS OR CRAZY?|Genius or crazy?|s_chang,coach|Michael Chang
 court;s_chang:serve;racket;;Paris, 1989. A boy with cramps serves from below. Like a child.
 court;s_chang:run;;AGE 17;Michael Chang is seventeen. On the other side, the number one of the world.
@@ -378,7 +376,7 @@ court;s_chang:serve;racket;;And then that serve. Underarm. Lendl is confused, an
 court;s_chang:stand;;;Match point. Chang stands almost on the service line. Lendl misses.
 court;s_chang:kneel;;4 HOURS, 37 MINUTES;He falls on the clay and cries.
 podium;s_chang:lift;cup;YOUNGEST EVER;One week later he wins the whole tournament. The youngest man to win a major.
-=Michael Chang::(underhand|underarm)
+=Michael Chang::fourth-round encounter with Ivan Lendl
 =Michael Chang::(cramp)
 =Michael Chang::youngest
 =Michael Chang::Lendl
@@ -402,7 +400,7 @@ muggsy|nba|FIVE FOOT THREE|TOO SMALL FOR EVERYTHING|WHO IS YOUR SMALL HERO?|Who 
 court;s_muggsy:dribble,rv_chi:stand;;5'3";He is five foot three, and he plays in the NBA.
 street;s_muggsy:dribble*;;;Baltimore. All the kids laugh when he comes to the court.
 street;s_muggsy:run*;;;They stop laughing when he steals the ball.
-training;s_muggsy:run;cone;;In high school his team never loses. Not once.
+training;s_muggsy:run;cone;;Low to the ground, quick hands, no fear.
 court;coach:point,s_muggsy:stand;;PICK 12;1987. Washington takes him in the first round. Pick twelve.
 court;s_muggsy:stand;;7'7" TEAMMATE;His teammate Manute Bol is more than two feet taller.
 court;s_muggsy:run;;;Then he goes to Charlotte, and the city falls in love.
@@ -447,12 +445,12 @@ podium;brady:lift;cup;34-28;Overtime, first drive, touchdown. The biggest comeba
 =Super Bowl LI::34–28
 =Super Bowl LI::82[- ]yard
 =Super Bowl LI::Edelman
-=Super Bowl LI::57 seconds
+=Super Bowl LI::25[- ]point
 namath|nfl|THE GUARANTEE|18-POINT UNDERDOG|BEST TRASH TALK EVER?|Best promise in sports history?|s_namath,coach|Super Bowl III
 street;s_namath:point;;3 DAYS BEFORE;We are going to win Sunday, he says. I guarantee it.
 gridiron;rv_colts:celebrate;;13-1;Baltimore has lost one game all season. One.
 home;fan:sit;radio;18 POINTS;The bookmakers say, New York will lose by eighteen.
-street;s_namath:walk;;;Joe Namath, twenty-five, is lying in the sun in Miami.
+street;s_namath:walk;;;Joe Namath is twenty-five, and he smiles at everybody.
 dressing;coach:point;bench;;His own coach is furious. Now everybody is angry at us!
 gridiron;s_namath:throw;gridball;;Sunday. Namath is calm. Short passes, long runs.
 gridiron;rv_colts:throw;;4 INTERCEPTIONS;Baltimore throws four interceptions.
@@ -464,11 +462,11 @@ tunnel;s_namath:point;;NUMBER 1;He runs off the field with one finger in the air
 =Super Bowl III::16–7
 =Super Bowl III::18[- ]point|18
 =Super Bowl III::(finger)
-clay64|boxing|I SHOOK UP THE WORLD|43 OF 46 SAID LISTON|WHO PICKED THE KID?|Would you have picked the kid?|ali,s_liston,coach|Muhammad Ali vs. Sonny Liston
+clay64|boxing|THE KID AND THE BEAR|NOBODY PICKED THE KID|WHO PICKED THE KID?|Would you have picked the kid?|ali,s_liston,coach|Muhammad Ali vs. Sonny Liston
 ring;ali:celebrate;;AGE 22;I am the king of the world, he screams. He is twenty-two.
 ring;s_liston:punch;;;Sonny Liston is the most feared man in boxing.
 street;ali:point;;7 TO 1;The kid is called Cassius Clay. The bookmakers say seven to one against him.
-training;coach:sign;quill;43 OF 46;Forty-three of forty-six reporters pick Liston.
+training;coach:sign;quill;;Almost every reporter picks Liston.
 street;ali:run;;;He writes poems. He shouts at Liston's house in the middle of the night.
 ring;ali:run,s_liston:punch;;ROUND 1;The bell. Liston swings. And hits air.
 ring;ali:punch;;ROUND 3;Round three. Liston has a cut under his eye. The first of his life.
@@ -476,10 +474,8 @@ ring;ali:sad;;ROUND 5;Then something burns in Clay's eyes. He cannot see. He jus
 ring;ali:punch;;ROUND 6;His eyes clear. Now he hits whatever he wants.
 ring;s_liston:sit;bench;;The bell for round seven. Liston stays on his stool.
 podium;ali:lift;crown;WORLD CHAMPION;Soon after, the world learned his new name. Muhammad Ali.
-=Muhammad Ali vs. Sonny Liston::43 (of|out of) (the )?46|46
-=Muhammad Ali vs. Sonny Liston::(7|seven)[-–]?(to)?[-–]?1|7–1
-=Muhammad Ali vs. Sonny Liston::(shook up|king of the world)
-=Muhammad Ali vs. Sonny Liston::stool
+=Muhammad Ali::Liston.{0,400}(7.1|seven.to.one|underdog)
+=Muhammad Ali::king of the world|shook up the world|greatest thing that ever lived
 clark|nba|THE LOGO SHOOTER|ARENAS SOLD OUT FOR HER|WHO GOT YOU WATCHING?|Which player got you to watch?|clark,coach|Caitlin Clark
 court;clark:throw;hoop;35 FEET;She shoots from the logo. And the crowd stands up before the ball lands.
 street;clark:dribble*;;;A girl from West Des Moines, Iowa.

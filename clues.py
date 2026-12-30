@@ -283,6 +283,8 @@ C={}
 for l in L.split('\n'):
     k,t,s,rx=l.split('|',3);C[k]=(t,s,rx)
 def fact(k,page):
-    """the clue of this player if his page confirms it, else None"""
+    """the clue of this player if his page confirms it (looked up once a month), else None"""
     if k not in C: return None
-    t,s,rx=C[k];w=flat(clean(S.read('w',page))).replace("''",'').replace('’',"'");return (t,s) if re.search(rx,w) else None
+    t,s,rx=C[k]
+    def live(): return [t] if re.search(rx,re.sub(r'\s+',' ',flat(clean(S.read('w',page))).replace("''",'').replace('\u2019',"'").replace('&nbsp;',' '))) else []
+    old=S.box('clues').get(k);v=old['v'] if old and old['v']==[t] and old['day']>str(S.datetime.date.today()-S.datetime.timedelta(days=30)) else S.saved('clues',k,live,lambda a,b,y:(b,b));return (t,s) if v==[t] else None

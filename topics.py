@@ -45,6 +45,13 @@ CAPQ=["Which number surprised you most?","Who did you have on top?","Did you see
 TAG={'soccer':['#soccer','#football'],'nba':['#nba','#basketball'],'nfl':['#nfl','#americanfootball'],'boxing':['#boxing','#heavyweight'],'tennis':['#tennis','#grandslam'],'mixed':['#sports','#goat']}
 def tags(sp,names,more=()):
     L=[*TAG[sp][:2],*['#'+re.sub(r'[^0-9a-zA-ZÀ-ž]','',n).lower() for n in names if n],*more,'#sportshistory','#goat','#sportstrivia'];return ' '.join(list(dict.fromkeys(L))[:5])
+def lowc(l):
+    """a label as it stands in a sentence: World Cups, NFL MVPs"""
+    l=l.lower()
+    for x in "NBA NFL MVPs MVP WNBA MLS World Cups World Cup|Super Bowls Super Bowl|Champions Leagues Champions League|Ballon d'Ors Ballon d'Or|European Cups European Cup|US Open Cups US Opens|Europa Leagues Grand Slam|Pro Bowls French Opens Australian Opens Wimbledons Olympic Instagram Libertadores La Liga|Club World Cups UEFA Super Cups Premier League".replace('|',' ').split(' '):
+        if x.lower() not in('cups','cup','leagues','league','bowls','bowl','open','opens','la','super','world','club','grand','slam','pro','us'): l=re.sub(rf"\b{re.escape(x.lower())}\b",x,l)
+    for x in("World Cup","Super Bowl","Champions League","European Cup","US Open","Europa League","Grand Slam","Pro Bowl","La Liga","Super Cup","Premier League","MLS Cup"): l=re.sub(rf"\b{x}",x,l,flags=re.I)
+    return W.cap(l)
 def caption(sp,title,text,q,names,more=()): return dict(title=title[:95],text=f'{title}\n\n{text}\n\n{q}\n\nNumbers: Wikipedia, {datetime.date.today():%B %Y}.',tags=tags(sp,names,more))
 # ---------- duel and club war
 def score(V,A,B,d):
@@ -73,10 +80,10 @@ def pick(o,d,R,n=5):
     else: q=R.choice([[l[0],u[0]],[u[0],l[0]]])
     return win,q+[last]
 HK=[("ONLY ONE CAN WIN","{A} or {B}? Five rounds, and it goes down to the very last one."),("5 ROUNDS. 1 WINNER.","{A} against {B}. No opinions today, only numbers."),("WHO HAS BIGGER NUMBERS?","Everybody has an opinion on {A} and {B}. The numbers have one too."),("LET'S SETTLE THIS","{A} or {B}? Pick one now. No changing your mind later."),("IT GETS VERY CLOSE","{A} against {B}. I promise, you will not know the winner until the end."),("WHO WINS THE LAST ROUND?","{A}, {B}, and a fight that is decided in the last second."),("PICK ONE. RIGHT NOW.","Quick, {A} or {B}? Lock it in, because it gets tight."),("NUMBERS DON'T LIE","Put {A} next to {B}, open the book, and hold your breath."),("WHO WAS REALLY BETTER?","{A} or {B}? Dads and sons have been fighting over this for years.")]
-HC=[("WHICH CLUB IS BIGGER?","{A} or {B}? Two giants, five rounds, one page in the book."),("ONLY ONE IS BIGGER","{A} against {B}. Pick your side before the first number falls."),("WHO HAS THE FULLER SHELF?","Open the trophy rooms of {A} and {B}. Somebody is about to be very quiet."),("5 ROUNDS. 1 WINNER.","{A} against {B}, and it is decided on the last page."),("THIS WILL HURT SOMEBODY","{A} or {B}? One half of the comments will not like this."),("WHO OWNS THE HISTORY?","{A} and {B}. More than a hundred years of history in thirty seconds.")]
+HC=[("WHICH CLUB IS BIGGER?","{A} or {B}? Two giants, five rounds, one page in the book."),("ONLY ONE IS BIGGER","{A} against {B}. Pick your side before the first number falls."),("WHO HAS THE FULLER SHELF?","Open the trophy rooms of {A} and {B}. Somebody is about to be very quiet."),("5 ROUNDS. 1 WINNER.","{A} against {B}, and it is decided on the last page."),("THIS WILL HURT SOMEBODY","{A} or {B}? One half of the comments will not like this."),("WHO OWNS THE HISTORY?","{A} and {B}. All of their history in thirty seconds.")]
 HN=[("WHICH COUNTRY IS BIGGER?","{A} against {B}. Forget the last game, we take all of history."),("ONLY ONE FLAG WINS","{A} or {B}? Five rounds, and it stays close until the end."),("WHO OWNS THE WORLD CUP?","{A}, {B}, and almost a hundred years of World Cups."),("FLAGS UP. WHO WINS?","{A} against {B}. Say your flag out loud. Here we go.")]
 HT=[("WHO HAS MORE HISTORY?","{A} or {B}? Forget this season. We take all of history."),("ONE CITY WILL BE LOUD","{A} against {B}. Five rounds, and the last one decides."),("PICK YOUR TEAM","{A} or {B}? Say it out loud. No switching.")]
-SPEC={('messi','ronaldo'):("STILL FIGHTING ABOUT THIS?","Messi or Ronaldo? Twenty years of arguing, five numbers, one page."),('lebron','jordan'):("JORDAN OR LEBRON?","Jordan or LeBron? Every barbershop in America has an answer. Here are the numbers."),('maradona','pele'):("THE FIRST BIG QUESTION","Before Messi and Ronaldo, the whole world fought about these two."),('haaland','mbappe'):("WHO OWNS THE NEXT DECADE?","Mbappé or Haaland? The two heirs, and only one page for them."),('messi','pele'):("OLD KING OR NEW KING?","Pelé had three World Cups. Messi has everything else. Or does he?"),('maradona','messi'):("ARGENTINA CAN'T DECIDE","Two number tens, one country, and a question that ruins dinners."),('barca','real'):("ONLY ONE CAN BE KING","Barcelona or Real Madrid? Half the planet just picked a side."),('brady','mahomes'):("CAN HE CATCH BRADY?","Tom Brady is done. Patrick Mahomes is not. How big is the gap?"),('ali','tyson'):("ALI OR TYSON?","Ali or Tyson? Your uncle has a strong opinion on this."),('messi','mbappe'):("KING VS THE HEIR","Messi against the man who took his record. Who has the bigger book?"),('curry','lebron'):("4 RINGS EACH. NOW WHAT?","LeBron or Curry? Both have four rings, so we need other numbers."),('n_mx','n_us'):("DOS A CERO?","USA or Mexico? This one gets loud in every backyard."),('celtics','lakers'):("LAKERS OR CELTICS?","Lakers or Celtics? The oldest fight in basketball, settled in five numbers."),('djokovic','federer'):("BEAUTY OR NUMBERS?","Federer or Djokovic? The heart says one name, the book says another. Maybe."),('graf','serena'):("SERENA OR STEFFI?","Serena or Steffi? Two queens, and only one throne."),('lebron','messi'):("MESSI OR LEBRON?","Different ball, same crown. Messi against LeBron."),('amorgan','marta'):("USA OR BRAZIL?","Alex Morgan or Marta? Two queens, one page."),('hamm','wambach'):("WHO IS THE USA'S QUEEN?","Mia Hamm or Abby Wambach? Three hundred goals between them.")}
+SPEC={('messi','ronaldo'):("STILL FIGHTING ABOUT THIS?","Messi or Ronaldo? Twenty years of arguing, five numbers, one page."),('lebron','jordan'):("JORDAN OR LEBRON?","Jordan or LeBron? Every barbershop in America has an answer. Here are the numbers."),('maradona','pele'):("THE FIRST BIG QUESTION","Before Messi and Ronaldo, the whole world fought about these two."),('haaland','mbappe'):("WHO OWNS THE NEXT DECADE?","Mbappé or Haaland? The two heirs, and only one page for them."),('n_ar','n_br'):("THE BIGGEST RIVALRY?","Argentina or Brazil? One border, two colors, and no polite answers."),('n_en','n_us'):("WHO INVENTED IT BETTER?","USA or England? One gave us the game. The other gave it a new name."),('messi','pele'):("OLD KING OR NEW KING?","Pelé had three World Cups. Messi has everything else. Or does he?"),('maradona','messi'):("ARGENTINA CAN'T DECIDE","Two number tens, one country, and a question that ruins dinners."),('barca','real'):("ONLY ONE CAN BE KING","Barcelona or Real Madrid? Half the planet just picked a side."),('brady','mahomes'):("CAN HE CATCH BRADY?","Tom Brady is done. Patrick Mahomes is not. How big is the gap?"),('ali','tyson'):("ALI OR TYSON?","Ali or Tyson? Your uncle has a strong opinion on this."),('messi','mbappe'):("KING VS THE HEIR","Messi against the man who took his record. Who has the bigger book?"),('curry','lebron'):("4 RINGS EACH. NOW WHAT?","LeBron or Curry? Both have four rings, so we need other numbers."),('n_mx','n_us'):("DOS A CERO?","USA or Mexico? This one gets loud in every backyard."),('celtics','lakers'):("LAKERS OR CELTICS?","Lakers or Celtics? The oldest fight in basketball, settled in five numbers."),('djokovic','federer'):("BEAUTY OR NUMBERS?","Federer or Djokovic? The heart says one name, the book says another. Maybe."),('graf','serena'):("SERENA OR STEFFI?","Serena or Steffi? Two queens, and only one throne."),('lebron','messi'):("MESSI OR LEBRON?","Different ball, same crown. Messi against LeBron."),('amorgan','marta'):("USA OR BRAZIL?","Alex Morgan or Marta? Two queens, one page."),('hamm','wambach'):("WHO IS THE USA'S QUEEN?","Mia Hamm or Abby Wambach? Three hundred goals between them.")}
 SPEC[('mancity','manutd')]=("RED OR BLUE?","One city, two religions. Red or blue?");SPEC[('boca','river')]=("BOCA OR RIVER?","Boca or River? In Buenos Aires this question can end friendships.");SPEC[('inter','milan')]=("SAME CITY, SAME STADIUM","Milan or Inter? They share a stadium. They share nothing else.")
 SPEC[('jordan','kobe')]=("TEACHER OR STUDENT?","Kobe studied every move of Jordan. Did he pass him anywhere?");SPEC[('jordan','messi')]=("GOAT VS GOAT","Six rings against a World Cup. Jordan and Messi, side by side.");SPEC[('brady','lebron')]=("KING OR THE GOAT?","LeBron or Tom Brady? America's two kings on one page.")
 PRE5=["Two all. The last page decides.","Two all!","It is two to two. Everything on this one.","Two all! Last round.","Tied, two to two. Here it comes."]
@@ -89,6 +96,13 @@ def duel(a,b,R,V):
     r=pick(o,d,R)
     n=5
     if not r and d=='cross': r=pick(o,d,R,3);n=3
+    clear=False
+    if not r and tuple(sorted((a,b))) in SPEC:   # the pairs everybody asks for are shown even when the book has a clear answer: four to one
+        s=[[t for t,x in o if x==i] for i in(0,1)];win=int(len(s[1])>len(s[0]));L_=sorted(s[1-win],key=lambda t:-M[d][t][3]);u=[]
+        for t in sorted(s[win],key=lambda t:-M[d][t][3]):
+            if len(u)<4 and not any(t in z and z&set(u) for z in SAME): u.append(t)
+        u+=[t for t in sorted(s[win],key=lambda t:-M[d][t][3]) if t not in u][:4-len(u)]
+        if len(u)==4 and L_: r=(win,[u[3],L_[0],u[2],u[1],u[0]]);clear=True
     if not r: raise Drop('never close, or not enough numbers')
     win,q=r;w=(a,b)[win];na,nb=call(a),call(b);sc=[0,0];L=[]
     h=SPEC.get(tuple(sorted((a,b)))) or R.choice((HN if a in K.N else HT if a in K.F else HC) if club else [x for x in HK if len(x[1])])
@@ -101,13 +115,13 @@ def duel(a,b,R,V):
         lab,sub,fmt,_,sy,kind=M[d][t];x,y=A[t],B[t];v=int(y<x if kind=='old' else y>x);sc[v]+=1;hi,lo=((a,x),(b,y)) if v==0 else ((b,y),(a,x));say=V(sy)
         if '.' not in say[-2:]: say+='.'
         if d=='cross' and t=='aw': sub="BALLON D'OR / MVP"
-        L.append(beat('duel',((V(PRE5)+' ' if n==5 else 'One all. Last round. ') if i==len(q)-1 else '')+say+' '+plural(W.cap(W.result(V,call(hi[0]),call(lo[0]),hi[1],lo[1],fmt,kind,x,y)),a,b),label=lab,sub=sub,a=dict(k=a,v=x,txt=W.shown(x,fmt)),b=dict(k=b,v=y,txt=W.shown(y,fmt)),win='ab'[v],score=list(sc)))
+        L.append(beat('duel',(('' if clear else V(PRE5)+' ' if n==5 else 'One all. Last round. ') if i==len(q)-1 else '')+say+' '+plural(W.cap(W.result(V,call(hi[0]),call(lo[0]),hi[1],lo[1],fmt,kind,x,y)),a,b),label=lab,sub=sub,a=dict(k=a,v=x,txt=W.shown(x,fmt)),b=dict(k=b,v=y,txt=W.shown(y,fmt)),win='ab'[v],score=list(sc)))
     los=(a,b)[1-win];nw=call(w);sc_=sorted(sc,reverse=True);s2=f'{sc_[0]} ROUNDS TO {sc_[1]}'
-    L.append(beat('verdict',V(["{s}. This page belongs to {w}.","{s}. {w} goes into the Ledger.","By one round! The book writes down {w}.","{s}. The numbers say {w}."],s=W.cap(W.A[sc_[0]]+' to '+W.A[sc_[1]]),w=nw),win=w,score=sc,line=s2));L[-1]['say']=plural(L[-1]['say'],w)
+    L.append(beat('verdict',V(["{s}! This page is not close. {w}.","{s}. {w}, and it is loud and clear."] if clear else ["{s}. This page belongs to {w}.","{s}. {w} goes into the Ledger.","By one round! The book writes down {w}.","{s}. The numbers say {w}."],s=W.cap(W.A[sc_[0]]+' to '+W.A[sc_[1]]),w=nw),win=w,score=sc,line=s2));L[-1]['say']=plural(L[-1]['say'],w)
     q_=R.choice([("DO YOU AGREE?","So, do you agree with the book?"),("WHICH ROUND SURPRISED YOU?","Which round surprised you?"),("WHO SHOULD COME NEXT?",f"And who should face {nw} next?"),("WHAT DID WE FORGET?","Which number did we forget?")]+([] if club else [("WHO IS YOUR NUMBER ONE?","So, who is your number one?")]))
     L.append(beat('ask',q_[1],text=q_[0]));sp='mixed' if d=='cross' else sport(a);k0=M[d][q[-1]]
-    lb=', '.join(M[d][t][0].capitalize().replace("Ballon d'ors","Ballon d'Ors").replace('Nba','NBA').replace('Mvp','MVP').replace('Us ','US ') for t in q)
-    return film('clubwar' if club else 'duel',sport(b) if d=='cross' and sport(a)=='soccer' else sport(a),f"{look(a)['n']} VS {look(b)['n']}",h[0],q_[0],[] if club else [a,b],[a,b] if club else [],L,caption(sp,f'{W.cap(full(a) if not club else na)} vs {W.cap(full(b) if not club else nb)}: who has the bigger numbers?',f'{W.W(n).capitalize()} rounds: {lb}. It is {n//2}-{n//2} before the last one.',q_[1].replace('So, ','').replace('And ','').capitalize() if q_[1][:2] in('So','An') else q_[1],[W.name(look(a)['n']),W.name(look(b)['n'])]))
+    lb=', '.join(lowc(M[d][t][0]) for t in q)
+    return film('clubwar' if club else 'duel',sport(b) if d=='cross' and sport(a)=='soccer' else sport(a),f"{look(a)['n']} VS {look(b)['n']}",h[0],q_[0],[] if club else [a,b],[a,b] if club else [],L,caption(sp,f'{W.cap(full(a) if not club else na)} vs {W.cap(full(b) if not club else nb)}: who has the bigger numbers?',f'{W.W(n).capitalize()} rounds: {lb}. '+('' if clear else f'It is {n//2}-{n//2} before the last one.'),q_[1].replace('So, ','').replace('And ','').capitalize() if q_[1][:2] in('So','An') else q_[1],[W.name(look(a)['n']),W.name(look(b)['n'])]))
 def plural(s,*ks):
     for k in ks:
         if k in K.F and k!='washington': s=W.many(s,K.F[k][2])
@@ -179,7 +193,7 @@ def race(w,ks,R,V):
        beat('verdict',V(["{a} wins the race. Into the Ledger.","The Ledger writes down {a}.","First across the line, {a}."],a=call(o[0])),win=o[0],score=[fin[o[0]],fin[second]],line=f'{txt(fin[o[0]])} {noun.upper()}'[:26] if w!='pts' else f'{fin[o[0]]:,} POINTS')]
     q=R.choice([("WHO DID YOU PICK?","Be honest. Who did you pick at the start?"),("WHO IS MISSING HERE?","Who is missing on this track?"),("WHO WINS IN FIVE YEARS?","And who wins this race in five years?") if any(not club and max(D[k])>=now-1 for k in ks) else ("DID YOU SEE THAT COMING?","Did you see that coming?")])
     b.append(beat('ask',q[1],text=q[0]));sp=sport(ks[0])
-    f=film('goatrace',sp,{'cg':'THE GOAL RACE','ig':'THE COUNTRY RACE','pts':'THE SCORING RACE','ko':'THE KNOCKOUT RACE','gs':'THE GRAND SLAM RACE'}.get(w,'THE TITLE RACE' if club else 'THE RECORD RACE'),hk,q[0],ks,[],b,caption(sp,f"{', '.join(W.cap(x) for x in names[:-1])} or {W.cap(names[-1])}: who was faster?",f"{lab.capitalize() if w not in('pts',) else 'NBA points'} "+(f'at the same age, up to {times[-1]}.' if not club else f'year by year, from {times[0]} to {times[-1]}.')+(' Club goals in all competitions, season by season.' if w=='cg' else ''),q[1],[W.name(look(k)['n']) for k in fav[:2]]))
+    f=film('goatrace',sp,{'cg':'THE GOAL RACE','ig':'THE COUNTRY RACE','pts':'THE SCORING RACE','ko':'THE KNOCKOUT RACE','gs':'THE GRAND SLAM RACE'}.get(w,'THE TITLE RACE' if club else 'THE RECORD RACE'),hk,q[0],ks,[],b,caption(sp,f"{', '.join(W.cap(x) for x in names[:-1])} or {W.cap(names[-1])}: who was faster?",f"{lowc(lab)} "+(f'at the same age, up to {times[-1]}.' if not club else f'year by year, from {times[0]} to {times[-1]}.')+(' Club goals in all competitions, season by season.' if w=='cg' else ''),q[1],[W.name(look(k)['n']) for k in fav[:2]]))
     if club: f['who']={k:runner(k) for k in ks}
     return f
 def runner(k):
@@ -303,7 +317,7 @@ def guess(k,R,V):
             if q.get('college'): hard.append(('text',short(q['college']),'COLLEGE',f"College? {q['college']}.",None))
             t='SUPER BOWL' if s=='nfl' else lgn+' TITLE'
             if q.get('ch'): tro.append(('trophy',f"{q['ch']} {t}"+('S' if q['ch']>1 else ''),'WON',f"{W.cap(W.W(q['ch']))} ring{'s' if q['ch']>1 else ''}.",None))
-            if q.get('mvp'): tro.append(('trophy',f"{q['mvp']} MVP AWARD"+('S' if q['mvp']>1 else ''),'REGULAR SEASON',f"{'M V P. Once.' if q['mvp']==1 else W.cap(W.W(q['mvp']))+' M V P awards.' if 0 else ('One MVP trophy.' if q['mvp']==1 else W.cap(W.W(q['mvp']))+' MVP trophies.')}",None))
+            if q.get('mvp'): tro.append(('trophy',f"{q['mvp']} MVP AWARD"+('S' if q['mvp']>1 else ''),'REGULAR SEASON','One MVP trophy.' if q['mvp']==1 else W.cap(W.W(q['mvp']))+' MVP trophies.',None))
             sh=[('number',look(k)['no'],f'{his.upper()} JERSEY',f"The number on {his} jersey, {W.W(int(look(k)['no'])) if look(k)['no']!='0' else 'zero'}.",None)]
             C=hard[:3]+(pl[:1] if len(pl)>1 else [])+tro[:1]+(tro[1:] if len(pl)<2 else [])+pl[-1:]
             if len(C)<5: C=C[:-1]+sh+C[-1:]
@@ -330,7 +344,7 @@ def guess(k,R,V):
     he_='HER' if w else 'HIM';hk=R.choice([(f'CAN YOU NAME {he_}?',f"You know this {'woman' if w else 'man'}. Say the name before the lights come on."),('WHO AM I?',"Somebody stands in the dark. Every clue gives a little more light."),('6 CLUES. 1 NAME.' if len(C)==6 else '5 CLUES. 1 NAME.',"First name that comes to your mind, lock it in. Then listen."),(f'WHO IS {he_[0]+he_[1:] if 0 else ("SHE" if w else "HE")}?',"Most people need the last clue. Let's see how fast you are.")])
     b=[beat('hook',hk[1],who=[k],text=hk[0])]+[beat('clue',c[3],n=i+1,type=c[0],text=c[1],sub=c[2],**({'kit':c[4]} if c[4] else {})) for i,c in enumerate(C)]
     b+=[beat('wait',"Three. Two. One.",text='LAST CHANCE',sec=3),beat('reveal',f"{full(k)}!",k=k,line=full(k).upper()),beat('ask',"How many clues did you need?",text='HOW MANY CLUES DID YOU NEED?')]
-    return film('guess',s,'GUESS THE PLAYER' if s in('soccer','nba','nfl') else 'GUESS THE CHAMPION',hk[0],'HOW MANY CLUES DID YOU NEED?',[k],[],b,caption(s,f"{W.W(len(C)).capitalize()} clues, one {'legend' if fame(k)>=8 else 'star'}. Can you name {he_.lower()}?",f"From a hard first clue to an easy last one. Say the name before the lights come on.","How many clues did you need?",['guesstheplayer','soccerquiz' if s=='soccer' else 'sportsquiz'],['#trivia']))
+    return film('guess',s,'GUESS THE PLAYER' if s in('soccer','nba','nfl') else 'GUESS THE CHAMPION',hk[0],'HOW MANY CLUES DID YOU NEED?',[k],[],b,caption(s,R.choice([f"{W.W(len(C)).capitalize()} clues, one {'legend' if fame(k)>=8 else 'star'}. Can you name {he_.lower()}?",f"Can you name this {'woman' if w else 'man'} before the last clue?",f"Who is {'she' if w else 'he'}? {W.W(len(C)).capitalize()} clues in the dark",f"Guess the {'player' if s in('soccer','nba','nfl') else 'champion'}: how many clues do you need?"]),f"First clues: {C[0][1].lower().capitalize()}, {C[1][1].title() if len(C[1][1])>4 else C[1][1]}. The last one is easy, so say the name before the lights come on.","How many clues did you need?",['guesstheplayer','soccerquiz' if s=='soccer' else 'sportsquiz'],['#trivia']))
 # ---------- top lists and rankings
 def person(n):
     """key of somebody we can show, for a name in a list"""
@@ -375,7 +389,7 @@ def topfilm(id,rows,typ,sp,title,lab,sub,hook,say,fmt,R,V,names=None,capt=None,a
     if len(low)>=2: b.append(beat('rank',V(["We start at {o}. {x}, {v}.","Number {o}. {x}, with {v}.","Down here at {o}, {x}. {v}!"],o=W.W(n),x=nm(T[-1]),v=sd(T[-1][1]))+(f" {nm(T[2])} is third." if n>3 else ''),label=lab,sub=sub,rows=[row(x) for x in reversed(low)]))
     if miss and typ=='p':
         i,x=miss;r=n+i+1
-        if all(rest[j][1]>x[1] for j in range(i)) and x[1]!=T[-1][1] and r<=14 and (i+1>=len(rest) or rest[i+1][1]<x[1]): b.append(beat('count',f"And {call(x[2])}? Only number {W.W(r)}.",label=lab,sub=f'NUMBER {r}',k=x[2],v=x[1],txt=txt(x[1])))
+        if all(rest[j][1]>x[1] for j in range(i)) and x[1]!=T[-1][1] and r<=14 and (i+1>=len(rest) or rest[i+1][1]<x[1]): b.append(beat('count',f"And {call(x[2])}? {W.cap(sd(x[1]))}. Only number {W.W(r)}.",label=lab,sub=f'NUMBER {r}',k=x[2],v=x[1],txt=txt(x[1])))
     if n>3:
         x=T[1];tie=T[1][1]==T[2][1] or T[0][1]==T[1][1]
         if not tie: b.append(beat('count' if x[2] and not club else 'rank',V(["Second place. {x}, {v}.","So close to the top. {x}, {v}."],x=nm(x),v=sd(x[1])),label=lab,sub='NUMBER 2',**(dict(k=x[2],v=x[1],txt=txt(x[1])) if x[2] and not club else dict(rows=[row(T[2]),row(x)]))))
@@ -389,7 +403,7 @@ def topfilm(id,rows,typ,sp,title,lab,sub,hook,say,fmt,R,V,names=None,capt=None,a
     if len(tied)==1 and top[2]: b.append(beat('verdict',color(V(["{x} signs the top of this page.","The first line of this page belongs to {x}.","Into the Ledger, in gold ink. {x}."],x=nm(top)),top[2],V),win=top[2],score=[top[1],T[1][1]],line=f'{txt(top[1])} {lab}'[:26] if len(f'{txt(top[1])} {lab}')<=26 else txt(top[1])))
     q=ask or R.choice([("WHO DID YOU EXPECT?","Honestly, who did you expect up there?"),("WHO CAN BREAK THIS?","Who can ever break this record?"),("WHO IS MISSING FOR YOU?","Who is missing for you?"),("DID YOU GET NUMBER ONE?","Did you get number one right?")])
     b.append(beat('ask',q[1],text=q[0]));who=[] if club else list(dict.fromkeys(H+ks+[x['k'] for x in b if x.get('k')]));cl=list(dict.fromkeys(H+ks)) if club else []
-    return film('top',sp,title,hook,q[0],who,cl,b,caption(sp,capt or f"{say.split('. ')[0].rstrip('.?!')}?" if '?' in say.split('. ')[0] else capt or f'{title.title()}: the top {n}',f"{lab.capitalize() if not lab.startswith(('NBA','NFL','MLS','MVP','LA ')) else lab}{', '+sub.lower() if sub else ''}. Number one: {txt(top[1])}." ,q[1],[nm(x) for x in T[:2]] if typ=='p' else [title]))
+    return film('top',sp,title,hook,q[0],who,cl,b,caption(sp,capt or f"{say.split('. ')[0].rstrip('.?!')}?" if '?' in say.split('. ')[0] else capt or f'{title.title()}: the top {n}',f"{lowc(lab)}{', '+sub.lower() if sub else ''}. Number one: {txt(top[1])}." ,q[1],[nm(x) for x in T[:2]] if typ=='p' else [title]))
 COND=dict(eng=lambda r:r[0][1]==r[1][1],sbteam=lambda r:r[0][1]==r[1][1]>r[2][1],ucltitles=lambda r:r[0][1]>2*r[1][1],wcteam=lambda r:sum(x[1]>0 for x in r)==8,wcteamgoals=lambda r:r[1][1]>=200>r[2][1],nflmvp=lambda r:sum(x[1]>3 for x in r)>=2,gsw=lambda r:r[0][0] not in('Serena Williams','Steffi Graf'),wkm=lambda r:r[0][1]>=417,wkw=lambda r:r[0][1]>=364 and r[0][0]!='Serena Williams',wkmrow=lambda r:230<=r[0][1]<=245,nflptd=lambda r:r[0][1]>600>=r[1][1],nflctd=lambda r:r[0][1]>150,uclwins=lambda r:r[0][1]==6,wcteampart=lambda r:r[0][1]>r[1][1] and r[0][0]=='Brazil',nbalost=lambda r:r[0][0]=='Los Angeles Lakers',nbamvp=lambda r:dict(map(tuple,r)).get('LeBron James')==4,el=lambda r:r[0][0]=='Sevilla',liberta=lambda r:r[0][0] not in('Boca Juniors','River Plate'),copa=lambda r:r[0][0]!='Brazil',mlsgoals=lambda r:r[0][0]=='Chris Wondolowski',plhatclub=lambda r:r[0][1]-r[1][1]<=5,intcaps=lambda r:r[0][1]>=200,plclean=lambda r:r[0][1]>=200,plapps=lambda r:r[0][1]>=600,nbagp=lambda r:r[0][0]=='LeBron James',nbareb=lambda r:r[1][1]>20000>r[2][1],nba1game=lambda r:r[0][1]==100,nfl=lambda r:1,ballonc=lambda r:r[0][0]!='Brazil',fees=lambda r:r[0][1]>200,wcwomen=lambda r:r[0][1]>=17,wkmx=lambda r:1,fra=lambda r:r[0][0].startswith('Paris'),mlscup=lambda r:r[0][0].endswith('Galaxy'),nflpow=lambda r:r[0][1]>r[1][1]+3,spa=lambda r:r[0][0]=='Real Madrid')
 def top(i,R,V):
     import tops as T
@@ -414,13 +428,13 @@ def rank(t,ks,R,V):
        beat('count' if not c else 'rank',f"Second place, {o[1]}. {W.cap(sd(D[1][1]))}. So who is left?",label=lab,sub='NUMBER 2',**(dict(k=D[1][0],v=D[1][1],txt=W.shown(D[1][1],fmt)) if not c else dict(rows=[row(D[2]),row(D[1])]))),
        beat('rank',V(["{x}! {v}. Top of the page.","{x}, with {v}. Did you have that?","Number one of these, {x}. {v}!"],x=W.cap(o[0]),v=W.cap(sd(D[0][1]))),label=lab,sub=sub,rows=[row(x) for x in reversed(D)]),beat('verdict',color(V(["{x} signs this page.","The Ledger underlines {x}."],x=W.cap(o[0])),D[0][0],V),win=D[0][0],score=[D[0][1],D[1][1]],line=f'NUMBER 1 OF {n}')]
     q=R.choice([("HOW MANY DID YOU GET?","How many did you put in the right place?"),("WHO DID YOU HAVE ON TOP?","Who did you have on top?")]);b.append(beat('ask',q[1],text=q[0]));s=sport(ks[0]) if d!='cross' else next(sport(k) for k in ks if sport(k)!='soccer')
-    return film('top',s,'PUT THEM IN ORDER',hk,q[0],[] if c else list(ks),list(ks) if c else [],b,caption(s if d!='cross' else 'mixed',f"{', '.join(W.cap(call(k)) for k in ks[:-1])} and {W.cap(call(ks[-1]))}: can you put them in order?",f"The number: {lab.lower() if d not in('nba','nfl') else lab}{', '+sub.lower() if sub else ''}.",q[1],[W.name(look(k)['n']) for k in sorted(ks,key=lambda k:-fame(k))[:2]]))
+    return film('top',s,'PUT THEM IN ORDER',hk,q[0],[] if c else list(ks),list(ks) if c else [],b,caption(s if d!='cross' else 'mixed',f"{', '.join(W.cap(call(k)) for k in ks[:-1])} and {W.cap(call(ks[-1]))}: can you put them in order?",f"The number: {lowc(lab)}{', '+sub.lower() if sub else ''}.",q[1],[W.name(look(k)['n']) for k in sorted(ks,key=lambda k:-fame(k))[:2]]))
 # ---------- one number that makes no sense
 def number(t,k,R,V):
     """one athlete has more of it than several famous others together"""
     d=dom(k);lab,sub,fmt,_,sy,kind=M[d][t];v=values(k,d).get(t);c=isC(k)
     if not v: raise Drop('no number')
-    pool=[x for x in(P.P if isP(k) else U.P if isU(k) else K.C if k in K.C else K.N if k in K.N else K.F) if x!=k and dom(x)==d and fame(x)>=(8 if d in('soccer','nba','nfl') else 7)];D={}
+    above=0;pool=[x for x in(P.P if isP(k) else U.P if isU(k) else K.C if k in K.C else K.N if k in K.N else K.F) if x!=k and dom(x)==d and fame(x)>=(8 if d in('soccer','nba','nfl') else 7)];D={}
     for x in pool:
         q=S.box({'soccer':'players','women':'players','club':'clubs','nation':'clubs','team':'clubs'}.get(d,'us')).get(x)
         if not q: continue
@@ -430,7 +444,10 @@ def number(t,k,R,V):
             try: z=values(x,d).get(t)
             except Exception: z=None
             finally: S.OFF=off
+        if t in('ag','ig','wcg','ucg','cg') and isP(x) and P.P[x][12] in 'gd' or z and z<v*.1: continue
         if z and z<v*.75: D[x]=z
+        elif z and z>v: above+=1
+    if above>7: raise Drop('not special: many have more')
     best=None;L=sorted(D)
     if len(L)<3: raise Drop('nobody to compare with')
     for _ in range(4000):
@@ -444,14 +461,14 @@ def number(t,k,R,V):
     live.sort(key=lambda x:x[1]);s=sum(z for _,z in live);n=len(live);nk=call(k);sd=lambda x:W.said(x,fmt);tx=lambda x:W.shown(x,fmt);noun=sy[0].rstrip('.').split(',')[0]
     he='she' if not c and woman(k) else 'they' if c else 'he';hk,hs=R.choice([('THIS NUMBER IS UNREAL',f"There is one number next to {nk} that looks like a typo."),(f'1 AGAINST {n}',f"{nk} alone against {W.W(n)} legends together. Sounds unfair? Wait."),('ONE NUMBER. NO SENSE.',f"I checked this number three times. {nk}, and it makes no sense."),('IS THIS A TYPO?',f"Somebody wrote a number next to {nk}, and I thought it was a mistake.")])
     if c: hs=hs.replace('legends','famous names')
-    names=', '.join(W.cap(call(x)) for x,_ in live[:-1])+' and '+W.cap(call(live[-1][0]))
+    names=W.cap(', '.join(call(x) for x,_ in live[:-1])+' and '+call(live[-1][0]))
     b=[beat('hook',W.cap(hs),text=hk,**({'clubs':[k]+g} if c else {'who':[k]+g})),
        beat('rank',f"First, the others. {names}. All of them huge.",label=lab,sub=sub,rows=[dict(k=x,v=z,txt=tx(z)) for x,z in live]),
        beat('count',f"Now put all {W.W(n)} together. {W.cap(sd(s))}.",label='ALL '+str(n)+' TOGETHER',sub=lab,k=live[-1][0],v=s,txt=tx(s)),
        beat('count',f"And {nk}, all alone? {W.cap(sd(v))}!",label=lab,sub=sub or 'ALL ALONE',k=k,v=v,txt=tx(v)),
        beat('verdict',V(["One beats {n}. Read that again.","{x}, more than all {n} together.","One name, one line, {n} legends behind it."] if not c else ["One beats {n}. Read that again.","{x}, more than all {n} together."],x=W.cap(nk),n=W.W(n)),win=k,score=[v,s],line=f'{tx(v)} BEATS {tx(s)}')]
     q=R.choice([("WHO COMES CLOSEST?","Who comes closest in your lifetime?"),("WILL ANYBODY BEAT THIS?","Will anybody ever beat this?"),("DID YOU KNOW THIS?","Honestly, did you know this?")]);b.append(beat('ask',q[1],text=q[0]));sp=sport(k)
-    return film('number',sp,f"{look(k)['n']} AGAINST {n}"[:26],hk,q[0],[] if c else [k]+g,[k]+g if c else [],b,caption(sp,f"{W.cap(nk)} has more than {names} together",f"{lab.capitalize() if d not in('nba','nfl') else lab}{', '+sub.lower() if sub else ''}: {tx(v)} against {tx(s)}.",q[1],[W.name(look(k)['n']),W.name(look(live[-1][0])['n'])]))
+    return film('number',sp,f"{look(k)['n']} AGAINST {n}"[:26],hk,q[0],[] if c else [k]+g,[k]+g if c else [],b,caption(sp,f"{W.cap(nk)} has more than {names[:1].lower()+names[1:] if names.startswith('The ') else names} together",f"{lowc(lab)}{', '+sub.lower() if sub else ''}: {tx(v)} against {tx(s)}.",q[1],[W.name(look(k)['n']),W.name(look(live[-1][0])['n'])]))
 # ---------- looks of people who only appear in lists
 from extras import X
 def build(t,no=0):

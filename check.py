@@ -22,7 +22,7 @@ def film(f):
         k=b['kind'];s=b.get('say','');c=W.count(s);n+=c
         if k not in KINDS: A('kind '+k)
         if c>(32 if k in('race','rank') else 26 if k=='duel' else 24): A(f'{k} says too much ({c}): '+s)
-        if '{' in s or '  ' in s or ' None' in s or re.search(r'\.\.|\?\?|\b(?!twenty)(\w+) \1\b(?!,)',s.replace('Boutros','')) and not re.search(r'that that|had had|very very',s): A('odd words: '+s)
+        if '{' in s or '  ' in s or re.search(r'\bNone\b(?! (has|came|of))',s) or re.search(r'\.\.|\?\?|\b(?!twenty)(\w+) \1\b(?!,)',s.replace('Boutros','')) and not re.search(r'that that|had had|very very',s): A('odd words: '+s)
         for x in b.get('who',[]) or []:
             q=x if isinstance(x,str) else x['k']
             if not has(q): A('unknown '+str(q))
@@ -49,6 +49,6 @@ def film(f):
     if not 40<=n<=135: A(f'{n} words')
     c=f['caption']
     if len(c['tags'].split())!=5 or len(c['title'])>100 or not c['text']: A('caption '+c['tags'])
-    if re.search(r'\b(tag a|share (this|it)|follow (us|me|for)|save this|like (this|if))\b',c['text'].lower()): A('bait in the caption')
+    if re.search(r'\b(tag a|share (this|it)|follow (us|me|for)|save this|like (this (video|reel|post)|if))\b',c['text'].lower()): A('bait in the caption')
     if not f.get('src') or any('None' in x for x in f['src']): A('no source')
     return e

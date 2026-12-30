@@ -4,19 +4,19 @@ import sources as S;S.OFF='1'
 import topics as Q,players as P,us as U,clubs as K,tops as T,stories as Y,check,metrics
 R=random.Random(147);DAYS=365;RES=200
 FIRST='''duel:messi:ronaldo guess:pulisic race:pts:lebron-jordan-kobe story:leicester
-club:real:barca num:bo:messi story:brady199
-race:cg:messi-ronaldo-mbappe-haaland guess:pele duel:lebron:jordan club:n_us:n_mx
-top:wcgoals duel:maradona:pele num:ch:brady
-story:usa99 club:liverpool:manutd race:ptd:mahomes-brady-rodgers guess:maradona
-duel:mbappe:haaland top:nba3 num:uc:real
-story:pele58 guess:yamal duel:ali:tyson club:n_br:n_ar
-race:ig:pele-neymar-r9-messi top:nbapts story:remontada
-duel:messi:lebron club:milan:inter guess:haaland top:intgoals
-story:flugame num:ig:ronaldo race:uc:real-milan-liverpool-barca
-duel:serena:graf club:n_us:n_en guess:ronaldinho story:istanbul
-top:fees race:gs:djokovic-federer-nadal num:wc:pele
-story:donovan91 duel:marta:amorgan guess:lebron club:bayern:real
-duel:messi:pele race:ko:tyson-ali-foreman-louis top:ballon'''.split('\n')
+club:real:barca num:ch:brady story:usa99
+duel:mbappe:haaland guess:pele club:n_us:n_mx race:ko:tyson-ali-foreman
+num:bo:messi duel:lebron:jordan story:denmark92
+duel:cruyff:maradona club:liverpool:manutd race:ptd:mahomes-peyton-rodgers guess:yamal
+race:cg:messi-ronaldo-mbappe-haaland duel:ali:tyson story:pele58 num:uc:real
+club:n_br:n_ar guess:lebron duel:marta:amorgan
+duel:messi:pele story:istanbul top:nbatitles race:uc:real-liverpool-barca
+duel:ronaldo:lewa story:flugame club:milan:inter
+top:wcgoals duel:serena:graf story:donovan91 guess:ronaldinho
+num:ig:ronaldo duel:beckham:zidane race:pts:curry-durant-harden club:real:bayern
+duel:messi:lebron story:aguero club:n_us:n_pt
+race:gs:djokovic-federer-nadal num:wf:n_br story:iceland
+top:nbapts guess:haaland story:messi22'''.split('\n')
 C={}   # topic -> (score, format, us?)
 def add(t,s): C.setdefault(t,s)
 def fam(k): return Q.fame(k)
@@ -26,8 +26,9 @@ def cands():
         if P.P[a][12]=='g' or P.P[b][12]=='g' or fam(a)+fam(b)<16: continue
         add(f'duel:{a}:{b}',fam(a)+fam(b)-abs(era(a)-era(b))/30-abs(grp(a)-grp(b))*.8)
     for a,b in itertools.combinations(wom,2): add(f'duel:{a}:{b}',fam(a)+fam(b)-.5-abs(era(a)-era(b))/30)
+    pos=lambda k:next((t for t in('ptd','sk','cyd','ryd') if (S.box('us').get(k,{}).get('v') or {}).get(t)),'') if U.sport(k)=='nfl' else ''
     for a,b in itertools.combinations(U.P,2):
-        if U.sport(a)==U.sport(b) and U.woman(a)==U.woman(b): add(f'duel:{a}:{b}',fam(a)+fam(b))
+        if U.sport(a)==U.sport(b) and U.woman(a)==U.woman(b): add(f'duel:{a}:{b}',fam(a)+fam(b)-(0 if pos(a)==pos(b) else 4))
     for a in 'messi ronaldo mbappe neymar beckham pele maradona'.split():
         for b in 'lebron jordan curry brady mahomes kobe'.split(): add(f'duel:{a}:{b}',fam(a)+fam(b)-.4)
     for a,b in itertools.combinations(['lebron','jordan','curry','kobe','shaq'],2): pass
@@ -50,7 +51,7 @@ def cands():
             if len(g)==n and all(len(set(g)&set(o))<n-1 for o in got): got.add(g)
         for g in got: g=sorted(g,key=lambda x:-fam(x));add(f'race:{w}:'+'-'.join(g),2*sum(map(fam,g))/n)
     ys=S.box('years');has=lambda w,L:[k for k in L if f'{k}.{w}' in ys]
-    fw=[k for k in men if P.P[k][12] in 'fm'];groups('cg',[k for k in has('cg',fw) if fam(k)>=8 and P.P[k][12]=='f'],4,55);groups('cg',[k for k in has('cg',fw) if fam(k)>=8],3,25);groups('ig',[k for k in has('ig',fw) if P.P[k][12]=='f' and fam(k)>=7.5],4,45)
+    fw=[k for k in men if P.P[k][12] in 'fm'];groups('cg',[k for k in has('cg',fw) if fam(k)>=8 and P.P[k][12]=='f'],4,70);groups('cg',[k for k in has('cg',fw) if fam(k)>=8],3,35);groups('ig',[k for k in has('ig',fw) if P.P[k][12]=='f' and fam(k)>=7.5],4,55)
     A=[k for k in U.P if k not in('taurasi','clark','ajaw')];groups('pts',has('pts',A),3,26);groups('ptd',has('ptd',A),3,10);groups('pyd',has('pyd',A),3,6);groups('ryd',has('ryd',['emmitt','bsanders','payton','dhenry','saquon']),3,4);groups('cyd',has('cyd',['jrice','moss','gonzalez','kelce','gronk','jefferson']),3,4);groups('ko',has('ko',A),3,14)
     groups('gs',has('gs',[k for k in A if not U.woman(k)]),3,8);groups('gs',has('gs',[k for k in A if U.woman(k)]),3,8)
     for w,L,n,k in(('lg',list(K.C),3,24),('uc',list(K.C),3,10),('wt',list(K.N),3,6)): groups(w,has(w,L),n,k)
@@ -64,8 +65,8 @@ def cands():
         for _ in range(k*40):
             g=sorted(set(R.choices(L,[fam(x)**5 for x in L],k=5)));t=R.choice(ts)
             if len(g)==5 and sum(x.startswith('rank:') and x.split(':')[1]==t and d==Q.dom(x.split(':')[2].split('-')[0]) for x in C)<k: add(f'rank:{t}:'+'-'.join(R.sample(g,5)),1.9*sum(map(fam,g))/5)
-    f8=[k for k in men if fam(k)>=8.3 and P.P[k][12]!='g'];ranks(f8,'soccer','ag ig wcg ucg lg ic gpg'.split(),9);ranks(wom,'women',['ig','ic'],3);ranks([k for k in K.C if fam(k)>=8.5 and lg(k) not in('us','mx','ar','br')],'club',['lg','cap','since','cu'],4);ranks([k for k in K.N if fam(k)>=8.5],'nation',['wg','ww','wp'],4)
-    ranks([k for k in U.P if U.sport(k)=='nba' and not U.woman(k)],'nba',['pts','ppg','st','a1'],5);ranks([k for k in U.P if U.sport(k)=='nfl' and k in S.box('us') and S.box('us')[k]['v'].get('ptd')],'nfl',['ptd','pyd'],4);ranks([k for k in U.P if U.sport(k)=='boxing'],'boxing',['ko','wn','kop'],4);ranks([k for k in U.P if U.sport(k)=='tennis'],'tennis',['ti','gs','wk'],4)
+    f8=[k for k in men if fam(k)>=8.3 and P.P[k][12]!='g'];ranks(f8,'soccer','ag ig wcg ucg lg ic gpg'.split(),18);ranks(wom,'women',['ig','ic'],3);ranks([k for k in K.C if fam(k)>=8.5 and lg(k) not in('us','mx','ar','br')],'club',['lg','cap','since','cu'],4);ranks([k for k in K.N if fam(k)>=8.5],'nation',['wg','ww','wp'],4)
+    ranks([k for k in U.P if U.sport(k)=='nba' and not U.woman(k)],'nba',['pts','ppg','st','a1'],8);ranks([k for k in U.P if U.sport(k)=='nfl' and k in S.box('us') and S.box('us')[k]['v'].get('ptd')],'nfl',['ptd','pyd'],4);ranks([k for k in U.P if U.sport(k)=='boxing'],'boxing',['ko','wn','kop'],4);ranks([k for k in U.P if U.sport(k)=='tennis'],'tennis',['ti','gs','wk'],4)
     for k in P.P:
         for t in('wc','bo','uc','lg','ig','wcg','ucg','ag','ic','ol','big'):
             if fam(k)>=8: add(f'num:{t}:{k}',2*fam(k)-.3+{'bo':1,'wc':1,'ig':.5,'uc':.5}.get(t,-.5))
@@ -80,10 +81,14 @@ def cands():
         for t in('ch','mv','fi'): add(f'num:{t}:{k}',2*fam(k)-.6)
     for k in Y.B: add(f'story:{k}',20)
 # topics of one kind that a year needs: (format, us) -> how many, and how often one person may turn up in it
-NEED={('duel',0):205,('duel',1):115,('clubwar',0):140,('clubwar',1):32,('goatrace',0):128,('goatrace',1):62,('guess',0):148,('guess',1):56,('top',0):150,('top',1):56,('number',0):155,('number',1):62,('story',0):80,('story',1):60}
-CAP={'duel':7,'clubwar':9,'goatrace':11,'number':2,'top':99,'guess':1,'story':9}
+NEED={('duel',0):265,('duel',1):130,('clubwar',0):180,('clubwar',1):36,('goatrace',0):165,('goatrace',1):72,('guess',0):148,('guess',1):56,('top',0):200,('top',1):80,('number',0):185,('number',1):72,('story',0):80,('story',1):60}
+CAP={'duel':8,'clubwar':11,'goatrace':13,'number':3,'top':99,'guess':1,'story':9}
 def main():
-    cands();ok={};n=0;bad={}
+    cands()
+    for t in ' '.join(FIRST).split():   # the same pair the other way round is the same film
+        q=t.split(':')
+        if q[0] in('duel','club'): C.pop(f'{q[0]}:{q[2]}:{q[1]}',None)
+    ok={};n=0;bad={}
     kind=lambda t:{'duel':'duel','club':'clubwar','race':'goatrace','guess':'guess','story':'story','top':'top','rank':'top','num':'number'}[t.split(':')[0]]
     first=' '.join(FIRST).split();order=first+sorted((t for t in C if t not in first),key=lambda t:-C[t]-R.random()*1.2);cnt={};use={}
     for t in order:
@@ -101,7 +106,7 @@ def main():
         for x in main_: use[f0,x]=use.get((f0,x),0)+1
         who=[x for x in dict.fromkeys(list(f['clubs'] or f['who'])) if not x[:3] in('rv_','mt_','gk_') and x not in('coach','fan')] if f0 not in('number',) else main_
         if f0=='story': who=[x for x in Y.B[t[6:]]['who'] if x in P.P or x in U.P or x in K.C][:2] or [t[6:]]
-        ok[t]=dict(t=t,format=f['format'],sport='mixed' if 'BALLON' in str(f) and us and Q.isP(main_[0]) else f['sport'],who=who[:5],text=(f"{f['caption']['title']} Hook: {f['hook'].capitalize()}")[:200],s=C.get(t,20),us=us)
+        ok[t]=dict(t=t,format=f['format'],sport='mixed' if f0=='duel' and Q.sport(main_[0])!=Q.sport(main_[1]) else f['sport'],who=who[:5],text=((f"Guess the player from clues: {Q.full(main_[0])}." if f0=='guess' else f['caption']['title'])+f" Hook: {f['hook'].capitalize()}")[:220],s=C.get(t,20),us=us)
     miss=[t for t in first if t not in ok]
     print('usable',len(ok),cnt,'first missing',{t:bad.get(t) for t in miss});json.dump(bad,open('/tmp/bad.json','w'),indent=0)
     # ---------- the calendar: no format twice a day, at most one US entry (two on some weekends), nobody two days in a row

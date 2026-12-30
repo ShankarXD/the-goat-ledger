@@ -2,7 +2,7 @@ vardy|soccer|FACTORY TO CHAMPION|RELEASED AT SIXTEEN|WHO DID THEY MISS TOO?|Who 
 stadium;vardy:celebrate;;11 IN A ROW;Eleven league games in a row with a goal. A Premier League record.
 training;vardy:sad*,coach:walk;;;At sixteen his club sends him away. Too small.
 street;vardy:walk;;;So he works in a factory, making medical splints.
-training;vardy:run;;30 POUNDS A WEEK;In the evening he plays for thirty pounds a week.
+training;vardy:run;;120 POUNDS A WEEK;In the evening he plays for a hundred twenty pounds a week.
 rain;vardy:kick;;;Small fields, a few hundred people, a lot of mud.
 training;vardy:celebrate;;1 MILLION POUNDS;At twenty-five, Leicester pays a million pounds for him. A record for non-league.
 stadium;vardy:sad;;;The first year goes badly. He thinks about quitting.
@@ -11,7 +11,7 @@ stadium;vardy:run;;;Then he scores against Manchester United. And does not stop.
 stadium;vardy:kick;;CALLED BY ENGLAND;England calls him at twenty-eight.
 podium;vardy:lift;cup;CHAMPION OF ENGLAND;Four years after non-league, he lifts the Premier League.
 =Jamie Vardy::splints
-=Jamie Vardy::£30
+=Jamie Vardy::£120 a week
 =Jamie Vardy::£1&nbsp;million|£1 million
 =Jamie Vardy::(eleven|11) consecutive
 =Jamie Vardy::(quit|leaving|give up|convinced)
@@ -31,14 +31,14 @@ podium;kante:lift,pogba:celebrate;cup;4 YEARS;From unknown in France to champion
 =N'Golo Kanté::Leicester
 =N'Golo Kanté::(shy|timid)
 =N'Golo Kanté::consecutive.{0,80}(league|title|seasons)|back-to-back|two different clubs
-griezmann|soccer|TOO SMALL FOR FRANCE|SIX CLUBS SAID NO|WHO ELSE DID THEY MISS?|Who else did the scouts get wrong?|griezmann,coach|Antoine Griezmann
+griezmann|soccer|TOO SMALL FOR FRANCE|CLUB AFTER CLUB SAID NO|WHO ELSE DID THEY MISS?|Who else did the scouts get wrong?|griezmann,coach|Antoine Griezmann
 stadium;griezmann:kick;;WORLD CUP FINAL;World Cup final, 2018. Antoine Griezmann puts the ball on the spot.
 street;griezmann:juggle*;;;He was a boy in Mâcon, always with a ball.
 training;griezmann:sad*,coach:walk;;TOO SMALL;Club after club in France sends him home. Too small.
 training;griezmann:dribble*;;;At a tournament in Paris, a Spanish scout sees him.
-home;griezmann:sit*;;;The scout gives him a note. Do not open it until you are home.
+training;griezmann:run*;cone;;Come for one week, he says. The week becomes two.
 airport;griezmann:walk*,coach:walk;suitcase;AGE 14;At fourteen he moves to Spain, to Real Sociedad.
-home;griezmann:sad*;bed;;He is far away from his family, and many nights are hard.
+home;griezmann:sad*;bed;;He is far from his family, in a new language.
 stadium;griezmann:kick;;;Five years later he plays for the first team.
 stadium;griezmann:celebrate;;6 GOALS;Euro 2016, best player and top scorer. In France!
 stadium;griezmann:kick;goal;;And then that penalty in Moscow. In.
@@ -46,7 +46,7 @@ podium;griezmann:lift;cup;WORLD CHAMPION;The boy they sent home brought the Worl
 =Antoine Griezmann::(size|small|height|stature)
 =Antoine Griezmann::scout
 =Antoine Griezmann::14|fourteen
-=Antoine Griezmann::six goals
+=Antoine Griezmann::one-week trial
 modric18|soccer|THE TWO KINGS FALL|TEN YEARS, TWO NAMES|DID HE DESERVE IT?|Did he deserve to break the streak?|modric,messi,ronaldo|Luka Modrić
 podium;modric:lift;goldbar;BALLON D'OR 2018;A small man from Croatia holds the golden ball.
 stadium;messi:celebrate,ronaldo:celebrate;;10 YEARS;For ten years it was always Messi or Ronaldo.
@@ -66,8 +66,8 @@ podium;modric:lift;goldbar;;He lost that final. But the golden ball was his.
 klose|soccer|THE CARPENTER|HE LEARNED A REAL JOB|WHAT DID YOU LEARN FIRST?|What would your backup job be?|klose,rv_br|Miroslav Klose
 stadium;klose:kick;;16 WORLD CUP GOALS;One small touch, and the World Cup record is his.
 training;klose:carry;;;Fifteen years earlier he was learning to be a carpenter.
-training;klose:header;;;He plays in the lower leagues of Germany, for fun.
-training;klose:run;;FIFTH DIVISION;At twenty he is still in the fifth division.
+training;klose:header;;;On weekends he heads balls on village fields.
+training;klose:run;;SEVENTH DIVISION;His first club plays in the seventh division. Seventh!
 airport;klose:walk;suitcase;;Then Kaiserslautern gives him a chance.
 stadium;klose:header;;5 HEADERS;His first World Cup, 2002. Five goals. All with his head!
 stadium;klose:celebrate;;TOP SCORER 2006;Four years later, at home, nobody scores more.
@@ -78,12 +78,12 @@ podium;klose:lift;cup;WORLD CHAMPION;A few days later he is world champion. The 
 =Miroslav Klose::carpenter
 =Miroslav Klose::(headers|header|head)
 =Miroslav Klose::referee
-=Miroslav Klose::16
+=Miroslav Klose::seventh division
 r902|soccer|BOTH GOALS|THEY SAID HE WAS DONE|BEST COMEBACK EVER?|What is the greatest comeback you know?|r9,kahn,rivaldo|Ronaldo (Brazilian footballer)
 stadium;r9:run,kahn:save;;MINUTE 67;World Cup final, 2002. The best goalkeeper on earth drops the ball.
 stadium;r9:sad;;;Four years earlier, Ronaldo lost the final and nobody knew why.
-hospital;r9:sit;hospitalbed;;Then his knee breaks down. Once. And again, after seven minutes.
-training;r9:walk;;;Almost two years without a real game.
+hospital;r9:sit;hospitalbed;;Then his knee breaks down. He comes back, and after six minutes, again.
+training;r9:walk;;;For a very long time, no real game.
 training;r9:run;cone;;Many people say he is finished.
 street;r9:stand;;THAT HAIRCUT;He comes back. With the strangest haircut of all time.
 stadium;r9:kick;;6 GOALS;Group stage, quarterfinal, semifinal. He keeps scoring.
@@ -92,8 +92,8 @@ stadium;r9:kick;goal;1-0;And who is there? Ronaldo.
 stadium;r9:kick;goal;2-0;Twelve minutes later, again.
 podium;r9:lift,rivaldo:celebrate;cup;8 GOALS;Top scorer, champion of the world, and back.
 =2002 FIFA World Cup final::67th
-=2002 FIFA World Cup final::79th
-=Ronaldo (Brazilian footballer)::(seven|six) minutes|7 minutes
+=2002 FIFA World Cup final::\|67\|\|79
+=Ronaldo (Brazilian footballer)::only six minutes
 =Ronaldo (Brazilian footballer)::hair
 =Ronaldo (Brazilian footballer)::eight goals
 hurst66|soccer|DID IT CROSS THE LINE?|THREE GOALS, ONE FINAL|GOAL OR NO GOAL?|So, goal or no goal?|s_hurst,rv_de|1966 FIFA World Cup final
@@ -107,7 +107,7 @@ stadium;coach:run,coach:stand;;;The referee does not know. He runs to his linesm
 stadium;s_hurst:celebrate;;3-2;The linesman nods. Goal.
 stadium;mt_gb-eng:run;;;Last seconds. Some fans are already on the field.
 stadium;s_hurst:kick;;4-2;They think it is all over. Hurst shoots. It is now.
-podium;s_hurst:lift,mt_gb-eng:celebrate;cup;HAT TRICK;Three goals in one World Cup final. For fifty-six years, nobody did it again.
+podium;s_hurst:lift,mt_gb-eng:celebrate;cup;HAT TRICK;Three goals in one World Cup final. For fifty-six years, no other man did it.
 =1966 FIFA World Cup final::(101st|eleven minutes|11 minutes|101)
 =1966 FIFA World Cup final::linesman
 =1966 FIFA World Cup final::Greaves
@@ -117,18 +117,17 @@ stadium;s_panenka:stand,gk_de:stand;ball;;One penalty for the championship of Eu
 stadium;s_panenka:run;;2-2;Belgrade, 1976. Czechoslovakia led two to zero. Germany came back.
 stadium;rv_de:kick;;;Penalties. The first European final ever decided this way.
 stadium;rv_de:sad;;;Everybody scores. Then Uli Hoeneß sends his shot into the sky.
-training;s_panenka:kick,mt_cz:save;;;For two years Panenka had practiced something, after training, against his goalkeeper.
-home;s_panenka:sit;;CHOCOLATE AND BEER;They played for chocolate and beer.
-stadium;s_panenka:run,gk_de:stand;;;Now he runs. Sepp Maier, world champion, jumps to the left.
+stadium;s_panenka:walk;;;Left? Right? As hard as you can? That is what everybody does.
+stadium;gk_de:stand;goal;;And the goalkeeper is Sepp Maier, champion of the world.
+stadium;s_panenka:run,gk_de:stand;;;Now he runs. Maier jumps to the left.
 stadium;s_panenka:kick;goal;;And Panenka just lifts the ball. Softly. Into the middle.
 stadium;s_panenka:celebrate;;5-3;Champions of Europe.
 street;s_panenka:stand;;A PANENKA;Today, all over the world, this shot carries his name.
 =UEFA Euro 1976 final::Hoeneß
-=Antonín Panenka::(chocolate|beer)
 =Antonín Panenka::chip
 =UEFA Euro 1976 final::first.{0,120}penalt
 maradona86|soccer|TEN SECONDS|FOUR MINUTES LATER|BEST GOAL OF ALL TIME?|Is this the best goal of all time?|maradona,rv_gb-eng|Argentina v England (1986 FIFA World Cup)
-stadium;maradona:dribble;;55 METERS;He gets the ball in his own half. Ten seconds later, history.
+stadium;maradona:dribble;;FROM HIS OWN HALF;He gets the ball in his own half. Ten seconds later, history.
 stadium;maradona:walk;;114,580 PEOPLE;Mexico, 1986. A quarterfinal, and a very full, very hot stadium.
 stadium;maradona:stand;;MINUTE 51;Four minutes before, he scored with his hand. England was furious.
 stadium;maradona:dribble,rv_gb-eng:run;;;Now he turns. One man gone. Two men gone.
@@ -136,7 +135,7 @@ stadium;maradona:run,rv_gb-eng:run;;;He crosses the halfway line. The ball stick
 stadium;maradona:dribble,rv_gb-eng:stand;;;Another one. Another one.
 stadium;maradona:dribble,gk_gb-eng:save;;;The goalkeeper comes. Peter Shilton. He goes around him too.
 stadium;maradona:kick;goal;2-0;And in.
-stadium;maradona:celebrate;;;A commentator from Uruguay cries on the radio.
+stadium;maradona:celebrate;;;Eleven touches. Nobody ever forgot them.
 street;maradona:stand;radio;GOAL OF THE CENTURY;In 2002, fans voted it the goal of the century.
 podium;maradona:lift;cup;WORLD CHAMPION;One week later he lifted the World Cup.
 =Argentina v England (1986 FIFA World Cup)::114,580
@@ -145,7 +144,7 @@ podium;maradona:lift;cup;WORLD CHAMPION;One week later he lifted the World Cup.
 =Argentina v England (1986 FIFA World Cup)::Goal of the Century
 vanbasten88|soccer|THE IMPOSSIBLE ANGLE|HE ALMOST STAYED HOME|BEST VOLLEY EVER?|Best volley you ever saw?|vanbasten,gullit|UEFA Euro 1988 final
 stadium;vanbasten:run;;MINUTE 54;The ball falls from the sky, and the angle is impossible.
-training;vanbasten:walk;;;He had been injured almost the whole season.
+training;vanbasten:walk;;;Marco van Basten had hardly played all season.
 dressing;vanbasten:sit;bench;;First game, he sits on the bench. The Netherlands loses.
 stadium;vanbasten:kick;;3 GOALS;Second game, he starts. Hat trick against England.
 stadium;vanbasten:kick,rv_de:sad;;2-1;Semifinal against Germany. He scores in the last minutes.
@@ -153,12 +152,12 @@ stadium;gullit:header;;1-0;The final. Captain Ruud Gullit, header.
 stadium;mt_nl:kick;;;Then a long, high ball from Mühren.
 stadium;vanbasten:stand;;;Everybody waits for him to stop it.
 stadium;vanbasten:kick;goal;2-0;He does not stop it. Full volley, over the goalkeeper, in.
-stadium;gullit:stand;;;His own coach puts his hands on his face.
+stadium;gullit:stand;;;The captain looks up and cannot believe it.
 podium;gullit:lift,vanbasten:celebrate;cup;5 GOALS;The only big title the Dutch men ever won.
-=UEFA Euro 1988 final::54th
+=Marco van Basten::memorable volley
 =UEFA Euro 1988 final::Mühren
 =Marco van Basten::hat-trick against England
-=UEFA Euro 1988 final::(only|first) (major|international)
+=Marco van Basten::hat-trick
 drogba12|soccer|MUNICH, LAST KICK|THEIR STADIUM, THEIR CITY|WHO WOULD YOU LET SHOOT?|Who takes your last penalty?|drogba,robben,neuer|2012 UEFA Champions League final
 stadium;drogba:stand;ball;;One kick for the Champions League. Didier Drogba takes a breath.
 stadium;neuer:stand,robben:run;;;The final is in Munich. Against Bayern Munich. In their own house.
@@ -172,7 +171,7 @@ stadium;drogba:run,neuer:stand;;;Now Drogba. If he scores, it is over.
 stadium;drogba:kick;goal;4-3;Left corner. In.
 podium;drogba:lift;cup;FIRST TIME EVER;It was his last kick for Chelsea, for two years.
 =2012 UEFA Champions League final::83rd
-=2012 UEFA Champions League final::88th
+=2012 UEFA Champions League final::\|88
 =2012 UEFA Champions League final::first corner|only corner|Chelsea.s first
 =2012 UEFA Champions League final::Robben.{0,200}(penalt|Čech)
 forest|soccer|THE SMALL-CITY KINGS|SECOND DIVISION, 1977|COULD IT HAPPEN TODAY?|Could that ever happen today?|s_forest,coach|Nottingham Forest F.C.
@@ -207,18 +206,18 @@ podium;coach:lift;cup;NEVER BEFORE, NEVER AGAIN;No promoted team in Germany had 
 =Michael Ballack::Kaiserslautern
 =1997–98 Bundesliga::Kaiserslautern
 union|soccer|THE FANS' STADIUM|THEY BUILT IT THEMSELVES|WOULD YOU HELP TO BUILD?|Would you build a stadium for your club?|fan,mt_union,coach|Stadion An der Alten Försterei
-training;fan:carry;;2,000 VOLUNTEERS;A dentist, a student and a grandma carry concrete. For a soccer club.
+training;fan:carry;;;People carry concrete after work. For a soccer club.
 stadium;mt_union:sad;;;Union Berlin has no money, and the stadium is falling apart.
 street;fan:walk;;;The city says, fix it, or you cannot play here.
 training;fan:point;cone;;So the fans say, fine. We will do it.
-rain;fan:carry;;;They take vacation days, and come with helmets and shovels.
-training;fan:carry,fan:lift;;140,000 HOURS;In the end they worked a hundred and forty thousand hours. For free.
+rain;fan:carry;;;They come in the rain, with helmets and shovels.
+training;fan:carry,fan:lift;;2,300 PEOPLE;In the end more than two thousand three hundred fans helped. For free.
 stadium;fan:celebrate;;2009;In 2009 it is finished. Their own hands, their own steps.
 stadium;mt_union:celebrate;;FIRST DIVISION;Ten years later the club goes up to the first division.
 stadium;mt_union:run,rv_real:run;;REAL MADRID AWAY;In 2023 they play in the Champions League. Against Real Madrid.
 snow;fan:stand,fan:stand;lamp;;And every December they meet there, and sing Christmas songs together.
-=Stadion An der Alten Försterei::140,000
-=Stadion An der Alten Försterei::2,?[0-9]00|volunteers
+=Stadion An der Alten Försterei::2,300
+=Stadion An der Alten Försterei::2009
 =1. FC Union Berlin::Champions League
 =1. FC Union Berlin::Christmas
 kerr|soccer|53,000 ON BOXING DAY|WOMEN, 1920|DID SCHOOL TEACH YOU THIS?|Why did nobody teach us this?|s_lily,fan|Dick, Kerr Ladies F.C.
@@ -228,11 +227,11 @@ training;mt_dick:kick;;;In the lunch break they play against the men. And win.
 stadium;mt_dick:celebrate;;;So they start a team, and collect money for hospitals.
 street;s_lily:juggle;;AGE 14;Lily Parr is fourteen and has the hardest shot in town.
 stadium;s_lily:kick;goal;;People come by the thousands to see her.
-stadium;mt_dick:run;;14,000 OUTSIDE;That December day, thousands more cannot even get in.
+stadium;mt_dick:run;;DECEMBER 26, 1920;The day after Christmas, the stadium in Liverpool is full.
 home;coach:sign;quill;1921;One year later the men's association bans women from its fields.
 rain;mt_dick:run;;;They do not stop. They play in parks, and tour America.
 street;mt_dick:stand;;50 YEARS;The ban lasted fifty years.
-stadium;s_lily:celebrate;;;They outlived it in every history book.
+stadium;s_lily:celebrate;;;But nobody can ban a story like this.
 =Dick, Kerr Ladies F.C.::53,000
 =Dick, Kerr Ladies F.C.::Parr
 =Dick, Kerr Ladies F.C.::1921
@@ -252,11 +251,11 @@ podium;benzema:lift,s_rodrygo:celebrate;cup;CHAMPIONS AGAIN;And of course, they 
 =2021–22 UEFA Champions League knockout phase::Rodrygo.{0,20}90
 =2021–22 UEFA Champions League knockout phase::Benzema.{0,20}95
 =Rodrygo::substitute
-hungary53|soccer|WHO IS THIS FAT CHAP?|ENGLAND NEVER LOST HERE|WHO TAUGHT YOU THE GAME?|Which team changed the game for you?|puskas,s_hidegkuti,rv_gb-eng|England v Hungary (1953)
+hungary53|soccer|THE LESSON AT WEMBLEY|ENGLAND NEVER LOST HERE|WHO TAUGHT YOU THE GAME?|Which team changed the game for you?|puskas,s_hidegkuti,rv_gb-eng|England v Hungary (1953)
 stadium;puskas:dribble,rv_gb-eng:run;;;Puskás rolls the ball back, and the defender runs into nothing.
 stadium;rv_gb-eng:celebrate;;90 YEARS;Wembley, 1953. No team from the continent has ever won in England.
-tunnel;rv_gb-eng:walk,puskas:juggle;;;An English player looks at Puskás. Small, round. And laughs.
-stadium;s_hidegkuti:kick;;45 SECONDS;It takes forty-five seconds. Hidegkuti. One.
+tunnel;rv_gb-eng:walk,puskas:juggle;;;Everybody expects a nice, easy afternoon.
+stadium;s_hidegkuti:kick;;FIRST MINUTE;It does not even take one minute. Hidegkuti. One.
 stadium;puskas:dribble;;;The Hungarians change places all the time. England is dizzy.
 stadium;puskas:kick;goal;3-1;Then that move with the sole. And the shot into the roof.
 stadium;s_hidegkuti:celebrate;;2-4;Halftime. Four goals for Hungary.
@@ -265,7 +264,7 @@ stadium;rv_gb-eng:sad;;3-6;Three to six. Wembley stands up and claps.
 training;coach:point;cone;;After this day, England had to learn the game again.
 stadium;puskas:celebrate;;7-1;Six months later they met again. Seven to one.
 =England v Hungary (1953)::(first minute|45 seconds|opening minute|within the first minute)
-=England v Hungary (1953)::fat
+=England v Hungary (1953)::24 unbeaten games
 =England v Hungary (1953)::7–1
 =England v Hungary (1953)::Hidegkuti
 alisson|soccer|THE KEEPER GOES UP|MINUTE 95|KEEPER GOALS: YES OR NO?|Have you ever seen a keeper score live?|s_alisson,salah,coach|Alisson Becker
@@ -280,7 +279,7 @@ stadium;s_alisson:celebrate,salah:hug;;;Everybody runs to him. He cries.
 stadium;s_alisson:kneel;;;He looks up. A very hard year is behind him.
 street;s_alisson:stand;;FIRST IN 129 YEARS;No goalkeeper of this club had ever scored before.
 =Alisson Becker::(95th|stoppage time|header)
-=Alisson Becker::first (Liverpool )?goalkeeper
+=Alisson Becker::goalkeeper.{0,80}(score|goal)|(score|goal).{0,80}goalkeeper
 =Alisson Becker::West Bromwich
 glass|soccer|THE BORROWED KEEPER|THREE GAMES. ONE GOAL.|WHO IS YOUR LOCAL HERO?|Who is the hero of your town?|s_glass,coach,fan|Jimmy Glass
 stadium;s_glass:run;;TEN SECONDS LEFT;Ten seconds left, and the goalkeeper is running to the other side.
@@ -299,7 +298,7 @@ home;s_glass:sit;;SAVED;One goal in his life. And a whole town remembers it.
 =Jimmy Glass::Carlisle
 =Jimmy Glass::three
 wright|soccer|TOO LATE FOR A PRO?|TOLD NO, AGAIN AND AGAIN|WHO BELIEVED IN YOU?|Which teacher believed in you?|s_wright,coach|Ian Wright
-stadium;s_wright:celebrate;;185 GOALS;He opens his shirt. Under it, one word. He did it.
+stadium;s_wright:celebrate;;185 GOALS;He opens his shirt. Under it, three words. Just done it.
 training;s_wright:sad*,coach:walk;;;As a boy he goes to tryout after tryout. Always no.
 street;s_wright:juggle*;;;One teacher spends his breaks with him. Mr. Pigden.
 training;s_wright:carry;;;At twenty-one he works on building sites, and plays on Sundays.
