@@ -1,0 +1,498 @@
+@s_miller|REGGIE MILLER|Reggie Miller|nba|31|4|crop|black|moustache|lean|ind|m
+@s_butler|M. BUTLER|Malcolm Butler|nfl|21|4|braids|black|goatee|short|ne|m
+@s_harris|FRANCO HARRIS|Franco Harris|nfl|32|3|crop|black|full|strong|ste|m
+@s_tyree|DAVID TYREE|David Tyree|nfl|85|4|crop|black||lean|gia|m
+@s_reed|WILLIS REED|Willis Reed|nba|19|4|crop|black|goatee|tall|sixers|m
+@s_raducanu|RADUCANU|Emma Raducanu|tennis||1|ponytail|black||lean|w|w
+@s_goran|IVANIŠEVIĆ|Goran Ivanišević|tennis||0|shaggy|black|stubble|tall|w|m
+@s_isner|JOHN ISNER|John Isner|tennis||0|crop|brown||tall|w|m
+@s_mahut|MAHUT|Nicolas Mahut|tennis||1|side|brown|stubble|lean|w|m
+@s_chang|MICHAEL CHANG|Michael Chang|tennis||1|crop|black||short|w|m
+@s_douglas|BUSTER DOUGLAS|Buster Douglas|boxing||4|crop|black|moustache|tall|w|m
+@s_lin|JEREMY LIN|Jeremy Lin|nba|17|1|quiff|black||lean|sixers|m
+@s_muggsy|MUGGSY BOGUES|Muggsy Bogues|nba|1|4|crop|black||short|clip|m
+@s_purdy|BROCK PURDY|Brock Purdy|nfl|13|0|side|brown||short|nin|m
+@s_rallen|RAY ALLEN|Ray Allen|nba|34|4|bald|black||lean|mia|m
+@s_riggs|BOBBY RIGGS|Bobby Riggs|tennis||0|side|brown||short|w|m
+@s_namath|JOE NAMATH|Joe Namath|nfl|12|0|shaggy|black||tall|jets|m
+@s_liston|SONNY LISTON|Sonny Liston|boxing||4|crop|black|moustache|strong|w|m
+flugame|nba|THE FLU GAME|HE COULD BARELY STAND|YOUR TOUGHEST DAY AT WORK?|What did you do on your worst day?|jordan,pippen,coach|Flu Game
+court;jordan:carry,pippen:hug;;;Seconds left, and Michael Jordan falls into Scottie Pippen's arms.
+home;jordan:sit;bed;;The night before, he wakes up sick. He cannot eat. He cannot sleep.
+court;jordan:walk;;FINALS, 2-2;It is the Finals, 1997. Two games each, in Utah.
+dressing;coach:stand,jordan:sleep;bed;;The trainers say, there is no way he can play.
+tunnel;jordan:walk;;;He gets up at the last moment. White as chalk.
+court;jordan:stand;;DOWN 16;Utah runs away. Sixteen points.
+court;jordan:dribble;;17 IN THE 2ND;Then Jordan scores seventeen in the second quarter.
+dressing;jordan:sit;bench;;At halftime he can barely hold his head up.
+court;jordan:throw;hoop;25 SECONDS LEFT;Twenty-five seconds left. Tie game. A three.
+court;jordan:celebrate;;38 POINTS;In! Thirty-eight points.
+podium;jordan:lift,pippen:celebrate;cup;RING NUMBER 5;Two days later he has his fifth ring.
+=Flu Game::38 points
+=Flu Game::(16|sixteen)
+=Flu Game::17 points
+=Flu Game::25 seconds|25\.0
+brady199|nfl|PICK 199|198 NAMES BEFORE HIS|WHO ELSE DID THEY MISS?|Who was the biggest miss of all time?|brady,coach|Tom Brady
+home;brady:sit;lamp;PICK 199;One hundred ninety-eight names are called. Not his.
+gridiron;brady:sit;bench;NUMBER 7;In college he starts as the seventh quarterback. Seventh!
+training;brady:run;;5.28 SECONDS;Before the draft they measure everything. He runs like a man late for a bus.
+home;brady:walk;;;Draft day, the last rounds. He goes for a walk, because he cannot watch.
+home;brady:stand;;;Then New England calls. Round six.
+training;brady:throw;cone;;He tells the owner, I am the best decision this team has ever made.
+gridiron;brady:run;gridball;SEPTEMBER 2001;One year later the starter gets hurt. Brady goes in.
+podium;brady:lift;cup;SUPER BOWL 1;Five months later he wins the Super Bowl.
+gridiron;brady:throw;gridball;649 TOUCHDOWNS;And then he does not stop for twenty years.
+podium;brady:lift;cup;7 RINGS;Seven rings. More than any single team in the league.
+=Tom Brady::199th
+=Tom Brady::seventh
+=Tom Brady::best decision
+=Tom Brady::seven Super Bowl|7×
+lebron31|nba|3-1 DOWN|NOBODY EVER CAME BACK|BIGGEST BLOCK EVER?|Is this the biggest block ever?|lebron,curry,coach|2016 NBA Finals
+court;lebron:run,rv_gsw:run;;1:50 LEFT;Less than two minutes, tie game, and LeBron is chasing a man.
+court;lebron:sad;;3-1;One week earlier Cleveland is down three to one.
+court;curry:celebrate;;73 WINS;Against a team with seventy-three wins. The most ever.
+street;lebron:walk;;0 FOR 32;Thirty-two teams were down three to one in the Finals. None came back.
+court;lebron:dunk;hoop;41 POINTS;Game five. LeBron, forty-one. Kyrie Irving, forty-one.
+court;lebron:throw;;41 AGAIN;Game six. Forty-one again.
+court;lebron:run,curry:dribble;;GAME 7;Game seven. Nobody scores for minutes.
+court;lebron:jump;hoop;THE BLOCK;He comes from nowhere. Off the glass. No!
+court;mt_cle:throw;hoop;THE SHOT;Then Kyrie steps back, and hits the three.
+court;lebron:kneel;;;LeBron falls on the floor and cries.
+podium;lebron:lift;cup;52 YEARS;Cleveland waited fifty-two years for any title.
+=2016 NBA Finals::(73|seventy-three)
+=2016 NBA Finals::(52|fifty-two)[- ]year
+=2016 NBA Finals::0–32|32
+=2016 NBA Finals::41
+rumble|boxing|THE ROPE-A-DOPE|40-0 AGAINST AGE 32|WOULD YOU BET ON ALI?|Who would you have picked?|ali,foreman,coach|The Rumble in the Jungle
+ring;ali:stand,foreman:punch;;ROUND 5;Muhammad Ali leans on the ropes, and lets the strongest man alive hit him.
+stadium;foreman:walk;;40-0;George Foreman, twenty-five. Forty fights, forty wins, thirty-seven knockouts.
+training;ali:run;;AGE 32;Ali is thirty-two. Everybody thinks this ends badly.
+street;ali:run,fan:run;;;Kinshasa, 1974. Ali runs through the streets, and children run with him.
+ring;ali:punch;;ROUND 1;First round, he attacks. Foreman only gets angry.
+ring;ali:stand,foreman:punch;;;So he goes to the ropes. Arms up. Hit me, he says.
+ring;foreman:punch;;;Foreman hits, and hits, and hits. In that heat.
+ring;ali:stand,foreman:stand;;;Is that all you got, George?
+ring;foreman:walk;;ROUND 8;Round eight. Foreman's arms are heavy as stone.
+ring;ali:punch;;;Now Ali comes off the ropes. Left. Right.
+ring;ali:celebrate,foreman:kneel;;CHAMPION AGAIN;Foreman goes down. Ali is champion again, seven years after they took his title.
+=The Rumble in the Jungle::40–0
+=The Rumble in the Jungle::eighth round
+=The Rumble in the Jungle::rope-a-dope
+=The Rumble in the Jungle::(32-year-old|32)
+buster|boxing|42 TO 1|ONLY ONE CASINO TOOK BETS|BIGGEST UPSET EVER?|Biggest upset in all of sports?|s_douglas,tyson,coach|Mike Tyson vs. Buster Douglas
+ring;tyson:kneel;;ROUND 10;Mike Tyson is on the floor, looking for his mouthpiece.
+ring;tyson:punch;;37-0;Thirty-seven fights, thirty-seven wins. He ends most of them in minutes.
+street;s_douglas:walk;;42 TO 1;Tokyo, 1990. Only one casino even offers bets. Forty-two to one.
+training;s_douglas:punch;;;Buster Douglas trains anyway. He promised his mother he would win.
+ring;s_douglas:punch,tyson:stand;;ROUND 1;The bell. And Douglas is not afraid.
+ring;s_douglas:punch;;;His jab lands again and again. Tyson's eye is closing.
+ring;s_douglas:kneel,tyson:stand;;ROUND 8;Round eight. Tyson finds one punch. Douglas is down.
+ring;s_douglas:stand;;NINE;Nine. He gets up at nine.
+ring;s_douglas:punch,tyson:sad;;;Two rounds later, uppercut. Four more punches.
+ring;tyson:kneel;;;For the first time in his life, Tyson falls.
+podium;s_douglas:lift;crown;WORLD CHAMPION;Buster Douglas, champion of the world.
+=Mike Tyson vs. Buster Douglas::42[-–]?(to|/)?[-–]?1|42–1
+=Mike Tyson vs. Buster Douglas::37–0
+=Mike Tyson vs. Buster Douglas::uppercut
+=Mike Tyson vs. Buster Douglas::mother
+wilt100|nba|100 POINTS|NO VIDEO EXISTS|WILL ANYBODY DO IT AGAIN?|Will anybody ever score one hundred again?|wilt,coach|Wilt Chamberlain's 100-point game
+court;wilt:dunk;hoop;46 SECONDS LEFT;Forty-six seconds left. Ninety-eight points. One more.
+street;wilt:walk;;MARCH 2, 1962;A small arena in Hershey, the chocolate town.
+court;fan:sit;;4,124 PEOPLE;Only four thousand people come. No TV. No video.
+court;wilt:throw;;28 OF 32;Wilt was a terrible free throw shooter. Tonight he makes twenty-eight.
+court;wilt:dunk;hoop;41 AT HALF;Halftime, forty-one points.
+court;fan:celebrate;;;The crowd starts to scream, give it to Wilt!
+court;rv_knicks:run;;;The Knicks foul everybody else, just to stop it.
+court;wilt:jump;hoop;98;Ninety-eight.
+court;wilt:dunk;hoop;100;One hundred.
+court;fan:run,wilt:stand;;;People run onto the floor.
+dressing;wilt:sit;bench;ONE SHEET OF PAPER;The only photo? Wilt, with a piece of paper. One hundred.
+=Wilt Chamberlain's 100-point game::4,124
+=Wilt Chamberlain's 100-point game::46 seconds
+=Wilt Chamberlain's 100-point game::28.{0,30}32
+=Wilt Chamberlain's 100-point game::(piece|sheet) of paper|paper
+warner|nfl|FROM THE GROCERY STORE|$5.50 AN HOUR|WHAT WAS YOUR FIRST JOB?|What was your first job?|warner,coach|Kurt Warner
+podium;warner:lift;cup;SUPER BOWL MVP;Super Bowl MVP. Five years before, he stocked shelves.
+gridiron;warner:sad,coach:walk;;1994;Green Bay sends him home from training camp.
+home;warner:carry;lamp;$5.50 AN HOUR;So he works nights in a grocery store in Iowa.
+street;warner:throw;gridball;;In the aisles he tells people, I will play in the NFL.
+gridiron;warner:throw;;ARENA FOOTBALL;He plays indoors, on a tiny field, for the Iowa Barnstormers.
+airport;warner:walk;suitcase;AMSTERDAM;Then in Amsterdam, for a league almost nobody watches.
+gridiron;warner:sit;bench;;St. Louis takes him. As a backup.
+gridiron;coach:point,warner:stand;;1999;Then the starter gets hurt. It is his turn.
+gridiron;warner:throw;gridball;41 TOUCHDOWNS;Forty-one touchdown passes. Out of nowhere.
+gridiron;warner:throw;;414 YARDS;Super Bowl. Four hundred fourteen yards.
+podium;warner:lift;cup;CHAMPION;From aisle five to world champion.
+=Kurt Warner::5\.50
+=Kurt Warner::Barnstormers
+=Kurt Warner::Amsterdam
+=Kurt Warner::414
+=Kurt Warner::41 touchdown|41
+jokic|nba|PICK 41|HIS NAME CAME IN AN AD|WHO SLEPT THROUGH IT ALL?|What is the best thing you slept through?|jokic,coach|Nikola Jokić
+home;jokic:sleep;bed;PICK 41;Draft night. Nikola Jokić is asleep in Serbia.
+court;coach:stand;;;On American TV his name runs along the bottom. During a taco commercial.
+street;jokic:walk*;;;As a boy he was the round kid who loved horses.
+home;jokic:sit*;;3 LITERS OF COKE;He drank up to three liters of Coke a day.
+training;jokic:sad*;;0 PUSH-UPS;He could not do one push-up.
+airport;jokic:walk;suitcase;;On the plane to America he drinks his last one.
+training;jokic:run;cone;;Denver sees no jump, no speed. But look at these hands.
+court;jokic:throw;hoop;;He passes the ball to places nobody else can see.
+court;jokic:lift;;3 MVPS;MVP. Then again. Then again.
+podium;jokic:lift;cup;CHAMPION 2023;NBA champion, and Finals MVP.
+home;jokic:walk;;;Asked about the parade, he said, I want to go home. To his horses.
+=Nikola Jokić::Taco Bell
+=Nikola Jokić::(Coca-Cola|Coke|soda)
+=Nikola Jokić::41st
+=Nikola Jokić::(horse)
+=Nikola Jokić::(push-up|pushup)
+giannis|nba|THE KID WHO SOLD WATCHES|TWO BROTHERS, ONE PAIR|WHO DID YOU SHARE WITH?|Who did you share your shoes with?|giannis,coach|Giannis Antetokounmpo
+podium;giannis:lift;cup;50 POINTS;Fifty points, in the game that wins the title.
+street;giannis:walk*;suitcase;;Athens. A boy sells watches, bags and sunglasses on the street.
+home;giannis:sit*;lamp;;His parents came from Nigeria. Money for food is not always there.
+training;giannis:dribble*;;;He starts basketball because it could help his family.
+court;giannis:run;;SECOND DIVISION;At eighteen he plays in the second league of Greece. In a tiny gym.
+court;coach:stand;;PICK 15;Milwaukee takes him, pick fifteen. Most fans ask, who?
+street;giannis:run;;;Once he sent all his money home, and had none left for a taxi. So he ran.
+training;giannis:run;cone;;Then he grows. And lifts. And grows.
+court;giannis:dunk;hoop;2 MVPS;MVP. And MVP again.
+court;giannis:jump;hoop;;Finals, 2021. A block that nobody understands.
+podium;giannis:lift;cup;FIRST SINCE 1971;Milwaukee is champion, after fifty years.
+=Giannis Antetokounmpo::(watches|sunglasses)
+=Giannis Antetokounmpo::50 points
+=Giannis Antetokounmpo::15th
+=Giannis Antetokounmpo::(taxi|Western Union|ran)
+miller|nba|EIGHT POINTS|8.9 SECONDS|FASTEST COMEBACK EVER?|What can you do in nine seconds?|s_miller,coach|Reggie Miller
+court;s_miller:throw;hoop;18.7 SECONDS LEFT;Playoffs, New York, 1995. Indiana is six points down. Eighteen seconds left.
+court;rv_knicks:celebrate;;;The Knicks are celebrating. Some fans are going to their cars.
+court;s_miller:run;;;Reggie Miller gets the ball. Three. In.
+court;rv_knicks:throw;;;New York throws the ball in. Bad idea.
+court;s_miller:jump;;;Miller steals it.
+court;s_miller:run;;;He is two steps from the basket. But he dribbles away.
+court;s_miller:throw;hoop;TIE GAME;Behind the line. Three again. Tie game.
+court;rv_knicks:sad;;;The Knicks get two free throws. Both miss.
+court;s_miller:throw;hoop;;Rebound, foul. Miller at the line. One. Two.
+court;s_miller:celebrate;;107-105;Indiana wins.
+court;s_miller:point;;8 POINTS, 8.9 SECONDS;Eight points in eight point nine seconds.
+=Reggie Miller::8\.9 seconds|eight points in
+=Reggie Miller::18\.7
+=Reggie Miller::Starks
+=Reggie Miller::107–105
+battle|tennis|BATTLE OF THE SEXES|90 MILLION WATCHED|WHO DID IT FOR YOU?|Who opened a door for you?|bjk,s_riggs|Battle of the Sexes (tennis)
+stadium;bjk:carry,s_riggs:walk;;30,472 PEOPLE;Houston, 1973. Billie Jean King is carried in like a queen.
+court;s_riggs:point;;AGE 55;Bobby Riggs, fifty-five, says any man can beat any woman.
+court;s_riggs:serve;;MOTHER'S DAY;In May he beats Margaret Court, the number one. Easily.
+home;bjk:stand;lamp;;Now Billie Jean King has to play him. She knows what is at stake.
+court;bjk:stand,s_riggs:stand;;90 MILLION;Ninety million people watch around the world.
+court;s_riggs:serve;;;He gives her a giant lollipop. She gives him a baby pig.
+court;bjk:run;racket;;She does not hit hard. She makes him run. Left, right, left.
+court;bjk:serve;racket;6-4;First set, King.
+court;bjk:serve;racket;6-3;Second set, King.
+court;s_riggs:sad;;6-3;Riggs is sweating and out of breath.
+podium;bjk:lift;cup;STRAIGHT SETS;Riggs jumps the net and says, I underestimated you.
+=Battle of the Sexes (tennis)::30,472
+=Battle of the Sexes (tennis)::90 million
+=Battle of the Sexes (tennis)::(pig|piglet)
+=Battle of the Sexes (tennis)::6–4, 6–3, 6–3
+=Battle of the Sexes (tennis)::underestimated
+wimbledon08|tennis|THE GREATEST MATCH|FIVE SETS INTO THE DARK|FEDERER OR NADAL?|Federer or Nadal, who had your heart?|nadal,federer|2008 Wimbledon Championships – Men's singles final
+court;nadal:serve,federer:stand;;9:15 PM;It is almost dark, and nobody wants to stop.
+court;federer:lift;;5 IN A ROW;Roger Federer has won Wimbledon five times in a row.
+court;nadal:sad;;;Rafael Nadal lost the last two finals here. Both against him.
+court;nadal:serve;racket;2 SETS UP;This time Nadal wins the first two sets.
+rain;federer:sit,nadal:sit;;;Then rain. Everybody waits.
+court;federer:serve;racket;;Federer comes back. Third set, his.
+court;nadal:serve;;2 MATCH POINTS;Fourth set. Nadal has match point. Twice.
+court;federer:serve;racket;;Federer saves both. One with a backhand people still talk about.
+rain;nadal:stand;;;Fifth set. Rain again. The light is going.
+court;nadal:serve;racket;9-7;Nine to seven. Federer hits the net.
+podium;nadal:lift,federer:hug;cup;4 HOURS, 48 MINUTES;Nadal climbs into the stands to hug his family.
+=2008 Wimbledon Championships – Men's singles final::4 hours
+=2008 Wimbledon Championships – Men's singles final::9–7
+=2008 Wimbledon Championships – Men's singles final::rain
+=2008 Wimbledon Championships – Men's singles final::(9:1[0-9]|21:1[0-9]|dark|light)
+isner|tennis|70 TO 68|THREE DAYS, ONE MATCH|WHEN WOULD YOU QUIT?|When would you have gone home?|s_isner,s_mahut|Isner–Mahut match at the 2010 Wimbledon Championships
+court;s_isner:stand,s_mahut:stand;;47-47;The scoreboard stops working. It was not built for this.
+court;s_isner:serve;;JUNE 22, 2010;Wimbledon, first round, a small court. Nobody important, people think.
+court;s_mahut:serve;;2-2;Two sets each, and it gets dark. See you tomorrow.
+court;s_isner:serve,s_mahut:serve;;;Next day, fifth set. Ten all. Twenty all. Thirty all.
+court;s_mahut:jump;;;Nicolas Mahut throws himself on the grass for every ball.
+court;s_isner:stand;;50-50;John Isner can hardly walk. Fifty all.
+court;s_isner:serve,s_mahut:run;;59-59;Fifty-nine all. Dark again. See you tomorrow. Again.
+court;s_isner:serve;racket;;Third day. They just go on.
+court;s_isner:serve;racket;70-68;Then a backhand down the line. Seventy to sixty-eight.
+court;s_isner:hug,s_mahut:hug;;11 HOURS, 5 MINUTES;Eleven hours and five minutes. The longest match in history.
+court;s_isner:walk;;;And his prize? The next round. One day later.
+=Isner–Mahut match at the 2010 Wimbledon Championships::11 hours,? (and )?5 minutes
+=Isner–Mahut match at the 2010 Wimbledon Championships::70–68
+=Isner–Mahut match at the 2010 Wimbledon Championships::59–59
+=Isner–Mahut match at the 2010 Wimbledon Championships::47–47|scoreboard
+immaculate|nfl|THE IMMACULATE CATCH|22 SECONDS LEFT|LUCKIEST PLAY EVER?|Luckiest play in history?|s_harris,rv_raiders,coach|Immaculate Reception
+gridiron;s_harris:run;gridball;22 SECONDS;Twenty-two seconds left, fourth down, and the ball is flying backward.
+gridiron;mt_ste:sad;;40 YEARS;Pittsburgh has never won a playoff game. In forty years.
+gridiron;rv_raiders:celebrate;;6-7;December 1972. The Raiders lead by one.
+gridiron;mt_ste:throw;gridball;;Terry Bradshaw runs for his life, and throws.
+gridiron;rv_raiders:jump,mt_ste:jump;;;Two men crash into each other. The ball bounces off, far away.
+gridiron;rv_raiders:celebrate;;;The Raiders think it is over.
+gridiron;s_harris:run;;;But a rookie never stopped running. Franco Harris.
+gridiron;s_harris:kneel;gridball;;He catches it just above the grass. By his shoes.
+gridiron;s_harris:run;;;And he runs. All the way.
+gridiron;s_harris:celebrate;;13-7;Touchdown!
+street;fan:celebrate;;4 SUPER BOWLS;In the next years, Pittsburgh won four Super Bowls.
+=Immaculate Reception::22 seconds
+=Immaculate Reception::13–7
+=Immaculate Reception::Tatum
+=Immaculate Reception::first.{0,80}(playoff|postseason)
+helmet|nfl|THE HELMET CATCH|18-0 AGAINST A WILD CARD|BEST CATCH EVER?|Best catch in Super Bowl history?|eli,s_tyree,brady|Super Bowl XLII
+gridiron;s_tyree:jump;gridball;1:15 LEFT;One hand, one helmet, one ball. And he will not let go.
+gridiron;brady:celebrate;;18-0;New England has won every game. Eighteen of eighteen.
+gridiron;eli:walk;;;The New York Giants are a wild card team. Nobody gives them a chance.
+gridiron;brady:throw;gridball;14-10;Under three minutes, Brady throws a touchdown. New England leads.
+gridiron;eli:run;;;Third down. Eli Manning is grabbed. By the shirt. By everybody.
+gridiron;eli:run;;;Somehow he gets away.
+gridiron;eli:throw;gridball;;He throws it deep. Just hoping.
+gridiron;s_tyree:jump;gridball;32 YARDS;David Tyree jumps and presses the ball against his helmet.
+gridiron;s_tyree:stand;;5 CATCHES ALL SEASON;He had caught only four balls all season.
+gridiron;mt_gia:celebrate;;17-14;Four plays later, touchdown.
+podium;eli:lift;cup;18-1;The perfect season was gone. Tyree never caught another pass in the NFL.
+=Helmet Catch::32[- ]yard
+=Helmet Catch::(four|4) (catches|receptions|passes)|only four
+=Super Bowl XLII::17–14
+=Helmet Catch::(last|final|never).{0,120}(catch|pass|reception|career)
+butler|nfl|THE UNDRAFTED HERO|ONE YARD FROM LOSING|RUN IT OR THROW IT?|So, would you have run it?|s_butler,brady,coach|Super Bowl XLIX
+gridiron;s_butler:run;;26 SECONDS LEFT;One yard. Seattle needs one yard to win the Super Bowl.
+street;s_butler:walk;;;Malcolm Butler once worked at a Popeyes, frying chicken.
+home;s_butler:sad;lamp;0 TEAMS;On draft day, nobody calls. Zero teams.
+training;s_butler:run;cone;;New England lets him try out. He makes the team.
+gridiron;brady:throw;gridball;28-24;Super Bowl. Brady brings them back. New England leads by four.
+gridiron;s_butler:jump;;;Then Seattle throws deep. Butler hits the ball, and still it is caught.
+gridiron;s_butler:sad;;;He thinks he has just lost the Super Bowl.
+gridiron;coach:point,s_butler:run;;;The coach sends him back in.
+gridiron;s_butler:stand;;;Everybody expects a run. But Butler remembers this play from training.
+gridiron;s_butler:jump;gridball;INTERCEPTION;Seattle throws. Butler gets there first.
+podium;brady:lift,s_butler:celebrate;cup;HIS FIRST ONE EVER;His first interception in the NFL. It won the Super Bowl.
+=Malcolm Butler::Popeyes
+=Malcolm Butler::undrafted
+=Super Bowl XLIX::28–24
+=Super Bowl XLIX::Butler.{0,200}intercept|intercept.{0,200}Butler
+magic80|nba|ROOKIE AT CENTER|THE STAR STAYED HOME|BEST ROOKIE GAME EVER?|Best game by a rookie, ever?|magic,kareem,coach|1980 NBA Finals
+court;magic:stand;ball;;Finals, game six. A twenty-year-old point guard walks to the center circle.
+court;kareem:sad;;SPRAINED ANKLE;The Lakers' giant, Kareem, is hurt. He stays in Los Angeles.
+airport;magic:sit;plane;;On the plane, a rookie sits down in Kareem's seat.
+airport;magic:point;;;Never fear, he says. Magic is here.
+court;magic:jump;;;Magic Johnson jumps for the opening tip. A guard!
+court;magic:dribble;hoop;;He plays guard. He plays forward. He plays center.
+court;magic:throw;hoop;42 POINTS;Forty-two points.
+court;magic:jump;;15 REBOUNDS;Fifteen rebounds.
+court;magic:throw;;7 ASSISTS;And seven assists.
+podium;magic:lift;cup;CHAMPION;The Lakers are champions.
+podium;magic:celebrate;;FINALS MVP, ROOKIE;Finals MVP. In his first season.
+=1980 NBA Finals::42 points|42
+=1980 NBA Finals::15 rebounds
+=1980 NBA Finals::center
+=Magic Johnson::rookie
+rayallen|nba|5.2 SECONDS|THE ROPES WERE OUT|BIGGEST SHOT EVER?|Biggest shot in Finals history?|s_rallen,lebron,duncan|2013 NBA Finals
+court;s_rallen:run;;5.2 SECONDS;Five seconds left. San Antonio is about to be champion.
+court;fan:walk;;;They already bring out the yellow ropes for the party. Miami fans leave.
+court;duncan:stand;;3-2;The Spurs lead the Finals three to two, and this game by three.
+court;lebron:throw;hoop;;LeBron shoots a three. No.
+court;rv_sanant:jump,mt_heat:jump;;;Chris Bosh gets the rebound.
+training;s_rallen:run;;;For years Ray Allen had trained one crazy thing. Running backward into the corner.
+court;s_rallen:run;;;He runs backward. Without looking at the line.
+court;s_rallen:throw;hoop;95-95;Ball. Jump. Three!
+court;lebron:celebrate;;103-100;Overtime. Miami wins.
+podium;lebron:lift,s_rallen:celebrate;cup;CHAMPIONS;Two days later Miami is champion. Because of one corner.
+=2013 NBA Finals::5\.2
+=2013 NBA Finals::Bosh.{0,200}(rebound|Allen)
+=2013 NBA Finals::103–100
+=2013 NBA Finals::(yellow|rope)
+raducanu|tennis|THE QUALIFIER|SHE HAD A FLIGHT HOME|WHO SHOCKED YOU MORE?|Biggest surprise you ever saw in tennis?|s_raducanu,coach|Emma Raducanu
+podium;s_raducanu:lift;cup;US OPEN CHAMPION;Eighteen years old, and she just won the US Open.
+airport;s_raducanu:walk;suitcase;;Three weeks earlier she had booked a flight home. For after the qualifying.
+home;s_raducanu:sit;lamp;;That spring she was still doing her high school exams.
+court;s_raducanu:serve;racket;NUMBER 150;She is number one hundred fifty in the world.
+court;s_raducanu:serve;racket;3 WINS;She must win three games just to enter the tournament.
+court;s_raducanu:run;;;She misses the flight. She keeps winning.
+court;s_raducanu:serve;racket;;She beats an Olympic champion. She beats everybody.
+court;s_raducanu:serve;racket;6-4, 6-3;The final. Two teenagers. Two sets.
+court;s_raducanu:kneel;;0 SETS LOST;Ten matches, and she never lost one single set.
+podium;s_raducanu:celebrate;cup;FIRST QUALIFIER EVER;No qualifier had ever won a major. No man, no woman.
+=Emma Raducanu::150
+=Emma Raducanu::(first|only) qualifier
+=Emma Raducanu::without (dropping|losing) a set
+=Emma Raducanu::A-level|exams
+willis|nba|HE WALKS OUT|TWO SHOTS WERE ENOUGH|BEST ENTRANCE EVER?|Best entrance in sports history?|s_reed,wilt,coach|1970 NBA Finals
+tunnel;s_reed:walk;;GAME 7;The door opens, and nineteen thousand people start to scream.
+court;s_reed:sad;;GAME 5;Three days before, Willis Reed tore a muscle in his leg.
+court;wilt:dunk;hoop;45 POINTS;Without him, Wilt Chamberlain scores forty-five in game six.
+dressing;s_reed:sit;bench;;Game seven, New York. Nobody knows if the captain can walk.
+court;rv_lal:stand;;;Then he limps out of the tunnel. The Lakers stop and stare.
+court;s_reed:throw;hoop;2-0;First shot. In.
+court;s_reed:throw;hoop;4 POINTS;Second shot. In. After that he does not score again.
+court;mt_knicks:run;;;He does not have to. The Knicks are flying.
+court;mt_knicks:throw;hoop;36 POINTS;Walt Frazier scores thirty-six.
+podium;s_reed:lift,mt_knicks:celebrate;cup;FIRST TITLE EVER;New York is champion for the first time.
+=1970 NBA Finals::Reed.{0,400}(torn|tore|injur)
+=1970 NBA Finals::36 points
+=1970 NBA Finals::first two|two (field goals|shots|baskets)
+=1970 NBA Finals::45
+goran|tennis|THE WILD CARD|NUMBER 125 IN THE WORLD|WHO DESERVED IT MOST?|Who deserved a title the most?|s_goran,agassi|Goran Ivanišević
+court;s_goran:serve;racket;MATCH POINT;Match point at Wimbledon, and he cannot stop crying.
+court;s_goran:sad;;3 FINALS LOST;Three times he had been in this final. Three times he lost.
+home;s_goran:sit;lamp;NUMBER 125;Summer 2001. Number one hundred twenty-five. His shoulder is finished.
+court;s_goran:walk;;WILD CARD;Wimbledon invites him anyway. A wild card, for old times.
+court;s_goran:serve;racket;;Round after round, ace after ace.
+rain;s_goran:sit;;;Semifinal, against the English favorite. Rain saves him. Three days for one match.
+court;s_goran:serve;racket;;The final, on a Monday. Five sets.
+court;s_goran:serve;;;Match point. Double fault. Match point. Double fault again.
+court;s_goran:serve;racket;9-7;The fourth one. In the net. It is over.
+street;s_goran:celebrate;;150,000 PEOPLE;At home in Split, a hundred fifty thousand people wait for him.
+podium;s_goran:lift;cup;ONLY WILD CARD EVER;Still the only wild card who ever won it.
+=Goran Ivanišević::125
+=Goran Ivanišević::wild ?card
+=Goran Ivanišević::9–7
+=Goran Ivanišević::150,000
+foreman45|boxing|CHAMPION AT 45|TEN YEARS OUT OF THE RING|WHAT WOULD YOU RESTART?|What would you start again?|foreman,coach|George Foreman
+ring;foreman:punch;;ROUND 10;A man of forty-five is losing on every scorecard. Then one punch.
+ring;foreman:sad;;1974;Twenty years earlier he lost his title to Ali.
+street;foreman:walk;;1977;Three years later he stops boxing, and becomes a preacher.
+home;foreman:carry;lamp;10 YEARS;Ten years go by. He builds a youth center, and it needs money.
+training;foreman:run;cone;AGE 38;So at thirty-eight he comes back. People laugh at his belly.
+ring;foreman:punch;;;He wins. And wins. And jokes about cheeseburgers.
+tunnel;foreman:walk;;NOVEMBER 1994;Then he gets one last chance. The champion is twenty-six.
+ring;foreman:stand;;;Foreman wears the same red trunks as twenty years before.
+ring;foreman:punch;;ROUND 10;Nine rounds he loses. In the tenth, a short right hand.
+ring;foreman:kneel;;;The champion stays down. Foreman kneels in his corner.
+podium;foreman:lift;crown;OLDEST CHAMPION EVER;Heavyweight champion of the world. At forty-five.
+=George Foreman::45
+=George Foreman::same red trunks|red trunks|trunks
+=George Foreman::youth center
+=George Foreman::tenth round
+chang|tennis|THE UNDERARM SERVE|SEVENTEEN, WITH CRAMPS|GENIUS OR CRAZY?|Genius or crazy?|s_chang,coach|Michael Chang
+court;s_chang:serve;racket;;Paris, 1989. A boy with cramps serves from below. Like a child.
+court;s_chang:run;;AGE 17;Michael Chang is seventeen. On the other side, the number one of the world.
+court;rv_cz:serve;racket;2 SETS DOWN;Ivan Lendl wins the first two sets. Normal.
+court;s_chang:run;;;Chang wins the third. And the fourth.
+court;s_chang:sad;;;Fifth set. His legs lock. He eats bananas, and hits moon balls.
+court;s_chang:walk;;;He walks to the umpire to give up. Then he turns around.
+court;s_chang:serve;racket;;And then that serve. Underarm. Lendl is confused, and loses the point.
+court;s_chang:stand;;;Match point. Chang stands almost on the service line. Lendl misses.
+court;s_chang:kneel;;4 HOURS, 37 MINUTES;He falls on the clay and cries.
+podium;s_chang:lift;cup;YOUNGEST EVER;One week later he wins the whole tournament. The youngest man to win a major.
+=Michael Chang::(underhand|underarm)
+=Michael Chang::(cramp)
+=Michael Chang::youngest
+=Michael Chang::Lendl
+lin|nba|LINSANITY|SLEEPING ON A COUCH|WHO GETS ONE CHANCE?|What would you do with one chance?|s_lin,kobe,coach|Jeremy Lin
+court;s_lin:throw;hoop;38 POINTS;Kobe Bryant is asked about Jeremy Lin. He says, who?
+home;s_lin:sleep;bed;;Lin sleeps on a couch in New York. His contract can end any day.
+training;s_lin:dribble*;;;In high school he was the best in his state. No big college called.
+street;s_lin:walk;;HARVARD;So he goes to Harvard. An economics student with a jump shot.
+gridiron;s_lin:sad;;0 TEAMS;Undrafted. Two NBA teams let him go.
+court;coach:point,s_lin:sit;bench;FEBRUARY 2012;The Knicks are losing, everybody is hurt. The coach looks at the end of the bench.
+court;s_lin:dribble;;25 POINTS;Lin goes in. Twenty-five points.
+court;s_lin:throw;hoop;;Next game twenty-eight. Then twenty-three.
+court;s_lin:throw,kobe:stand;hoop;38;Then the Lakers and Kobe come. Thirty-eight.
+court;s_lin:celebrate;;7 WINS IN A ROW;Seven wins in a row. New York loses its mind.
+street;fan:celebrate;;;And now everybody knows who he is.
+=Jeremy Lin::couch
+=Jeremy Lin::38 points
+=Jeremy Lin::Harvard
+=Jeremy Lin::(undrafted)
+muggsy|nba|FIVE FOOT THREE|TOO SMALL FOR EVERYTHING|WHO IS YOUR SMALL HERO?|Who told you that you are too small?|s_muggsy,wemby,coach|Muggsy Bogues
+court;s_muggsy:dribble,rv_chi:stand;;5'3";He is five foot three, and he plays in the NBA.
+street;s_muggsy:dribble*;;;Baltimore. All the kids laugh when he comes to the court.
+street;s_muggsy:run*;;;They stop laughing when he steals the ball.
+training;s_muggsy:run;cone;;In high school his team never loses. Not once.
+court;coach:point,s_muggsy:stand;;PICK 12;1987. Washington takes him in the first round. Pick twelve.
+court;s_muggsy:stand;;7'7" TEAMMATE;His teammate Manute Bol is more than two feet taller.
+court;s_muggsy:run;;;Then he goes to Charlotte, and the city falls in love.
+court;s_muggsy:jump;hoop;PATRICK EWING, 7'0";Once he blocks Patrick Ewing. Seven feet tall. Yes, really.
+court;s_muggsy:throw;;14 SEASONS;Fourteen seasons.
+court;s_muggsy:celebrate;;6,726 ASSISTS;More than six thousand seven hundred assists.
+podium;s_muggsy:stand;;SMALLEST EVER;The shortest player in the history of the league. And nobody could catch him.
+=Muggsy Bogues::(shortest)
+=Muggsy Bogues::Ewing
+=Muggsy Bogues::Manute Bol
+=Muggsy Bogues::6,726
+=Muggsy Bogues::(12th|twelfth)
+purdy|nfl|MR. IRRELEVANT|THE VERY LAST PICK|WHO IS LAST AND BEST?|Who was picked last and became the best?|s_purdy,coach|Brock Purdy
+gridiron;s_purdy:run;;SUPER BOWL;The Super Bowl. And the quarterback is the last man of his draft.
+home;s_purdy:sit;lamp;PICK 262;2022. Two hundred sixty-one names are called before his.
+street;s_purdy:walk;;MR. IRRELEVANT;The last pick has a nickname. Mister Irrelevant.
+training;s_purdy:throw;gridball;;San Francisco makes him the third quarterback. For emergencies.
+gridiron;s_purdy:sit;bench;;Then the first one breaks his ankle.
+gridiron;s_purdy:run;;;Then the second one breaks his foot.
+gridiron;s_purdy:throw;gridball;;The emergency goes in. And wins.
+gridiron;s_purdy:throw,brady:stand;gridball;;His first start is against Tom Brady. He wins that too.
+gridiron;s_purdy:celebrate;;;He keeps winning, all the way to the playoffs.
+gridiron;s_purdy:throw;gridball;4,280 YARDS;Next season, a club record for passing yards.
+podium;s_purdy:stand;;;Mister Irrelevant. Somebody should change that name.
+=Brock Purdy::262
+=Brock Purdy::Mr\. Irrelevant
+=Brock Purdy::4,280
+=Brock Purdy::Brady
+comeback51|nfl|28 TO 3|A 99 PERCENT CHANCE|WHEN DID YOU TURN IT OFF?|Did you turn it off at twenty-eight to three?|brady,coach,rv_atl|Super Bowl LI
+gridiron;brady:sad;;28-3;Third quarter, twenty-eight to three. People are already typing their jokes.
+gridiron;rv_atl:celebrate;;;Atlanta runs through them like water.
+gridiron;brady:sad;gridball;82 YARDS;Brady throws one straight to the other team. Touchdown Atlanta.
+gridiron;brady:point;;;No team had ever come back from more than ten points in a Super Bowl.
+gridiron;brady:throw;gridball;28-9;Then one touchdown. The kick? Missed.
+gridiron;mt_ne:run;;28-12;A field goal. Still sixteen points.
+gridiron;mt_ne:jump;;FUMBLE;Then New England hits the quarterback, and the ball is loose.
+gridiron;brady:throw;gridball;28-20;Touchdown. Two points more.
+gridiron;mt_ne:jump;gridball;THE CATCH;Julian Edelman catches a ball one inch above the ground.
+gridiron;mt_ne:run;;28-28;Fifty-seven seconds left. Tie game!
+podium;brady:lift;cup;34-28;Overtime, first drive, touchdown. The biggest comeback of them all.
+=Super Bowl LI::28–3
+=Super Bowl LI::34–28
+=Super Bowl LI::82[- ]yard
+=Super Bowl LI::Edelman
+=Super Bowl LI::57 seconds
+namath|nfl|THE GUARANTEE|18-POINT UNDERDOG|BEST TRASH TALK EVER?|Best promise in sports history?|s_namath,coach|Super Bowl III
+street;s_namath:point;;3 DAYS BEFORE;We are going to win Sunday, he says. I guarantee it.
+gridiron;rv_colts:celebrate;;13-1;Baltimore has lost one game all season. One.
+home;fan:sit;radio;18 POINTS;The bookmakers say, New York will lose by eighteen.
+street;s_namath:walk;;;Joe Namath, twenty-five, is lying in the sun in Miami.
+dressing;coach:point;bench;;His own coach is furious. Now everybody is angry at us!
+gridiron;s_namath:throw;gridball;;Sunday. Namath is calm. Short passes, long runs.
+gridiron;rv_colts:throw;;4 INTERCEPTIONS;Baltimore throws four interceptions.
+gridiron;mt_jets:run;gridball;7-0;New York scores first.
+gridiron;s_namath:stand;;0 PASSES IN Q4;In the last quarter Namath does not throw one single pass.
+gridiron;s_namath:celebrate;;16-7;Sixteen to seven.
+tunnel;s_namath:point;;NUMBER 1;He runs off the field with one finger in the air.
+=Super Bowl III::guarantee
+=Super Bowl III::16–7
+=Super Bowl III::18[- ]point|18
+=Super Bowl III::(finger)
+clay64|boxing|I SHOOK UP THE WORLD|43 OF 46 SAID LISTON|WHO PICKED THE KID?|Would you have picked the kid?|ali,s_liston,coach|Muhammad Ali vs. Sonny Liston
+ring;ali:celebrate;;AGE 22;I am the king of the world, he screams. He is twenty-two.
+ring;s_liston:punch;;;Sonny Liston is the most feared man in boxing.
+street;ali:point;;7 TO 1;The kid is called Cassius Clay. The bookmakers say seven to one against him.
+training;coach:sign;quill;43 OF 46;Forty-three of forty-six reporters pick Liston.
+street;ali:run;;;He writes poems. He shouts at Liston's house in the middle of the night.
+ring;ali:run,s_liston:punch;;ROUND 1;The bell. Liston swings. And hits air.
+ring;ali:punch;;ROUND 3;Round three. Liston has a cut under his eye. The first of his life.
+ring;ali:sad;;ROUND 5;Then something burns in Clay's eyes. He cannot see. He just runs.
+ring;ali:punch;;ROUND 6;His eyes clear. Now he hits whatever he wants.
+ring;s_liston:sit;bench;;The bell for round seven. Liston stays on his stool.
+podium;ali:lift;crown;WORLD CHAMPION;Soon after, the world learned his new name. Muhammad Ali.
+=Muhammad Ali vs. Sonny Liston::43 (of|out of) (the )?46|46
+=Muhammad Ali vs. Sonny Liston::(7|seven)[-–]?(to)?[-–]?1|7–1
+=Muhammad Ali vs. Sonny Liston::(shook up|king of the world)
+=Muhammad Ali vs. Sonny Liston::stool
+clark|nba|THE LOGO SHOOTER|ARENAS SOLD OUT FOR HER|WHO GOT YOU WATCHING?|Which player got you to watch?|clark,coach|Caitlin Clark
+court;clark:throw;hoop;35 FEET;She shoots from the logo. And the crowd stands up before the ball lands.
+street;clark:dribble*;;;A girl from West Des Moines, Iowa.
+training;clark:dribble*;cone;;As a kid she played in a boys' league. There was no team for girls her age.
+court;clark:run;;;The biggest colleges want her. She stays in Iowa.
+court;clark:throw;hoop;TRIPLE-DOUBLES;Points, assists, rebounds. She does everything.
+court;clark:throw;hoop;FEBRUARY 2024;Then comes a night in February. She needs eight points for the record.
+court;clark:throw;hoop;49 POINTS;She scores forty-nine.
+stadium;fan:celebrate;;55,646 PEOPLE;One exhibition game is played in a football stadium. Fifty-five thousand people.
+court;clark:run;;3,951 POINTS;Three thousand nine hundred fifty-one. No college player ever had more. Man or woman.
+podium;clark:stand;;FIRST PICK;First pick in the draft.
+court;clark:celebrate;;ROOKIE OF THE YEAR;And arenas had to move to bigger arenas.
+=Caitlin Clark::3,951
+=Caitlin Clark::49
+=Caitlin Clark::55,646
+=Caitlin Clark::boys

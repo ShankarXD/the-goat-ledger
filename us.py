@@ -1,5 +1,5 @@
 """US stars (NBA, WNBA, NFL, tennis, boxing): the same idea as players.py, read live from the infobox of their page."""
-import re
+import datetime,re
 import sources as S
 from players import clean,flat,height,born,years
 # key|name on screen|page|sport|shirt|skin|hair|hair colour|beard|build|fame|kit (shirt second shorts socks pattern)|m/w
@@ -45,7 +45,7 @@ brady|TOM BRADY|Tom Brady|nfl|12|0|side|brown||tall|10|ne|m
 mahomes|MAHOMES|Patrick Mahomes|nfl|15|3|mohawk|brown|full|strong|10|kc|m
 peyton|MANNING|Peyton Manning|nfl|18|0|side|brown||tall|9.5|col|m
 montana|JOE MONTANA|Joe Montana|nfl|16|0|side|blond||lean|9.5|sf|m
-rice|JERRY RICE|Jerry Rice|nfl|80|4|crop|black|moustache|lean|9.5|sf|m
+jrice|JERRY RICE|Jerry Rice|nfl|80|4|crop|black|moustache|lean|9.5|sf|m
 rodgers|RODGERS|Aaron Rodgers|nfl|12|0|side|brown|full|lean|9.5|gb|m
 brees|DREW BREES|Drew Brees|nfl|9|0|crop|brown||short|9|no|m
 emmitt|EMMITT SMITH|Emmitt Smith|nfl|22|4|crop|black|goatee|strong|9|cow|m
@@ -63,7 +63,7 @@ burrow|JOE BURROW|Joe Burrow|nfl|9|0|side|blond||lean|9.5|ben|m
 hurts|JALEN HURTS|Jalen Hurts|nfl|1|4|crop|black|full|strong|9.5|eag|m
 watt|J.J. WATT|J. J. Watt|nfl|99|0|crop|blond|stubble|strong|9|tex|m
 donald|AARON DONALD|Aaron Donald|nfl|99|4|crop|black|full|strong|9|ram|m
-henry|DERRICK HENRY|Derrick Henry|nfl|22|4|dreads|black|full|strong|9|tit|m
+dhenry|DERRICK HENRY|Derrick Henry|nfl|22|4|dreads|black|full|strong|9|tit|m
 gonzalez|TONY GONZALEZ|Tony Gonzalez|nfl|88|3|bald|black|goatee|tall|8|kc|m
 warner|KURT WARNER|Kurt Warner|nfl|13|0|crop|brown||lean|8.5|ram|m
 jefferson|JEFFERSON|Justin Jefferson|nfl|18|4|dreads|black|goatee|lean|9|viq|m
@@ -163,3 +163,39 @@ def read(key):
         gs=[wins(y(k)) for k in('australianopen','frenchopen','wimbledon','usopen')];r.update(ao=gs[0],fo=gs[1],wi=gs[2],uo=gs[3],gs=sum(gs),ti=num(y('singlestitles')),wn=(lambda m:float(m[1]) if m else None)(re.match(r'\W*(\d{3,4})\s*(?:[–-]|wins)',flat(y('singlesrecord') or ''))),pro=num(y('turnedpro')),d2=times((y('grandslamsdoublesresults') or ''),'x'))
     if sp=='boxing': r.update(fi=num(y('total')),wn=num(y('wins')),ko=num(y('ko')),lo=num(y('losses')) or 0);r['kop']=round(100*r['ko']/r['wn']) if r['wn'] and r['ko'] is not None else None;q=y('reach') or '';m=re.search(r'(\d{2}(?:\.5|½|\+)?)',re.sub(r'\{\{convert\|(\d+)[^}]*\}\}',r'\1',q));r['rc']=float(m[1].replace('½','.5').strip('+')) if m and 'cm' not in q[:8] else None
     return r
+# ---------- lists that complete the infobox: points of active NBA players, weeks at number one, Instagram followers
+def lists():
+    import wikitable as T
+    nm=lambda s:re.sub(r'\s*\(.*|[†‡*^♦]','',s).strip();N=lambda s:int(re.sub(r'\D','',s.split('.')[0]) or 0);L='List of National Basketball Association career ';o={}
+    for q,p,c in(('pts',L+'scoring leaders','Total points'),('ast',L+'assists leaders','Total assists'),('reb',L+'rebounding leaders','Total rebounds')):
+        t=T.tables(p)[0] if 'Player' in T.tables(p)[0]['head'] else next(t for t in T.tables(p) if 'Player' in t['head'] and c in t['head'] and len(t['rows'])>=45);i,j=t['head'].index('Player'),t['head'].index(c);o[q]={nm(r[i]):N(r[j]) for r in t['rows']}
+        if q=='pts': g=t['head'].index('Points per game');o['ppg']={nm(r[i]):float(re.sub(r'[^\d.]','',r[g]) or 0) for r in t['rows']}
+    o['wk']={}
+    for p in('ATP','WTA'):
+        for t in T.tables(f'List of {p} number 1 ranked singles tennis players'):
+            if t['head'][:2]==['No.','Player'] and t['head'][2] in('Total','Weeks') and len(t['rows'])>20 and len(t['head'])==3: o['wk'].update({nm(r[1]):N(r[2]) for r in t['rows']});break
+    o['fol']={}
+    for t in T.tables('List of most-followed Instagram accounts'):
+        if t['head'][:2]==['Username','Owner']: o['fol']={nm(r[1]):N(r[2]) for r in t['rows'] if N(r[2]) and 'updated' not in r[1]}
+    if min(len(o['pts']),len(o['wk']),len(o['fol']))<30: raise ValueError('US lists not readable')
+    return o
+ROOM=dict(pts=3000,reb=1200,ast=1000,ptd=55,pyd=5500,ryd=2200,rtd=22,cyd=1900,ctd=18,rec=130,sk=20,wn=80,ti=9,fi=6,ko=5,st=1,ch=1,mvp=1,fm=1,a1=1,sc=1,ol=1,gs=3,ao=1,fo=1,wi=1,uo=1,lo=3)
+def check(old,new,age):
+    v=dict(new);good=dict(new);act=(new.get('born') or old.get('born') or [2000])[0]>datetime.date.today().year-42
+    for k,a in old.items():
+        b=new.get(k)
+        if a is None or k in('path','born','college'): continue
+        if k in ROOM: bad=b is None or b<a or b>a+ROOM[k]*(1+age)
+        elif k in('ht','rc','pick','round','pro'): bad=b!=a
+        else: bad=b is None or abs(b-a)>.25*abs(a)+1
+        if bad: v[k]=None if act and k in ROOM else a;good[k]=a
+    return v,good
+def grow(a,b,age): return (b,b) if all(b[x].get(k,0)>=c*(.9 if x in('fol','ppg') else 1) for x in a for k,c in list(a[x].items())[:20] if k in b[x]) else (a,a)
+def stats(k):
+    q=dict(S.saved('us',k,lambda:read(k),check));T=S.saved('lists','us',lists,grow);nm=re.sub(r'\s*\(.*','',P[k][2]);s=P[k][3]
+    if s=='nba' and not woman(k):
+        for x in('pts','reb','ast','ppg'):
+            if q.get(x) is None: q[x]=T[x].get(nm)
+    if s=='nba' and k in('russell','wilt','oscar','west'): q['fm']=None   # the award exists since 1969
+    if s=='tennis': q['wk']=T['wk'].get(nm) if k!='bjk' else None
+    q['fol']=T['fol'].get(nm);return q

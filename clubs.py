@@ -187,6 +187,37 @@ def derby(a,b):
             if ok and g>9 and (not best or g>best[0]): best=(g,{k[0]:num(r[i]),k[1]:num(r[j])})
     if best: return [best[1][a],best[1][b]]
     raise ValueError('derby table not readable '+p)
+def titles(k,w):
+    """{year: titles}, from the list of all champions. Only if they add up to the count in the other table"""
+    import career
+    r=C.get(k) or N.get(k) or F[k];n=r[2] if k in N else r[6];o={}
+    pg={'lg':LIST.get(r[5]) if k in C else None,'uc':'List of European Cup and UEFA Champions League finals','wt':'FIFA World Cup records and statistics','ch':'List of NBA champions' if k in F and r[4]=='nba' else 'List of Super Bowl champions'}[w]
+    tot=stats(k).get(w);n1={'real':'Real Madrid|Madrid FC','atleti':'Atlético Madrid|Atl[ée]tico Aviación|Athletic Aviación|Atlético Aviación','n_de':'Germany|West Germany','rams':'(Los Angeles|St\\. Louis|Cleveland) Rams','raiders':'(Los Angeles|Oakland|Las Vegas) Raiders'}.get(k,n)
+    for t in T.tables(pg):   # best: the column with all winning seasons of a club
+        H=t['head'];y=career.col(H,r'^(Winning (seasons|years)|Seasons won|Years? ?(\(s\))? won)$');a=career.col(H,'^(Club|Team|Nation)$')
+        if y is None or a is None: continue
+        for z in t['rows']:
+            if re.fullmatch(n,cell(z[a])):
+                q={}
+                for m in re.finditer(r'(1[89]\d\d|20\d\d)(\s*[–-]\s*\d{2,4})?',re.sub(r'\([^)]*\)','',z[y])): e=career.end(m[0].replace(' ',''));q[e]=q.get(e,0)+1
+                if sum(q.values())==tot: return q
+    n=n1
+    for t in T.tables(pg):
+        H=t['head'];y=career.col(H,r'^Season',r'^Year',r'^Date',r'Season$');c=[i for i,h in enumerate(H) if re.search(r'^(Champions?|Winners?|Winning team)\b|/ (Champions?|Winners?)\b|/ Champion',h)]
+        if w=='ch' and k in F and r[4]=='nba': c=[i for i,h in enumerate(H) if re.search('champion$',h)];q=next((i for i,h in enumerate(H) if h=='Result'),None)
+        if y is None or not c or len(t['rows'])<9: continue
+        if w=='lg' and (len(t['rows'])<14 or re.search('Vice|Runner',H[y])): continue
+        for z in t['rows']:
+            m=re.search(r'\((\d{4})',z[y]) if H[y].startswith('Date') else None;e=int(m[1])+1 if m else career.end(z[y])
+            if e is None: continue
+            if w=='ch' and r[4]=='nba':
+                m=re.match(r'(\d).(\d)',z[q])
+                if not m: continue
+                i=c[0] if int(m[1])>int(m[2]) else c[1]
+            else: i=c[0]
+            if re.fullmatch(n,cell(z[i])): o[e]=o.get(e,0)+1
+    if not o or tot is None or sum(o.values())!=tot: raise ValueError(f'{k} {w}: {sum(o.values())} titles by year, {tot} in the table')
+    return o
 def read(k): return club(k) if k in C else nation(k) if k in N else franchise(k)
 def check(old,new,age):
     v=dict(new);good=dict(new)

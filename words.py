@@ -5,8 +5,8 @@ def W(n):
     n=int(n)
     if n<20: return A[n]
     if n<100: return B[n//10]+('-'+A[n%10] if n%10 else '')
-    if n<1000: return ('a' if n<200 else A[n//100])+' hundred'+(' and '+W(n%100) if n%100 else '')
-    if n<10**6: return W(n//1000).replace('a hundred','one hundred')+' thousand'+((' and ' if n%1000<100 else ' ')+W(n%1000).replace('a hundred','one hundred') if n%1000 else '')
+    if n<1000: return A[n//100]+' hundred'+(' '+W(n%100) if n%100 else '')
+    if n<10**6: return W(n//1000)+' thousand'+(' '+W(n%1000) if n%1000 else '')
     return W(n//10**6)+' million'+(' '+W(n%10**6) if n%10**6 else '')
 def Y(y):
     """a year"""
@@ -37,12 +37,16 @@ def shown(v,fmt='n'):
 MC={'MCKENNIE':'McKennie','MCENROE':'McEnroe',"ETO'O":"Eto'o",'VINÍCIUS JR':'Vinícius','R9 RONALDO':'R9','J. ÁLVAREZ':'Álvarez','LEBRON':'LeBron','DONČIĆ':'Dončić','DE LA HOYA':'De La Hoya','J.J. WATT':'J.J. Watt','ROY JONES JR':'Roy Jones',"A'JA WILSON":"A'ja Wilson",'RAY ROBINSON':'Sugar Ray Robinson','RAY LEONARD':'Sugar Ray Leonard','EDWARDS':'Anthony Edwards','JEFFERSON':'Justin Jefferson','OSCAR':'Oscar Robertson','KAREEM':'Kareem','MANNING':'Peyton Manning','BILLIE JEAN':'Billie Jean King','DAVID VILLA':'Villa','HARRY KANE':'Kane'}
 def name(n): return MC.get(n) or ' '.join(w[:1]+w[1:].lower() for w in n.split(' ')).replace("'A ","'a ")
 cap=lambda s:s[:1].upper()+s[1:]
+PL=dict(has='have',takes='take',answers='answer',runs='run',laughs='laugh',stands='stand',reaches='reach',goes='go',signs='sign',wins='win')
+def many(s,n):
+    """the Lakers have, not has"""
+    return re.sub(rf'\b({re.escape(n)})( just)? ({"|".join(PL)})\b',lambda m:m[1]+(m[2] or '')+' '+PL[m[3]],s,flags=re.I)
 count=lambda s:len(re.findall(r"[\w'’.-]+",s))
 class Voice:
     """picks lines without saying the same thing twice in one film"""
-    def __init__(s,seed): s.R=random.Random(seed);s.used=set()
-    def __call__(s,bank,**k):
-        L=[x for x in bank if x not in s.used] or list(bank);x=s.R.choice(L);s.used.add(x);return cap(x.format(**k))
+    def __init__(me,seed): me.R=random.Random(seed);me.used=set()
+    def __call__(me,bank,**k):
+        L=[x for x in bank if x not in me.used] or list(bank);x=me.R.choice(L);me.used.add(x);return cap(x.format(**k))
 # ---------- lines for one round: A won it with a, B has b
 def result(V,A,B,a,b,fmt,kind,v,w):
     """kind: title (something you win), goal (something you pile up), rate, size, old"""

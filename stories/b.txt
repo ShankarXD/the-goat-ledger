@@ -1,0 +1,315 @@
+vardy|soccer|FACTORY TO CHAMPION|RELEASED AT SIXTEEN|WHO DID THEY MISS TOO?|Who was told no, and proved them wrong?|vardy,coach|Jamie Vardy
+stadium;vardy:celebrate;;11 IN A ROW;Eleven league games in a row with a goal. A Premier League record.
+training;vardy:sad*,coach:walk;;;At sixteen his club sends him away. Too small.
+street;vardy:walk;;;So he works in a factory, making medical splints.
+training;vardy:run;;30 POUNDS A WEEK;In the evening he plays for thirty pounds a week.
+rain;vardy:kick;;;Small fields, a few hundred people, a lot of mud.
+training;vardy:celebrate;;1 MILLION POUNDS;At twenty-five, Leicester pays a million pounds for him. A record for non-league.
+stadium;vardy:sad;;;The first year goes badly. He thinks about quitting.
+dressing;coach:point,vardy:sit;bench;;They tell him, stay. You are good enough.
+stadium;vardy:run;;;Then he scores against Manchester United. And does not stop.
+stadium;vardy:kick;;CALLED BY ENGLAND;England calls him at twenty-eight.
+podium;vardy:lift;cup;CHAMPION OF ENGLAND;Four years after non-league, he lifts the Premier League.
+=Jamie Vardy::splints
+=Jamie Vardy::£30
+=Jamie Vardy::£1&nbsp;million|£1 million
+=Jamie Vardy::(eleven|11) consecutive
+=Jamie Vardy::(quit|leaving|give up|convinced)
+kante|soccer|THE QUIET CHAMPION|NOBODY SIGNED HIM|WHO IS THIS QUIET TOO?|Who is the quietest star you know?|kante,coach|N'Golo Kanté
+podium;kante:stand;cup;WORLD CHAMPION;World champion, and he is too shy to ask for the cup.
+street;kante:run*;;;He grew up near Paris. The academies looked at him and said, too small.
+training;kante:run;;;So he stays with his little local club.
+stadium;kante:run;;THIRD DIVISION;At twenty-one he plays in the third division of France.
+training;kante:run;cone;;He just runs. Then he runs some more.
+airport;kante:walk;suitcase;;In 2015 a club from England calls. Leicester.
+stadium;kante:run;;;Nobody there expects anything. They become champions.
+stadium;kante:run;;;He changes to Chelsea. Champion again, the very next year.
+stadium;kante:run,messi:dribble;;;World Cup 2018. His job is Messi.
+podium;kante:stand;cup;;His teammates have to hand him the trophy.
+podium;kante:lift,pogba:celebrate;cup;4 YEARS;From unknown in France to champion of the world.
+=N'Golo Kanté::third[- ]tier
+=N'Golo Kanté::Leicester
+=N'Golo Kanté::(shy|timid)
+=N'Golo Kanté::consecutive.{0,80}(league|title|seasons)|back-to-back|two different clubs
+griezmann|soccer|TOO SMALL FOR FRANCE|SIX CLUBS SAID NO|WHO ELSE DID THEY MISS?|Who else did the scouts get wrong?|griezmann,coach|Antoine Griezmann
+stadium;griezmann:kick;;WORLD CUP FINAL;World Cup final, 2018. Antoine Griezmann puts the ball on the spot.
+street;griezmann:juggle*;;;He was a boy in Mâcon, always with a ball.
+training;griezmann:sad*,coach:walk;;TOO SMALL;Club after club in France sends him home. Too small.
+training;griezmann:dribble*;;;At a tournament in Paris, a Spanish scout sees him.
+home;griezmann:sit*;;;The scout gives him a note. Do not open it until you are home.
+airport;griezmann:walk*,coach:walk;suitcase;AGE 14;At fourteen he moves to Spain, to Real Sociedad.
+home;griezmann:sad*;bed;;He is far away from his family, and many nights are hard.
+stadium;griezmann:kick;;;Five years later he plays for the first team.
+stadium;griezmann:celebrate;;6 GOALS;Euro 2016, best player and top scorer. In France!
+stadium;griezmann:kick;goal;;And then that penalty in Moscow. In.
+podium;griezmann:lift;cup;WORLD CHAMPION;The boy they sent home brought the World Cup home.
+=Antoine Griezmann::(size|small|height|stature)
+=Antoine Griezmann::scout
+=Antoine Griezmann::14|fourteen
+=Antoine Griezmann::six goals
+modric18|soccer|THE TWO KINGS FALL|TEN YEARS, TWO NAMES|DID HE DESERVE IT?|Did he deserve to break the streak?|modric,messi,ronaldo|Luka Modrić
+podium;modric:lift;goldbar;BALLON D'OR 2018;A small man from Croatia holds the golden ball.
+stadium;messi:celebrate,ronaldo:celebrate;;10 YEARS;For ten years it was always Messi or Ronaldo.
+training;modric:dribble*;;;As a boy, a big club told him he was too weak.
+street;modric:run*;;;So he trained harder, and learned to think faster.
+airport;modric:walk;suitcase;;London first. Then Real Madrid.
+stadium;modric:sad;;WORST SIGNING?;After a few months, a Spanish paper votes him worst signing of the year.
+stadium;modric:kick;;;He answers with passes.
+podium;modric:lift;cup;;Champions League. Then again. Then three in a row.
+stadium;modric:run;;3 EXTRA TIMES;World Cup 2018. Three times extra time, and he still runs.
+stadium;modric:stand;;4 MILLION PEOPLE;Croatia, a country of four million, plays the final.
+podium;modric:lift;goldbar;;He lost that final. But the golden ball was his.
+=Luka Modrić::worst signing
+=Luka Modrić::first player other than
+=Luka Modrić::(Hajduk|too weak|too light)
+=Luka Modrić::three consecutive|three times in a row|four Champions League titles in five|third consecutive
+klose|soccer|THE CARPENTER|HE LEARNED A REAL JOB|WHAT DID YOU LEARN FIRST?|What would your backup job be?|klose,rv_br|Miroslav Klose
+stadium;klose:kick;;16 WORLD CUP GOALS;One small touch, and the World Cup record is his.
+training;klose:carry;;;Fifteen years earlier he was learning to be a carpenter.
+training;klose:header;;;He plays in the lower leagues of Germany, for fun.
+training;klose:run;;FIFTH DIVISION;At twenty he is still in the fifth division.
+airport;klose:walk;suitcase;;Then Kaiserslautern gives him a chance.
+stadium;klose:header;;5 HEADERS;His first World Cup, 2002. Five goals. All with his head!
+stadium;klose:celebrate;;TOP SCORER 2006;Four years later, at home, nobody scores more.
+stadium;klose:stand;;;Once he told the referee, that goal was with my hand. Do not count it.
+stadium;klose:kick;;MINUTE 23;Brazil, 2014. He is thirty-six. Goal sixteen.
+stadium;klose:stand,r9:stand;;PAST RONALDO;He passes Ronaldo. In Ronaldo's own country.
+podium;klose:lift;cup;WORLD CHAMPION;A few days later he is world champion. The carpenter.
+=Miroslav Klose::carpenter
+=Miroslav Klose::(headers|header|head)
+=Miroslav Klose::referee
+=Miroslav Klose::16
+r902|soccer|BOTH GOALS|THEY SAID HE WAS DONE|BEST COMEBACK EVER?|What is the greatest comeback you know?|r9,kahn,rivaldo|Ronaldo (Brazilian footballer)
+stadium;r9:run,kahn:save;;MINUTE 67;World Cup final, 2002. The best goalkeeper on earth drops the ball.
+stadium;r9:sad;;;Four years earlier, Ronaldo lost the final and nobody knew why.
+hospital;r9:sit;hospitalbed;;Then his knee breaks down. Once. And again, after seven minutes.
+training;r9:walk;;;Almost two years without a real game.
+training;r9:run;cone;;Many people say he is finished.
+street;r9:stand;;THAT HAIRCUT;He comes back. With the strangest haircut of all time.
+stadium;r9:kick;;6 GOALS;Group stage, quarterfinal, semifinal. He keeps scoring.
+stadium;rivaldo:kick,kahn:save;;;Final. Rivaldo shoots, Kahn cannot hold it.
+stadium;r9:kick;goal;1-0;And who is there? Ronaldo.
+stadium;r9:kick;goal;2-0;Twelve minutes later, again.
+podium;r9:lift,rivaldo:celebrate;cup;8 GOALS;Top scorer, champion of the world, and back.
+=2002 FIFA World Cup final::67th
+=2002 FIFA World Cup final::79th
+=Ronaldo (Brazilian footballer)::(seven|six) minutes|7 minutes
+=Ronaldo (Brazilian footballer)::hair
+=Ronaldo (Brazilian footballer)::eight goals
+hurst66|soccer|DID IT CROSS THE LINE?|THREE GOALS, ONE FINAL|GOAL OR NO GOAL?|So, goal or no goal?|s_hurst,rv_de|1966 FIFA World Cup final
+stadium;s_hurst:kick;goal;MINUTE 101;Crossbar. Line. Or behind the line? Nobody knows.
+training;s_hurst:run;;;Geoff Hurst was not even supposed to play this World Cup.
+stadium;s_hurst:header;;1-1;The star striker is injured, so he gets the shirt. Final. Goal.
+stadium;rv_de:kick;;2-2;England leads. Then Germany scores in the last minute.
+stadium;s_hurst:kick;;;Extra time. Hurst turns and hits the bar.
+stadium;s_hurst:point,rv_de:point;;;In! says England. Out! says Germany.
+stadium;coach:run,coach:stand;;;The referee does not know. He runs to his linesman.
+stadium;s_hurst:celebrate;;3-2;The linesman nods. Goal.
+stadium;mt_gb-eng:run;;;Last seconds. Some fans are already on the field.
+stadium;s_hurst:kick;;4-2;They think it is all over. Hurst shoots. It is now.
+podium;s_hurst:lift,mt_gb-eng:celebrate;cup;HAT TRICK;Three goals in one World Cup final. For fifty-six years, nobody did it again.
+=1966 FIFA World Cup final::(101st|eleven minutes|11 minutes|101)
+=1966 FIFA World Cup final::linesman
+=1966 FIFA World Cup final::Greaves
+=1966 FIFA World Cup final::[Tt]hey think it.s all over
+panenka|soccer|THE CHIP|DEAD SLOW, STRAIGHT ON|WOULD YOU DARE?|Would you ever dare to do that?|s_panenka,gk_de|UEFA Euro 1976 final
+stadium;s_panenka:stand,gk_de:stand;ball;;One penalty for the championship of Europe. He starts to run.
+stadium;s_panenka:run;;2-2;Belgrade, 1976. Czechoslovakia led two to zero. Germany came back.
+stadium;rv_de:kick;;;Penalties. The first European final ever decided this way.
+stadium;rv_de:sad;;;Everybody scores. Then Uli Hoeneß sends his shot into the sky.
+training;s_panenka:kick,mt_cz:save;;;For two years Panenka had practiced something, after training, against his goalkeeper.
+home;s_panenka:sit;;CHOCOLATE AND BEER;They played for chocolate and beer.
+stadium;s_panenka:run,gk_de:stand;;;Now he runs. Sepp Maier, world champion, jumps to the left.
+stadium;s_panenka:kick;goal;;And Panenka just lifts the ball. Softly. Into the middle.
+stadium;s_panenka:celebrate;;5-3;Champions of Europe.
+street;s_panenka:stand;;A PANENKA;Today, all over the world, this shot carries his name.
+=UEFA Euro 1976 final::Hoeneß
+=Antonín Panenka::(chocolate|beer)
+=Antonín Panenka::chip
+=UEFA Euro 1976 final::first.{0,120}penalt
+maradona86|soccer|TEN SECONDS|FOUR MINUTES LATER|BEST GOAL OF ALL TIME?|Is this the best goal of all time?|maradona,rv_gb-eng|Argentina v England (1986 FIFA World Cup)
+stadium;maradona:dribble;;55 METERS;He gets the ball in his own half. Ten seconds later, history.
+stadium;maradona:walk;;114,580 PEOPLE;Mexico, 1986. A quarterfinal, and a very full, very hot stadium.
+stadium;maradona:stand;;MINUTE 51;Four minutes before, he scored with his hand. England was furious.
+stadium;maradona:dribble,rv_gb-eng:run;;;Now he turns. One man gone. Two men gone.
+stadium;maradona:run,rv_gb-eng:run;;;He crosses the halfway line. The ball sticks to his left foot.
+stadium;maradona:dribble,rv_gb-eng:stand;;;Another one. Another one.
+stadium;maradona:dribble,gk_gb-eng:save;;;The goalkeeper comes. Peter Shilton. He goes around him too.
+stadium;maradona:kick;goal;2-0;And in.
+stadium;maradona:celebrate;;;A commentator from Uruguay cries on the radio.
+street;maradona:stand;radio;GOAL OF THE CENTURY;In 2002, fans voted it the goal of the century.
+podium;maradona:lift;cup;WORLD CHAMPION;One week later he lifted the World Cup.
+=Argentina v England (1986 FIFA World Cup)::114,580
+=Argentina v England (1986 FIFA World Cup)::[Ff]our minutes
+=Argentina v England (1986 FIFA World Cup)::Shilton
+=Argentina v England (1986 FIFA World Cup)::Goal of the Century
+vanbasten88|soccer|THE IMPOSSIBLE ANGLE|HE ALMOST STAYED HOME|BEST VOLLEY EVER?|Best volley you ever saw?|vanbasten,gullit|UEFA Euro 1988 final
+stadium;vanbasten:run;;MINUTE 54;The ball falls from the sky, and the angle is impossible.
+training;vanbasten:walk;;;He had been injured almost the whole season.
+dressing;vanbasten:sit;bench;;First game, he sits on the bench. The Netherlands loses.
+stadium;vanbasten:kick;;3 GOALS;Second game, he starts. Hat trick against England.
+stadium;vanbasten:kick,rv_de:sad;;2-1;Semifinal against Germany. He scores in the last minutes.
+stadium;gullit:header;;1-0;The final. Captain Ruud Gullit, header.
+stadium;mt_nl:kick;;;Then a long, high ball from Mühren.
+stadium;vanbasten:stand;;;Everybody waits for him to stop it.
+stadium;vanbasten:kick;goal;2-0;He does not stop it. Full volley, over the goalkeeper, in.
+stadium;gullit:stand;;;His own coach puts his hands on his face.
+podium;gullit:lift,vanbasten:celebrate;cup;5 GOALS;The only big title the Dutch men ever won.
+=UEFA Euro 1988 final::54th
+=UEFA Euro 1988 final::Mühren
+=Marco van Basten::hat-trick against England
+=UEFA Euro 1988 final::(only|first) (major|international)
+drogba12|soccer|MUNICH, LAST KICK|THEIR STADIUM, THEIR CITY|WHO WOULD YOU LET SHOOT?|Who takes your last penalty?|drogba,robben,neuer|2012 UEFA Champions League final
+stadium;drogba:stand;ball;;One kick for the Champions League. Didier Drogba takes a breath.
+stadium;neuer:stand,robben:run;;;The final is in Munich. Against Bayern Munich. In their own house.
+stadium;tmuller:header;;0-1;Minute eighty-three. Thomas Müller scores. The city explodes.
+stadium;drogba:run;cornerflag;;Five minutes later Chelsea gets a corner. The first one of the night.
+stadium;drogba:header;goal;1-1;Drogba. Header. One to one!
+stadium;robben:kick,gk_chelsea:save;;;Extra time. Penalty for Bayern. Čech stops Robben.
+stadium;mt_chelsea:kick,neuer:save;;;Shootout. Chelsea misses the very first one.
+stadium;rv_bayern:kick,gk_chelsea:save;;;But Čech saves. And saves again.
+stadium;drogba:run,neuer:stand;;;Now Drogba. If he scores, it is over.
+stadium;drogba:kick;goal;4-3;Left corner. In.
+podium;drogba:lift;cup;FIRST TIME EVER;It was his last kick for Chelsea, for two years.
+=2012 UEFA Champions League final::83rd
+=2012 UEFA Champions League final::88th
+=2012 UEFA Champions League final::first corner|only corner|Chelsea.s first
+=2012 UEFA Champions League final::Robben.{0,200}(penalt|Čech)
+forest|soccer|THE SMALL-CITY KINGS|SECOND DIVISION, 1977|COULD IT HAPPEN TODAY?|Could that ever happen today?|s_forest,coach|Nottingham Forest F.C.
+@s_forest|FRANCIS|Trevor Francis|soccer|7|0|side|brown||lean|forest|m
+podium;s_forest:lift;cup;CHAMPIONS OF EUROPE;Champions of Europe. Two years before, they were in the second division.
+dressing;coach:point;;;1975. A coach called Brian Clough arrives in Nottingham.
+training;mt_forest:run;cone;;The team is weak, the city is small, the money is short.
+stadium;mt_forest:run;;3RD PLACE;1977. They just barely get promoted. Third place.
+stadium;mt_forest:celebrate;;CHAMPIONS;One year later they are champions of England. First try.
+stadium;mt_forest:run,rv_liverpool:sad;;;In Europe they first knock out the holders, Liverpool.
+airport;s_forest:walk;suitcase;1 MILLION POUNDS;Then they buy Trevor Francis, the first million-pound player in Britain.
+stadium;s_forest:header;goal;1-0;The final, 1979. Francis, header, one to zero.
+podium;mt_forest:lift;cup;;And the year after, they win it again.
+street;mt_forest:celebrate;;2 EUROPEAN CUPS;Two European Cups. Many giants are still waiting for their first.
+=1979 European Cup final::Francis
+=Nottingham Forest F.C.::(third|3rd)
+=1979 European Cup final::£1 million|million
+=Nottingham Forest F.C.::Clough
+lautern|soccer|FROM SECOND TO FIRST|THEY HAD JUST COME UP|WHO COULD DO IT AGAIN?|Which promoted team could do it?|mt_lautern,ballack,coach|1. FC Kaiserslautern
+podium;mt_lautern:lift;cup;;The champion of Germany played in the second division last year.
+stadium;mt_lautern:sad;;1996;Two years earlier, Kaiserslautern went down. Grown men cried.
+dressing;coach:point;bench;;A coach comes, Otto Rehhagel. Bayern Munich had fired him.
+training;mt_lautern:run;cone;;They win the second division, and go straight back up.
+stadium;mt_lautern:kick,rv_bayern:sad;;1-0;First game back. Away, at Bayern Munich. They win.
+stadium;mt_lautern:celebrate;;;On matchday four they are first. Everybody smiles.
+stadium;ballack:run;;AGE 21;In midfield runs a kid named Michael Ballack.
+rain;mt_lautern:run;;;Autumn, winter, spring. They are still first.
+stadium;mt_lautern:celebrate;;;One game before the end, it is done.
+podium;coach:lift;cup;NEVER BEFORE, NEVER AGAIN;No promoted team in Germany had ever done it. None has since.
+=1. FC Kaiserslautern::Rehhagel
+=1. FC Kaiserslautern::(first|only).{0,120}(promot|newly)
+=Michael Ballack::Kaiserslautern
+=1997–98 Bundesliga::Kaiserslautern
+union|soccer|THE FANS' STADIUM|THEY BUILT IT THEMSELVES|WOULD YOU HELP TO BUILD?|Would you build a stadium for your club?|fan,mt_union,coach|Stadion An der Alten Försterei
+training;fan:carry;;2,000 VOLUNTEERS;A dentist, a student and a grandma carry concrete. For a soccer club.
+stadium;mt_union:sad;;;Union Berlin has no money, and the stadium is falling apart.
+street;fan:walk;;;The city says, fix it, or you cannot play here.
+training;fan:point;cone;;So the fans say, fine. We will do it.
+rain;fan:carry;;;They take vacation days, and come with helmets and shovels.
+training;fan:carry,fan:lift;;140,000 HOURS;In the end they worked a hundred and forty thousand hours. For free.
+stadium;fan:celebrate;;2009;In 2009 it is finished. Their own hands, their own steps.
+stadium;mt_union:celebrate;;FIRST DIVISION;Ten years later the club goes up to the first division.
+stadium;mt_union:run,rv_real:run;;REAL MADRID AWAY;In 2023 they play in the Champions League. Against Real Madrid.
+snow;fan:stand,fan:stand;lamp;;And every December they meet there, and sing Christmas songs together.
+=Stadion An der Alten Försterei::140,000
+=Stadion An der Alten Försterei::2,?[0-9]00|volunteers
+=1. FC Union Berlin::Champions League
+=1. FC Union Berlin::Christmas
+kerr|soccer|53,000 ON BOXING DAY|WOMEN, 1920|DID SCHOOL TEACH YOU THIS?|Why did nobody teach us this?|s_lily,fan|Dick, Kerr Ladies F.C.
+stadium;s_lily:run;;53,000 PEOPLE;Fifty-three thousand people. For a women's game. In 1920.
+training;s_lily:walk;;;They work in a factory called Dick, Kerr, in Preston.
+training;mt_dick:kick;;;In the lunch break they play against the men. And win.
+stadium;mt_dick:celebrate;;;So they start a team, and collect money for hospitals.
+street;s_lily:juggle;;AGE 14;Lily Parr is fourteen and has the hardest shot in town.
+stadium;s_lily:kick;goal;;People come by the thousands to see her.
+stadium;mt_dick:run;;14,000 OUTSIDE;That December day, thousands more cannot even get in.
+home;coach:sign;quill;1921;One year later the men's association bans women from its fields.
+rain;mt_dick:run;;;They do not stop. They play in parks, and tour America.
+street;mt_dick:stand;;50 YEARS;The ban lasted fifty years.
+stadium;s_lily:celebrate;;;They outlived it in every history book.
+=Dick, Kerr Ladies F.C.::53,000
+=Dick, Kerr Ladies F.C.::Parr
+=Dick, Kerr Ladies F.C.::1921
+=Dick, Kerr Ladies F.C.::United States|America
+rodrygo|soccer|NINETY SECONDS|1 % CHANCE|DID YOU TURN IT OFF?|Did you turn it off before the end?|s_rodrygo,benzema,rv_mancity|2021–22 UEFA Champions League knockout phase
+stadium;s_rodrygo:run;;MINUTE 89;Semifinal. Eighty-nine minutes. Real Madrid needs two goals.
+stadium;rv_mancity:celebrate;;3-5 ON AGGREGATE;Manchester City has one foot in the final. Maybe both.
+stadium;mt_real:sad;;;Madrid has not had one single shot on goal tonight.
+dressing;s_rodrygo:sit;bench;;Rodrygo, twenty-one years old, started on the bench.
+stadium;benzema:kick;;;Benzema stretches, and brings the ball back in front of goal.
+stadium;s_rodrygo:kick;;1-1;Rodrygo. One.
+stadium;s_rodrygo:run;;;He takes the ball out of the net and runs back.
+stadium;s_rodrygo:header;goal;2-1;The next attack. Rodrygo, header. Two!
+stadium;benzema:kick;;3-1;Extra time. Benzema, penalty. Three.
+podium;benzema:lift,s_rodrygo:celebrate;cup;CHAMPIONS AGAIN;And of course, they won the final too.
+=Rodrygo::(90th|90 minutes|two goals|brace)
+=2021–22 UEFA Champions League knockout phase::Rodrygo.{0,20}90
+=2021–22 UEFA Champions League knockout phase::Benzema.{0,20}95
+=Rodrygo::substitute
+hungary53|soccer|WHO IS THIS FAT CHAP?|ENGLAND NEVER LOST HERE|WHO TAUGHT YOU THE GAME?|Which team changed the game for you?|puskas,s_hidegkuti,rv_gb-eng|England v Hungary (1953)
+stadium;puskas:dribble,rv_gb-eng:run;;;Puskás rolls the ball back, and the defender runs into nothing.
+stadium;rv_gb-eng:celebrate;;90 YEARS;Wembley, 1953. No team from the continent has ever won in England.
+tunnel;rv_gb-eng:walk,puskas:juggle;;;An English player looks at Puskás. Small, round. And laughs.
+stadium;s_hidegkuti:kick;;45 SECONDS;It takes forty-five seconds. Hidegkuti. One.
+stadium;puskas:dribble;;;The Hungarians change places all the time. England is dizzy.
+stadium;puskas:kick;goal;3-1;Then that move with the sole. And the shot into the roof.
+stadium;s_hidegkuti:celebrate;;2-4;Halftime. Four goals for Hungary.
+stadium;s_hidegkuti:kick;;3 GOALS;Hidegkuti gets three.
+stadium;rv_gb-eng:sad;;3-6;Three to six. Wembley stands up and claps.
+training;coach:point;cone;;After this day, England had to learn the game again.
+stadium;puskas:celebrate;;7-1;Six months later they met again. Seven to one.
+=England v Hungary (1953)::(first minute|45 seconds|opening minute|within the first minute)
+=England v Hungary (1953)::fat
+=England v Hungary (1953)::7–1
+=England v Hungary (1953)::Hidegkuti
+alisson|soccer|THE KEEPER GOES UP|MINUTE 95|KEEPER GOALS: YES OR NO?|Have you ever seen a keeper score live?|s_alisson,salah,coach|Alisson Becker
+stadium;s_alisson:run;;MINUTE 95;Last corner of the game, and the goalkeeper leaves his goal.
+stadium;salah:kick;;1-1;May 2021. Liverpool must win, or the Champions League is gone.
+stadium;coach:point;;;Ninety-five minutes. One to one, against the worst teams in the league.
+stadium;s_alisson:walk;;;Alisson looks at the bench. Can I go?
+stadium;s_alisson:run,rv_ch:stand;;;He runs over the whole field. No defender follows him.
+stadium;mt_liverpool:kick;cornerflag;;Alexander-Arnold hits the corner.
+stadium;s_alisson:header;goal;2-1;And the goalkeeper scores. With his head. Like a striker.
+stadium;s_alisson:celebrate,salah:hug;;;Everybody runs to him. He cries.
+stadium;s_alisson:kneel;;;He looks up. A very hard year is behind him.
+street;s_alisson:stand;;FIRST IN 129 YEARS;No goalkeeper of this club had ever scored before.
+=Alisson Becker::(95th|stoppage time|header)
+=Alisson Becker::first (Liverpool )?goalkeeper
+=Alisson Becker::West Bromwich
+glass|soccer|THE BORROWED KEEPER|THREE GAMES. ONE GOAL.|WHO IS YOUR LOCAL HERO?|Who is the hero of your town?|s_glass,coach,fan|Jimmy Glass
+stadium;s_glass:run;;TEN SECONDS LEFT;Ten seconds left, and the goalkeeper is running to the other side.
+stadium;mt_gb-sct:sad;;1999;Carlisle United must win today, or fall out of the league.
+training;coach:sad;;;Their goalkeepers are gone. So they borrow one, Jimmy Glass.
+stadium;s_glass:save;;3 GAMES;He is only here for three games.
+stadium;mt_gb-sct:run;;1-1;Ninety minutes, one to one. After seventy-one years, it is over.
+stadium;s_glass:run;cornerflag;;Then a corner. The coach waves. Go up, Jimmy!
+stadium;mt_gb-sct:header,gk_de:save;;;Header. The other keeper saves it.
+stadium;s_glass:kick;goal;2-1;And the ball falls in front of Glass.
+stadium;fan:celebrate,s_glass:celebrate;;;Thousands run onto the field.
+street;s_glass:walk;;;He never played for them again.
+home;s_glass:sit;;SAVED;One goal in his life. And a whole town remembers it.
+=Jimmy Glass::(ten|10) seconds
+=Jimmy Glass::loan
+=Jimmy Glass::Carlisle
+=Jimmy Glass::three
+wright|soccer|TOO LATE FOR A PRO?|TOLD NO, AGAIN AND AGAIN|WHO BELIEVED IN YOU?|Which teacher believed in you?|s_wright,coach|Ian Wright
+stadium;s_wright:celebrate;;185 GOALS;He opens his shirt. Under it, one word. He did it.
+training;s_wright:sad*,coach:walk;;;As a boy he goes to tryout after tryout. Always no.
+street;s_wright:juggle*;;;One teacher spends his breaks with him. Mr. Pigden.
+training;s_wright:carry;;;At twenty-one he works on building sites, and plays on Sundays.
+training;s_wright:kick;cone;;Then a scout from Crystal Palace sees him.
+stadium;s_wright:run;;ALMOST 22;He is almost twenty-two when he becomes a professional.
+stadium;s_wright:kick;;;He scores and scores, and Arsenal pays a club record.
+stadium;s_wright:kick;goal;;In 1997 he passes the old record man, who had led for decades.
+stadium;s_wright:celebrate;;ARSENAL'S NUMBER ONE;Best scorer in the history of Arsenal. Until Henry comes.
+stadium;s_wright:hug,coach:hug;;;Years later they surprise him with that teacher. He takes off his hat and cries.
+=Ian Wright::185
+=Ian Wright::Pigden
+=Ian Wright::(Crystal Palace)
+=Ian Wright::(22nd birthday|almost 22|nearly 22|months short|aged 21)

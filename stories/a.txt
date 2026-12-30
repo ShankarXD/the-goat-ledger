@@ -1,0 +1,396 @@
+@s_ole|SOLSKJÆR|Ole Gunnar Solskjær|soccer|20|0|side|blond||short|manutd|m
+@s_gaet|GAETJENS|Joe Gaetjens|soccer|18|4|crop|black||lean|us|m
+@s_milla|ROGER MILLA|Roger Milla|soccer|9|5|crop|black|moustache|strong|cm|m
+@s_hurst|GEOFF HURST|Geoff Hurst|soccer|10|0|receding|brown||strong|gb-eng|m
+@s_gotze|GÖTZE|Mario Götze|soccer|19|0|side|brown||short|de|m
+@s_eder|ÉDER|Éder|soccer|9|5|crop|black||tall|pt|m
+@s_panenka|PANENKA|Antonín Panenka|soccer|7|0|shaggy|brown|moustache|lean|cz|m
+@s_ghiggia|GHIGGIA|Alcides Ghiggia|soccer|7|0|slick|black|moustache|lean|uy|m
+@s_rahn|HELMUT RAHN|Helmut Rahn|soccer|12|0|side|brown||strong|de|m
+@s_vilfort|VILFORT|Kim Vilfort|soccer|18|0|side|blond||lean|dk|m
+@s_charist|CHARISTEAS|Angelos Charisteas|soccer|9|1|crop|black||tall|gr|m
+@s_glass|JIMMY GLASS|Jimmy Glass|soccer|1|0|crop|brown||lean|gk|m
+@s_alisson|ALISSON|Alisson Becker|soccer|1|0|side|brown|full|tall|gk|m
+@s_emi|E. MARTÍNEZ|Emiliano Martínez|soccer|23|1|crop|black|goatee|tall|gk|m
+@s_origi|ORIGI|Divock Origi|soccer|27|4|crop|black||tall|liverpool|m
+@s_rodrygo|RODRYGO|Rodrygo|soccer|11|4|crop|black||lean|real|m
+@s_roberto|SERGI ROBERTO|Sergi Roberto|soccer|20|0|side|brown|stubble|lean|barca|m
+@s_wright|IAN WRIGHT|Ian Wright|soccer|8|5|crop|black||lean|arsenal|m
+@s_diop|BOUBA DIOP|Papa Bouba Diop|soccer|19|5|crop|black||tall|sn|m
+@s_lambert|LAMBERT|Rickie Lambert|soccer|9|0|crop|brown|stubble|strong|liverpool|m
+@s_banks|BANKS|Gordon Banks|soccer|1|0|receding|brown||tall|gk|m
+@s_hidegkuti|HIDEGKUTI|Nándor Hidegkuti|soccer|9|0|slick|brown||lean|hu|m
+@s_davies|DAVIES|Alphonso Davies|soccer|19|5|dreads|black||lean|ca|m
+@s_lily|LILY PARR|Lily Parr|soccer|11|0|crop|black||tall|dick|w
+leicester|soccer|5000 TO 1|NOBODY BELIEVED IN THEM|WHAT WERE THE ODDS HERE?|Which team could do this next?|vardy,mahrez,coach|2015–16 Leicester City F.C. season
+stadium;vardy:run;;;March, and little Leicester is on top of England. Nobody understands it.
+street;vardy:walk;;5000 TO 1;Before the season, the bookmakers said five thousand to one.
+dressing;coach:point,vardy:sit;;;One year earlier they were almost relegated.
+training;coach:walk,mahrez:dribble;cone;;A new coach arrives, Claudio Ranieri. People laughed.
+stadium;vardy:kick;;11 GAMES IN A ROW;Then Jamie Vardy scores in eleven league games in a row.
+stadium;mahrez:dribble;;;Riyad Mahrez dances through the big clubs.
+rain;vardy:run,rv_mancity:run;;;Everybody waits for the fall. It never comes.
+home;vardy:sit,mahrez:sit;lamp;;In May the players watch Tottenham play Chelsea.
+home;vardy:jump,mahrez:hug;;2-2;Two to two. Tottenham cannot catch them anymore.
+street;vardy:celebrate,mahrez:celebrate;;;Leicester City, champions of England. For the first time ever.
+podium;vardy:lift,mahrez:celebrate;cup;FIRST TITLE EVER;A hundred and thirty-two years old, and now champion.
+=2015–16 Leicester City F.C. season::5,?000[ -/]*(to|–|-)?[ -/]*1
+=2015–16 Leicester City F.C. season::(eleven|11) (consecutive|successive)|11 matches
+=2015–16 Leicester City F.C. season::Tottenham.{0,120}(2–2|Chelsea)|Chelsea.{0,120}2–2
+=Leicester City F.C.::1884
+denmark92|soccer|THE LAST-MINUTE GUESTS|THEY WERE NOT INVITED|WOULD YOU PICK THE PHONE UP?|Would you have believed in them?|schmeichel,s_vilfort,coach|UEFA Euro 1992
+stadium;schmeichel:save,rv_nl:kick;;;Semifinal, penalties, and Peter Schmeichel stops Marco van Basten.
+home;coach:sit,schmeichel:stand;radio;;A few weeks earlier, Denmark was not even in the tournament.
+airport;coach:walk,schmeichel:walk;suitcase;;Then Yugoslavia is out, and Denmark gets the empty place.
+training;s_vilfort:run,schmeichel:run;cone;;Almost no time to prepare. Just go to Sweden and play.
+stadium;s_vilfort:sad;;1 GOAL IN 2 GAMES;The first two games? Not one win.
+stadium;s_vilfort:celebrate;;2-1;Then they beat France, and suddenly they are alive.
+stadium;schmeichel:save;;;The champions of Europe go home on penalties.
+tunnel;s_vilfort:walk,rv_de:walk;;;In the final waits Germany, champion of the world.
+stadium;schmeichel:save,rv_de:kick;;;Germany shoots and shoots. Schmeichel catches everything.
+stadium;s_vilfort:kick;;2-0;Kim Vilfort scores the second one. It is over.
+podium;schmeichel:lift,s_vilfort:celebrate;cup;CHAMPIONS OF EUROPE;Denmark, the last team in, wins the whole thing.
+=UEFA Euro 1992::Denmark.{0,200}(replace|qualif|instead)|Yugoslavia.{0,300}Denmark
+=UEFA Euro 1992 final::2–0
+=UEFA Euro 1992 final::Vilfort
+=UEFA Euro 1992::Van Basten.{0,200}Schmeichel|Schmeichel.{0,200}[Vv]an Basten
+greece04|soccer|GREECE 2004|ZERO WINS. EVER.|BIGGEST SURPRISE EVER?|Is this the biggest surprise of all time?|s_charist,ronaldo,coach|UEFA Euro 2004
+stadium;s_charist:header;goal;;Minute fifty-seven, a corner, and a whole country holds its breath.
+street;s_charist:walk;;0 WINS BEFORE;Greece had never won one single game at a big tournament.
+training;coach:point,s_charist:run;cone;;Their coach, Otto Rehhagel, has a simple idea. Nobody gets through.
+stadium;s_charist:celebrate,ronaldo:sad;;2-1;First game, against the hosts. Greece beats Portugal.
+stadium;s_charist:run;;;Everybody says, lucky. Then they knock out France.
+stadium;s_charist:header,rv_cz:stand;;;Then the Czech Republic, with a silver goal in extra time.
+tunnel;s_charist:walk,ronaldo:walk;;;The final. Portugal again, at home, with a teenager named Ronaldo.
+stadium;ronaldo:kick,gk_gr:save;;;Portugal attacks. The Greek wall does not move.
+stadium;s_charist:header;;1-0;Then that corner. Charisteas jumps higher than everybody.
+stadium;ronaldo:sad;;;Ronaldo cries. He is nineteen.
+podium;s_charist:lift;cup;CHAMPIONS OF EUROPE;Greece, zero wins before, champion of Europe.
+=UEFA Euro 2004 final::57th
+=UEFA Euro 2004::(had (never|not)|first).{0,100}(won|win)
+=UEFA Euro 2004::silver goal
+=UEFA Euro 2004 final::Rehhagel
+istanbul|soccer|MIRACLE OF ISTANBUL|3-0 DOWN AT HALFTIME|WOULD YOU HAVE STAYED?|Be honest, would you have turned the TV off?|gerrard,shevchenko,coach|2005 UEFA Champions League final
+dressing;gerrard:sit,coach:stand;bench;0-3;Halftime in Istanbul. Liverpool is losing three to zero.
+stadium;maldini:kick;;MINUTE 1;Paolo Maldini scored in the very first minute.
+stadium;rv_milan:celebrate;;;Then Crespo. Then Crespo again. Some fans are already leaving.
+tunnel;gerrard:walk;;;But the red end keeps singing. The players can hear it.
+stadium;gerrard:header;;1-3;Fifty-four minutes. Steven Gerrard, header, one.
+stadium;mt_liverpool:kick;;2-3;Two minutes later, Smicer from far away. Two!
+stadium;mt_liverpool:kick;;3-3;Sixty minutes, Xabi Alonso. Three all. In six minutes!
+stadium;shevchenko:kick,gk_liverpool:save;;;Extra time. Jerzy Dudek stops Shevchenko twice from very close.
+stadium;gk_liverpool:save,shevchenko:kick;;;Penalties. Shevchenko must score. Dudek saves it.
+podium;gerrard:lift,gk_liverpool:celebrate;cup;3-3, THEN PENALTIES;Liverpool is champion of Europe. From zero to three.
+=2005 UEFA Champions League final::54th|54 minutes
+=2005 UEFA Champions League final::Šmicer|Smicer
+=2005 UEFA Champions League final::(six|6)[- ]minute
+=2005 UEFA Champions League final::Dudek.{0,400}Shevchenko
+camp99|soccer|TWO MINUTES IN BARCELONA|THE CUP HAD RIBBONS ON|WHEN DID YOU GIVE UP?|Have you ever left a game too early?|s_ole,schmeichel,coach|1999 UEFA Champions League final
+stadium;schmeichel:run;;MINUTE 91;Minute ninety-one. Even the goalkeeper runs forward.
+stadium;rv_bayern:kick;;0-1;Bayern Munich has been ahead since minute six.
+stadium;rv_bayern:kick;goal;;They hit the post, they hit the bar. It should be over.
+dressing;coach:point,s_ole:sit;bench;;Alex Ferguson looks at his bench. Two strikers are waiting.
+stadium;s_ole:run;;;Teddy Sheringham comes on. Then Ole Gunnar Solskjær.
+stadium;mt_manutd:kick;;1-1;Corner, chaos, Sheringham. One to one!
+stadium;rv_bayern:sad;;;Everybody gets ready for extra time. Not him.
+stadium;s_ole:kick;;MINUTE 93;Another corner. Solskjær puts out his foot.
+stadium;s_ole:celebrate,schmeichel:jump;;2-1;Two to one. Schmeichel does a cartwheel.
+podium;s_ole:lift,schmeichel:celebrate;cup;THE TREBLE;League, cup, Europe. The treble, in two minutes of stoppage time.
+=1999 UEFA Champions League final::(6th|sixth|six)
+=1999 UEFA Champions League final::Sheringham.{0,600}Solskjær
+=1999 UEFA Champions League final::cartwheel|somersault
+=1999 UEFA Champions League final::treble|Treble
+aguero|soccer|93:20|44 YEARS OF WAITING|DO YOU REMEMBER THE VOICE?|Where were you at ninety-three twenty?|aguero,coach|2011–12 Premier League
+stadium;aguero:run;;1-2;Stoppage time. Manchester City needs two goals to be champion.
+street;mt_mancity:sad;;44 YEARS;They have waited forty-four years for this title.
+stadium;rv_manutd:celebrate;;;Their neighbors United have won, and they are already celebrating.
+stadium;mt_mancity:sad;;;And City is losing, at home, against ten men.
+stadium;mt_mancity:header;;2-2;Ninety-two minutes. Edin Džeko, header. Two all.
+stadium;coach:point,mt_mancity:run;;;Still not enough. One more ball, one more run.
+stadium;aguero:dribble,rv_dcu:stand;;;Balotelli slides it to Sergio Agüero.
+stadium;aguero:kick;goal;93:20;One touch. Second touch. Shot.
+stadium;aguero:celebrate;;3-2;He throws his shirt into the sky.
+podium;aguero:lift,mt_mancity:celebrate;cup;CHAMPIONS;Champions of England, with almost the last kick of the season.
+=Sergio Agüero::94th minute|stoppage time|93:20
+=2011–12 Premier League::(goal difference)
+=2011–12 Premier League::44[ -]year|1967–68|44 years
+=2011–12 Premier League::Džeko
+remontada|soccer|THE 6-1|FOUR GOALS DOWN|DID YOU KEEP WATCHING?|Would you have kept watching?|neymar,messi,s_roberto|FC Barcelona 6–1 Paris Saint-Germain FC
+stadium;neymar:run;;3-1;Minute eighty-seven. Barcelona still needs three more goals.
+stadium;messi:sad;;0-4;Three weeks earlier, Paris destroyed them, four to zero.
+street;messi:walk;;;Nobody had ever come back from that. Ever.
+stadium;mt_barca:header;;MINUTE 3;But Suárez scores after three minutes.
+stadium;messi:kick;;3-0;Halftime, two up. Then Messi, penalty. Three!
+stadium;rv_psg:kick,mt_barca:sad;;3-1;Then Cavani scores for Paris. The stadium goes silent.
+stadium;neymar:kick;;4-1;Minute eighty-eight. Neymar, free kick, top corner.
+stadium;neymar:kick;;5-1;Minute ninety-one. Neymar again, penalty.
+stadium;neymar:kick,s_roberto:run;;MINUTE 95;The last ball of the night. Neymar chips it in.
+stadium;s_roberto:kick;;6-1;Sergi Roberto stretches out his foot.
+stadium;messi:celebrate,neymar:celebrate;;6-5 ON AGGREGATE;The biggest comeback this competition had ever seen.
+=FC Barcelona 6–1 Paris Saint-Germain FC::95th
+=FC Barcelona 6–1 Paris Saint-Germain FC::88th
+=FC Barcelona 6–1 Paris Saint-Germain FC::91st
+=FC Barcelona 6–1 Paris Saint-Germain FC::(largest|biggest|greatest) (comeback|overturn)|largest.{0,40}comeback
+usa1950|soccer|USA 1, ENGLAND 0|A TEAM OF AMATEURS|DID THEY TEACH YOU THIS?|Did anybody ever tell you this story?|s_gaet,rv_gb-eng|United States v England (1950 FIFA World Cup)
+stadium;s_gaet:header;;MINUTE 38;Brazil, 1950. A ball flies in, and Joe Gaetjens dives.
+street;mt_us:walk;suitcase;;The Americans are amateurs. A teacher, a mail carrier, a hearse driver.
+home;s_gaet:carry;;;Gaetjens washes dishes in New York to pay for college.
+training;rv_gb-eng:juggle;;KINGS OF THE GAME;England calls itself the king of the game.
+tunnel;mt_us:walk,rv_gb-eng:walk;;;Even the American coach says, we have no chance.
+stadium;rv_gb-eng:kick,gk_us:save;;;England shoots. Post. Shoots again. Keeper.
+stadium;s_gaet:header;goal;1-0;Then that one ball. Gaetjens gets his head on it.
+stadium;rv_gb-eng:run,mt_us:run;;;England has almost an hour to answer. Nothing goes in.
+stadium;s_gaet:lift,mt_us:celebrate;;;The Brazilian fans carry him off the field.
+street;s_gaet:stand;;MIRACLE ON GRASS;One reporter from America was there. He had paid for the trip himself.
+=United States v England (1950 FIFA World Cup)::38th|38 minutes
+=United States v England (1950 FIFA World Cup)::hearse
+=United States v England (1950 FIFA World Cup)::dishwasher|washing dishes|washed dishes
+=United States v England (1950 FIFA World Cup)::only.{0,60}(reporter|journalist)|McSkimming
+bern54|soccer|THE RAIN OF BERN|UNBEATEN FOR 4 YEARS|WOULD YOU BET ON THEM?|Would you have picked the winner?|puskas,s_rahn,coach|1954 FIFA World Cup final
+rain;s_rahn:run;;MINUTE 84;Rain in Bern, six minutes left, two to two.
+stadium;puskas:celebrate;;;Hungary has not lost a game in four years.
+stadium;puskas:kick,rv_de:sad;;8-3;In the group stage they beat these same Germans, eight to three.
+rain;puskas:kick;;2-0;The final. After eight minutes it is two to zero. Of course.
+rain;rv_de:kick;;;But Germany scores. And scores again. Two all.
+dressing;coach:point,s_rahn:sit;bench;;The Germans have new shoes, with studs you can change for the mud.
+rain;puskas:run,gk_de:save;;;Hungary attacks again and again. The goalkeeper is a wall.
+rain;s_rahn:dribble;;;Then Helmut Rahn picks up the ball.
+rain;s_rahn:kick;goal;3-2;Left foot, low, in.
+rain;puskas:sad;;;Puskás scores once more. Offside.
+podium;s_rahn:celebrate,mt_de:lift;cup;WORLD CHAMPIONS;The best team in the world lost the one game that counted.
+=1954 FIFA World Cup final::84th|six minutes
+=1954 FIFA World Cup final::8–3
+=1954 FIFA World Cup final::studs
+=1954 FIFA World Cup final::offside
+brazil71|soccer|SEVEN TO ONE|29 MINUTES, 5 GOALS|WHERE WERE YOU?|Do you remember where you were?|klose,kroos,rv_br|Brazil v Germany (2014 FIFA World Cup)
+stadium;rv_br:sad;;0-5;Twenty-nine minutes played, and it is zero to five. In Brazil.
+street;mt_br:celebrate;;;The whole country had painted its streets for this summer.
+tunnel;mt_br:walk;;;But Neymar is injured, and the captain is suspended.
+stadium;rv_br:stand,tmuller:kick;;0-1;Minute eleven, a corner. Thomas Müller is alone.
+stadium;klose:kick;;RECORD;Minute twenty-three. Klose, his sixteenth World Cup goal. A record.
+stadium;kroos:kick;;0-3;Twenty-four, Toni Kroos.
+stadium;kroos:kick;;0-4;Twenty-six, Kroos again.
+stadium;mt_de:kick;;0-5;Twenty-nine, Khedira. Four goals in six minutes.
+stadium;rv_br:sad,kroos:stand;;;People in the stands are crying. Then they clap for Germany.
+stadium;rv_br:kick;;1-7;Brazil scores in the last minute. Nobody celebrates.
+podium;klose:lift,kroos:celebrate;cup;;Five days later, Germany was champion of the world.
+=Brazil v Germany (2014 FIFA World Cup)::29th|29 minutes
+=Brazil v Germany (2014 FIFA World Cup)::six minutes|6 minutes
+=Brazil v Germany (2014 FIFA World Cup)::16th|sixteenth
+=Brazil v Germany (2014 FIFA World Cup)::applau|ovation
+maracanazo|soccer|THE SILENCE|THE SONG WAS WRITTEN|HOW LOUD IS SILENCE?|Can you imagine that silence?|s_ghiggia,rv_br|Uruguay v Brazil (1950 FIFA World Cup)
+stadium;s_ghiggia:run;;MINUTE 79;The biggest crowd in history, and one small man starts to run.
+stadium;rv_br:celebrate;;173,850 PEOPLE;Rio, 1950. Brazil needs only a draw to be champion.
+street;rv_br:celebrate;radio;;The newspapers have already printed the winners. A samba is ready.
+podium;rv_br:stand;;;The players even have gold medals with their names on.
+stadium;rv_br:kick;;1-0;Second half, Brazil scores. Of course.
+stadium;s_ghiggia:run,mt_uy:kick;;1-1;Then Ghiggia runs down the right. Schiaffino scores.
+stadium;s_ghiggia:dribble;;;Eleven minutes left. Ghiggia runs again.
+stadium;gk_br:stand,s_ghiggia:run;;;The goalkeeper waits for the pass. Everybody would.
+stadium;s_ghiggia:kick;goal;1-2;He shoots. Near post. In.
+stadium;rv_br:sad;;;Nobody screams. A whole stadium, completely silent.
+podium;s_ghiggia:lift,mt_uy:hug;cup;WORLD CHAMPIONS;Uruguay is champion of the world.
+=Uruguay v Brazil (1950 FIFA World Cup)::79th|79 minutes
+=Uruguay v Brazil (1950 FIFA World Cup)::173,850
+=Uruguay v Brazil (1950 FIFA World Cup)::medals
+=Uruguay v Brazil (1950 FIFA World Cup)::only.{0,40}(draw)|needed.{0,60}draw
+anfield4|soccer|CORNER TAKEN QUICKLY|THREE GOALS DOWN|WHO SAW THAT CORNER?|Would you have been awake for that corner?|s_origi,messi,coach|2018–19 UEFA Champions League knockout phase
+stadium;s_origi:run;;3-0;Minute seventy-nine. Everybody at Barcelona is looking the wrong way.
+stadium;messi:kick;;0-3;Six days earlier, Messi had finished them. Three to zero.
+dressing;coach:point;bench;;Klopp has to play without Salah and without Firmino.
+stadium;s_origi:kick;;MINUTE 7;But Origi scores after seven minutes. Anfield shakes.
+stadium;mt_liverpool:kick;;2-0;Halftime. Wijnaldum comes on, angry. Goal.
+stadium;mt_liverpool:header;;3-0;Two minutes later, Wijnaldum again. All square!
+stadium;messi:walk;;;Even Messi looks around and cannot find the ball.
+stadium;mt_liverpool:run;cornerflag;;Then a corner. Young Alexander-Arnold walks away, turns, and shoots it in.
+stadium;s_origi:kick;goal;4-0;Only Origi is awake.
+stadium;s_origi:celebrate,coach:celebrate;;4-3 ON AGGREGATE;Four to zero. A few weeks later they win the whole thing.
+=2018–19 UEFA Champions League knockout phase::79th|Origi.{0,20}7
+=2018–19 UEFA Champions League knockout phase::Liverpool.{0,60}Barcelona|Barcelona.{0,60}Liverpool
+=2018–19 Liverpool F.C. season::corner
+=2018–19 Liverpool F.C. season::Wijnaldum
+iceland|soccer|THE THUNDERCLAP|A COUNTRY OF 330,000|WHO WERE YOU CHEERING FOR?|Which small team do you love?|mt_is,rooney,coach|England v Iceland (UEFA Euro 2016)
+stadium;mt_is:celebrate;;2-1;Nice, 2016. One in every ten Icelanders is in France right now.
+snow;mt_is:run;;;Iceland. Volcanoes, ice, and about three hundred thirty thousand people.
+training;coach:point;;;One of their two coaches still works as a dentist.
+stadium;rooney:kick;;MINUTE 4;Their first tournament ever. Rooney scores after four minutes.
+stadium;mt_is:throw;;;Two minutes later, a very long throw-in.
+stadium;mt_is:kick;;1-1;Sigurðsson. One all. England looks confused.
+stadium;mt_is:kick,gk_gb-eng:save;;2-1;Eighteen minutes, Sigþórsson. Iceland leads!
+stadium;rooney:run,mt_is:stand;;;England has more than seventy minutes. They find nothing.
+stadium;rooney:sad;;;The final whistle. Their coach resigns the same night.
+stadium;mt_is:celebrate,mt_is:celebrate;;HUH!;And then the whole stadium claps. Slowly. Together.
+=England v Iceland (UEFA Euro 2016)::(4th|fourth|four)
+=England v Iceland (UEFA Euro 2016)::18th|18 minutes
+=England v Iceland (UEFA Euro 2016)::resign
+=Iceland national football team::dentist
+milla|soccer|THE DANCER WAS 38|HE HAD ALREADY RETIRED|WHO SHOULD COME BACK?|Which retired player would you call?|s_milla,coach|Roger Milla
+stadium;s_milla:celebrate;cornerflag;;Italy, 1990. A man of thirty-eight dances with a corner flag.
+home;s_milla:sit;lamp;;Months before, Roger Milla was basically retired, on a small island.
+home;s_milla:stand;radio;;Then the phone rings. It is the president of Cameroon.
+airport;s_milla:walk;suitcase;;Come back, he says. The World Cup needs you.
+stadium;s_milla:run;;FROM THE BENCH;He starts on the bench. Then he comes on against Romania.
+stadium;s_milla:kick;;2 GOALS;Two goals. And that dance.
+stadium;s_milla:dribble,gk_co:stand;;;Against Colombia he steals the ball from the goalkeeper himself.
+stadium;s_milla:kick;goal;;Goal. Dance. Cameroon is in the quarterfinals.
+stadium;s_milla:celebrate;;FIRST FROM AFRICA;No African team had ever been there.
+stadium;s_milla:kick;;AGE 42;And four years later, at forty-two, he scores at the World Cup again.
+=Roger Milla::38
+=Roger Milla::[Pp]resident
+=Roger Milla::Higuita
+=Roger Milla::42
+usa99|soccer|90,185 PEOPLE|ONE KICK LEFT|WHO INSPIRED YOU?|Which athlete made you start playing?|chastain,akers|1999 FIFA Women's World Cup final
+stadium;chastain:stand;ball;;One penalty for the World Cup. Brandi Chastain puts the ball down.
+stadium;akers:run;;90,185 PEOPLE;The Rose Bowl, July 1999. More than ninety thousand people.
+street;mt_usw:celebrate;;;Little girls with painted faces, all over America.
+stadium;mt_usw:run,rv_cnw:run;;0-0;USA against China. Ninety minutes, no goal.
+stadium;rv_cnw:header,mt_usw:header;;;Extra time. China heads it, and Kristine Lilly clears it off the line.
+stadium;gk_usw:save;;;Penalties. Briana Scurry dives and saves the third one.
+stadium;mt_usw:kick;;4-4;Everybody else scores. Now it is all on the last kick.
+stadium;chastain:run;;;Chastain shoots with her left foot. She usually uses the right.
+stadium;chastain:kick;goal;5-4;In!
+stadium;chastain:kneel;;;She falls on her knees, fists closed, and a photo goes around the world.
+podium;chastain:lift,akers:celebrate;cup;WORLD CHAMPIONS;Women's sports in America were never small again.
+=1999 FIFA Women's World Cup final::90,185
+=1999 FIFA Women's World Cup final::Lilly.{0,200}(line|clear|head)
+=1999 FIFA Women's World Cup final::Scurry.{0,200}(save|third)
+=1999 FIFA Women's World Cup final::left foot|left-footed|with her left
+wambach122|soccer|MINUTE 122|TEN AGAINST ELEVEN|LATEST GOAL YOU EVER SAW?|What is the latest goal you ever saw?|wambach,rapinoe,marta|Abby Wambach
+stadium;rapinoe:run;;MINUTE 122;Quarterfinal, 2011. The USA is out in a few seconds.
+stadium;mt_usw:sad;;10 PLAYERS;They have played with ten since the second half.
+stadium;marta:kick;;1-2;In extra time Marta scored again. Brazil leads.
+stadium;marta:celebrate;;;Brazil takes its time. Every throw-in needs a minute.
+stadium;rapinoe:dribble;;;Then Megan Rapinoe gets the ball on the left.
+stadium;rapinoe:kick;;;She does not even look. She just hits it, very long.
+stadium;wambach:run;;;And Abby Wambach is running to the far post.
+stadium;wambach:header;goal;2-2;Header. In!
+stadium;wambach:celebrate,rapinoe:hug;;;Then penalties. The USA scores all five.
+stadium;gk_usw:save;;LATEST GOAL EVER;One long ball, one header, minute one hundred twenty-two.
+=Abby Wambach::122nd minute
+=Megan Rapinoe::122nd|Wambach
+=Abby Wambach::penalt
+=Abby Wambach::latest goal|latest
+japan11|soccer|THE CUP FOR JAPAN|NEVER BEAT THEM BEFORE|WHO WERE YOU CHEERING FOR?|Which underdog would you cheer for?|sawa,wambach|2011 FIFA Women's World Cup final
+stadium;sawa:run;;MINUTE 117;Three minutes left in the World Cup final, and Japan is losing.
+stadium;wambach:kick;;25 GAMES, 0 WINS;Japan has played the United States twenty-five times. Zero wins.
+stadium;wambach:run,sawa:run;;;The Americans hit the bar and the post. They should be far ahead.
+stadium;mt_usw:kick;;1-0;Alex Morgan, twenty-two, scores the first one.
+stadium;mt_jpw:kick;;1-1;Nine minutes before the end, Japan finds a goal.
+stadium;wambach:header;;2-1;Extra time. Wambach, header. Surely that is it.
+stadium;sawa:run;cornerflag;;Then a corner. The captain, Homare Sawa, runs to the near post.
+stadium;sawa:kick;goal;2-2;She flicks it in, from nowhere.
+stadium;gk_jpw:save;;;Penalties. The Japanese goalkeeper saves with her foot.
+podium;sawa:lift,mt_jpw:celebrate;cup;FIRST FROM ASIA;Japan, the first world champion from Asia.
+=2011 FIFA Women's World Cup final::117th
+=2011 FIFA Women's World Cup final::(25|twenty-five)
+=2011 FIFA Women's World Cup final::first (Asian|team from Asia)|Asian
+=2011 FIFA Women's World Cup final::Morgan
+lloyd16|soccer|SIXTEEN MINUTES|THREE GOALS IN A FINAL|FASTEST FINAL EVER?|Have you ever seen a start like that?|lloyd,horan|2015 FIFA Women's World Cup final
+stadium;lloyd:stand;;MINUTE 16;World Cup final. Carli Lloyd stands on the halfway line, and looks up.
+stadium;rv_jpw:celebrate;;;Four years before, Japan had beaten the USA in the final.
+training;lloyd:run;cone;;Lloyd trained alone, again and again, for this day.
+stadium;lloyd:kick;;MINUTE 3;Three minutes, a corner. Lloyd. One.
+stadium;lloyd:kick;;MINUTE 5;Five minutes, free kick. Lloyd. Two!
+stadium;mt_usw:kick;;3-0;Holiday makes it three. The Japanese just look at each other.
+stadium;gk_jpw:walk;;;Then Lloyd sees the goalkeeper too far out.
+stadium;lloyd:kick;goal;FROM MIDFIELD;She shoots from the halfway line.
+stadium;gk_jpw:run;;4-0;The keeper runs back, falls, touches it. Too late.
+podium;lloyd:lift,mt_usw:celebrate;cup;5-2;Hat trick in sixteen minutes. In a World Cup final.
+=2015 FIFA Women's World Cup final::(16th|16 minutes|sixteen)
+=2015 FIFA Women's World Cup final::halfway line|midfield
+=2015 FIFA Women's World Cup final::Holiday
+=2015 FIFA Women's World Cup final::5–2
+donovan91|soccer|GO GO USA|91ST MINUTE, 0-0|WHERE DID YOU WATCH IT?|Where were you when Donovan scored?|donovan,dempsey,thoward|Landon Donovan
+stadium;donovan:run;;MINUTE 91;Stoppage time in South Africa. The USA is going home.
+stadium;dempsey:kick,gk_dz:save;;0-0;Clint Dempsey hit the post. A goal was taken away.
+street;mt_us:sad;;;Bars are full from New York to Los Angeles. Everybody is quiet.
+stadium;thoward:throw;;;Tim Howard catches the ball, and throws it. Fast.
+stadium;donovan:run;;;Landon Donovan runs with it. The whole field is open.
+stadium;dempsey:kick,gk_dz:save;;;Altidore, Dempsey, shot. The keeper cannot hold it.
+stadium;donovan:run;;;And who is still running? Donovan.
+stadium;donovan:kick;goal;1-0;He puts it in.
+stadium;donovan:celebrate,dempsey:celebrate;;;He dives to the corner flag, and the whole team falls on him.
+podium;donovan:stand;;GROUP WINNERS;One minute from out. Now first in the group.
+=Landon Donovan::Algeria
+=2010 FIFA World Cup Group C::90\+1
+=2010 FIFA World Cup Group C::Howard
+=2010 FIFA World Cup Group C::Dempsey
+howard16|soccer|SIXTEEN SAVES|HE WOULD NOT GIVE UP|BEST KEEPER GAME EVER?|Is it the best goalkeeper game you ever saw?|thoward,lukaku,debruyne|Tim Howard
+stadium;thoward:save,lukaku:kick;;;Salvador, 2014. Belgium shoots. Howard. Belgium shoots again. Howard.
+stadium;thoward:save;;1 SAVE;It starts after one minute. A foot. Saved.
+stadium;debruyne:kick,thoward:save;;;Kevin De Bruyne tries. Saved.
+stadium;lukaku:kick;;;Belgium takes thirty-eight shots. Thirty-eight!
+stadium;thoward:save;;0-0;After ninety minutes it is still zero to zero.
+stadium;debruyne:kick;;0-1;Extra time. Finally De Bruyne finds a gap.
+stadium;lukaku:kick;;0-2;Then Lukaku. Two down. Still he keeps jumping.
+stadium;mt_us:kick;;1-2;Julian Green, nineteen years old, gives America one last hope.
+stadium;thoward:save;;16 SAVES;Sixteen saves. Nobody had ever counted that many at a World Cup.
+street;mt_us:celebrate;;;The USA lost. And a goalkeeper became a hero.
+=Tim Howard::16 against Belgium
+=Tim Howard::record
+=2014 FIFA World Cup knockout stage::Green
+=2014 FIFA World Cup knockout stage::De Bruyne.{0,20}93|Lukaku.{0,20}105
+pele58|soccer|THE PROMISE|HE PROMISED A WORLD CUP|DID YOU KNOW THIS?|What did you promise your dad?|pele,coach|Pelé
+stadium;pele:sad;;AGE 17;A boy of seventeen cries on the shoulder of his goalkeeper.
+home;pele:sit*;radio;;Eight years earlier, Brazil lost the World Cup at home. His father cried.
+home;pele:stand*;;;Don't worry, the boy said. One day I will win it for you.
+street;pele:juggle*;sockball;;He played with a sock full of paper, because a ball was too expensive.
+street;pele:carry*;;;He worked in tea shops to help the family.
+training;pele:dribble;;;At fifteen he plays for Santos.
+airport;pele:walk;suitcase;;At seventeen he flies to Sweden. With a hurt knee.
+stadium;pele:sit;bench;;He misses the first games.
+stadium;pele:kick;;3 IN THE SEMIFINAL;Then a hat trick in the semifinal.
+stadium;pele:header;;2 IN THE FINAL;And two more in the final.
+podium;pele:lift;cup;WORLD CHAMPION;And the promise? He kept it.
+=Pelé::1950.{0,300}(father|promis|Dondinho)|(father|Dondinho).{0,300}1950|win one for him|win the World Cup for
+=Pelé::sock
+=Pelé::tea shops
+=Pelé::hat-trick
+napkin|soccer|THE NAPKIN|A CONTRACT ON A NAPKIN|WHAT IS ON YOUR NAPKIN?|Would you have signed a napkin?|messi,coach|Lionel Messi
+stadium;messi:run;;672 GOALS;The greatest story of Barcelona begins without paper.
+street;messi:dribble*;;;Rosario, Argentina. A very small boy, and nobody can take his ball.
+airport;messi:walk*;suitcase;;At thirteen he flies to Barcelona for a tryout.
+training;messi:dribble*;cone;;The coaches see it after minutes. The club bosses hesitate.
+street;messi:stand*,coach:walk;;;He is so small. He is from another continent. They wait, and wait.
+home;coach:sit;lamp;;The family has had enough. So the sporting director meets them at a tennis club.
+home;coach:sign;quill;;There is no paper on the table. Only a napkin.
+home;coach:sign;;DECEMBER 14, 2000;He writes the contract on the napkin.
+dressing;messi:sit*;locker;;Four years later, the boy plays for the first team.
+stadium;messi:celebrate;;;Then come thirty-five trophies.
+podium;messi:lift;cup;1 NAPKIN;And it all started on one paper napkin.
+=Lionel Messi::napkin
+=Lionel Messi::14 December
+=Lionel Messi::672
+=Lionel Messi::13
+messi22|soccer|THE LAST CHANCE|HE HAD SAID GOODBYE|WAS IT THE BEST FINAL?|Was this the best final ever?|messi,mbappe,s_emi|2022 FIFA World Cup final
+stadium;messi:stand;;3-3;World Cup final, last seconds of extra time, three to three.
+stadium;messi:sad;;2016;Six years earlier, Messi missed a penalty and quit the national team.
+home;messi:sit;;;He came back. At thirty-five he plays his last chance.
+stadium;messi:kick;;1-0;Messi scores. Di María scores. Two to zero. Easy.
+stadium;mbappe:kick;;97 SECONDS;Then Mbappé. Two goals in ninety-seven seconds.
+stadium;messi:kick;;3-2;Extra time. Messi again! Surely now.
+stadium;mbappe:kick;;3-3;Mbappé, penalty. A hat trick in a World Cup final.
+stadium;s_emi:save;;MINUTE 123;Last minute, one man alone in front of Martínez. He saves it with his foot.
+stadium;s_emi:save,mbappe:sad;;;Penalties. Martínez saves again.
+stadium;messi:kneel;;;And Messi falls on his knees.
+podium;messi:lift,s_emi:celebrate;cup;FINALLY;The last trophy that was missing.
+=2022 FIFA World Cup final::97 seconds
+=2022 FIFA World Cup final::123rd|Kolo Muani
+=2022 FIFA World Cup final::hat-trick
+=Lionel Messi::2016.{0,400}retire|retire.{0,400}2016
+eder16|soccer|THE WRONG HERO|RONALDO IS OUT|WHO IS YOUR UNLIKELY HERO?|Who is your favorite unlikely hero?|ronaldo,s_eder,coach|UEFA Euro 2016 final
+stadium;ronaldo:sad;;MINUTE 25;Ronaldo sits on the grass and cries. The final is twenty-five minutes old.
+stadium;rv_fr:run,ronaldo:kneel;;;His knee is hurt. He tries twice. He cannot run.
+stadium;ronaldo:carry;;;They carry him off. In Paris, against France, without their captain.
+stadium;rv_fr:kick,gk_pt:save;;;France attacks. Portugal just survives.
+dressing;coach:point,s_eder:sit;bench;;Then the coach sends on a striker called Éder.
+training;s_eder:run;;;Many fans at home ask, who?
+tunnel;s_eder:walk,ronaldo:point;;;Before he goes on, he says, I will score.
+stadium;s_eder:dribble;;MINUTE 109;Extra time. Éder turns, twenty-five yards out.
+stadium;s_eder:kick;goal;1-0;Low, hard, in.
+stadium;ronaldo:point,coach:point;;;Ronaldo limps along the line and coaches like a madman.
+podium;ronaldo:lift,s_eder:celebrate;cup;CHAMPIONS OF EUROPE;Portugal's first title, and the hero is the man nobody asked for.
+=UEFA Euro 2016 final::25th|25 minutes
+=UEFA Euro 2016 final::109th
+=UEFA Euro 2016 final::(first (major )?(title|trophy|tournament)|first major)
+=UEFA Euro 2016 final::Éder
