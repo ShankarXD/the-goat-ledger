@@ -104,7 +104,7 @@ def scorer(L):
     return lambda x:viral.score(V,x['t'])+A(x)+B(x)+(6 if x.get('d') and -3<=x['d']-n<=14 else 0)
 def changed():
     """files the makers keep up to date themselves (the last good numbers)"""
-    return [f for f in git('diff','--name-only',BASE,'--','*.json').stdout.split() if '/' not in f and f not in('config.json','package.json','package-lock.json',ST)] if GIT else []
+    return (git('diff','--name-only',BASE,'--','snap').stdout+git('ls-files','--others','--exclude-standard','--','snap').stdout).split() if GIT else []
 def prepare(dry=False,topic=None):
     os.makedirs('out',exist_ok=True);t=now();s=None if dry else slot(os.environ.get('KEY'))
     if not dry and(not s or s.kind!='r' or s.key in S['posts']): say('Nothing to make.');return
@@ -337,7 +337,7 @@ def card(dry=False,topic=None):
     hold(goal);ready_to_send(s.key,rec,text=text)
     try: at=stamp(now());rec.update(fb=G.fb_post(ids,text),at=at)
     except (G.Refused,G.Lost) as e: pause(e);S['sending']=None;failed(s.key,f'Facebook refused the picture: {e}')
-    S['posts'][s.key]=rec;S['cards']+=1;S['sending']=None;S['tries'].pop(s.key,None);save(f'{s.key} is out');say('on Facebook')
+    S['posts'][s.key]=rec;S['cards']+=1;S['sending']=None;S['tries'].pop(s.key,None);save(f'{s.key} is out',*changed());say('on Facebook')
     ig=link_id()
     if not ig: return
     k=settle(True) or again()

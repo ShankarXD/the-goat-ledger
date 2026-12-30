@@ -76,7 +76,7 @@ def fake_do(cmd,t,**env):
         x=next(b for b in BANK if b['t']==cmd[3]);forward(60)
         if x['t'] in BROKEN: raise subprocess.CalledProcessError(1,cmd)
         assert env['ENTRY_NO'].isdigit();json.dump(dict(id=cmd[4],caption=dict(title=x['t'],text=f"[{x['t']}] who?",tags='#a #b #c #d #e')),open(f'out/{cmd[4]}.json','w'))
-    elif 'say.py' in cmd: f=f'out/{cmd[2]}.json';J=json.load(open(f));J['dur']=35.;json.dump(J,open(f,'w'));open(f[:-4]+'wav','w').write('x');forward(200)
+    elif 'say.py' in cmd: os.makedirs('snap',exist_ok=True);open('snap/good.json','a').write(cmd[2]+' ');f=f'out/{cmd[2]}.json';J=json.load(open(f));J['dur']=35.;json.dump(J,open(f,'w'));open(f[:-4]+'wav','w').write('x');forward(200)
     elif 'cards.py' in cmd:
         forward(60)
         if not CARDS['ok']: raise subprocess.CalledProcessError(1,cmd)
@@ -182,6 +182,7 @@ def test_three_weeks():
     late=[c for t,c in reels if day(t)>=2 and c not in {c for _,c in ir}];assert not late,('never on Instagram',late)
     assert not [1 for t,_,_ in M.ig if day(t)<2]
     assert not {c for t,c in reels if day(t)==8}&{x['t'] for x in sorted(BANK,key=lambda x:-V[x['t']][0])[:60]}
+    assert len(sh('git','show','FETCH_HEAD:snap/good.json').split())>=len(reels)
     # 6. nothing secret in the log or in the repository
     log=LOG.getvalue();repo=''.join(sh('git','show',f'FETCH_HEAD:{f}') for f in sh('git','ls-tree','-r','--name-only','FETCH_HEAD').split())+sh('git','log','--format=%B%an%ae','FETCH_HEAD')
     for x in(TOKEN,TOKEN[:20],urllib.parse.quote(TOKEN),str(SECRETVIEWS)[:4]): assert x not in log and x not in repo,x
