@@ -505,7 +505,7 @@ def mix(J,voice=None,log=print):
                 i,j=int(c*SR),int(min(b,c+.8)*SR)
                 if j-i<.3*SR: i=max(0,j-int(.4*SR))
                 on=any(c<p+.5 and c+.8>p+.05 for p in(0,P));V_,M_,F_=(vh,mh,fh) if on else (vk,mk,fk) # the hook and the payoff may hit: there only the range of the voice is kept clear
-                E=pw(V_,i,j)*10**(-.95 if on else -1.24);m_,f=pw(M_,i,j),pw(F_,i,j);gf=min(1,max(.55*E,E-m_)/f);gm=min(1,max(.45*E,E-gf*f)/m_);lm[i:j]=np.maximum(lm[i:j],-10*np.log10(gm));lf[i:j]=np.maximum(lf[i:j],-10*np.log10(gf))
+                E=pw(V_,i,j)*10**(-1.08 if on and c<1 else -1.24);m_,f=pw(M_,i,j),pw(F_,i,j);gf=min(1,max(.55*E,E-m_)/f);gm=min(1,max(.45*E,E-gf*f)/m_);lm[i:j]=np.maximum(lm[i:j],-10*np.log10(gm));lf[i:j]=np.maximum(lf[i:j],-10*np.log10(gf))
         lm,lf=(avg(top(x,int(.2*SR)),int(.2*SR)) for x in(lm,lf));mu*=db(-lm)[:,None];fx=(fx+cr)*db(-lf)[:,None]
     else: fx=fx+cr
     vs=np.stack([v,v],1);room=hall(.5,300,2);vs+=.035*np.stack([oaconvolve(v,room[:,c])[:n] for c in(0,1)],1);out=vs+mu+fx;f=np.minimum(1,np.minimum(t/.002,(D-t)/.006))[:,None];g=db(-14-lufs(out))

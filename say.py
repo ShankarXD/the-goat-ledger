@@ -8,7 +8,7 @@ import speech,score,numcheck
 SR=speech.SR
 MIN=dict(hook=1.6,intro=1.2,duel=3.5,count=2,rank=4,race=8,clue=2,wait=2.5,reveal=2,scene=2,verdict=2.5,ask=1.8)
 MAX=dict(hook=3.2,intro=2.5,duel=6,count=4,rank=9,race=14,clue=4,wait=3.6,reveal=4,scene=5,verdict=4.6,ask=3)
-LEAD=dict(hook=.08,duel=.42,wait=.2,rank=.4,race=.3,reveal=0,verdict=.2,intro=.2)            # quiet before the voice
+LEAD=dict(hook=.18,duel=.42,wait=.2,rank=.4,race=.3,reveal=0,verdict=.2,intro=.2)            # quiet before the voice
 TAIL=dict(hook=.14,duel=.55,wait=.3,rank=.7,race=.3,reveal=1.1,verdict=1.3,ask=.5,count=.6,clue=.35)   # time to look after it
 plain=lambda s:re.sub(r'[^a-z0-9 ]','',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode())
 
@@ -75,7 +75,7 @@ def turns(J):
         if k=='race' and len(re.findall(r'[.!?](?= )',s))>=1: # one piece per sentence, so the call can breathe over a long race
             z=re.split(r'(?<=[.!?])\s+',s);T+=[dict(text=q,style=('live race call, quick and bright','leaning in, speeding up','breathless, almost shouting, the finish is near')[min(2,3*j//len(z))]+'; like a real person, never an announcer',speed=1.1+.04*min(2,3*j//len(z)),beat=i) for j,q in enumerate(z)];continue
         st,sp={'hook':('grabbing the listener at once, bold, eyes wide',1.08) if f!='story' else ('close and quiet, like the start of a secret',.98),'duel':('playful, teasing, then amazed when the number lands' if u<.7 else 'tension rising, faster, this one decides it',1.08),'count':('building up, then stunned by the number',1.03),'rank':('climbing with every place, thrilled at number one',1.08),
-         'race':('live race call, breathless, faster and louder to the end',1.14),'clue':('a teasing near-whisper, one eyebrow up' if u<.6 else 'whispering faster, almost giving it away',1.0),'wait':('whispered, holding the breath',.95),'reveal':('bursting out with joy, shouting the name',1.05),'verdict':('a short held breath, then the big proud announcement',1.04),'ask':('warm, straight to the listener, truly curious',1.02),'intro':('proud introduction',1.05)}.get(k,('',1.03))
+         'race':('live race call, breathless, faster and louder to the end',1.14),'clue':('a teasing near-whisper, one eyebrow up' if u<.6 else 'whispering faster, almost giving it away',1.0),'wait':('whispered, holding the breath',.95),'reveal':('bursting out with joy, shouting the name',.95),'verdict':('a short held breath, then the big proud announcement',1.04),'ask':('warm, straight to the listener, truly curious',1.02),'intro':('proud introduction',1.05)}.get(k,('',1.03))
         if k=='scene': st,sp=(('soft and heavy, slower, it hurts to tell this' if score.SAD(b) else 'quiet wonder, painting the picture'),.98) if u<.45 or score.SAD(b) else ('hope growing, warmer and quicker',1.03) if u<.8 else ('full of emotion, chest out, almost cannot believe it',1.03)
         if i==pay and k in('scene','count'): st='the heart of the story: slow, moved, a smile breaking through'
         T.append(dict(text=s,style=st+'; like a real person telling a friend, never an announcer',speed=sp,beat=i))
