@@ -1,0 +1,132 @@
+name: Post
+# Asked every 20 minutes. Nothing due: over in seconds. A reel: chosen, written and voiced on one machine, drawn on eight at
+# the same time, joined, checked and posted at its exact minute. A picture: made and posted on one machine.
+on:
+  schedule: [{cron: '41 * * * *'}]
+  workflow_dispatch:
+    inputs:
+      dry: {description: 'Test only, posts nothing: "reel" or "card", if you like with a topic, e.g. reel duel:messi:ronaldo', default: ''}
+permissions: {}
+concurrency: {group: "${{ inputs.dry && format('test-{0}', github.run_id) || 'post' }}", cancel-in-progress: false}
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: write}
+    outputs: {do: '${{ steps.check.outputs.do }}', key: '${{ steps.check.outputs.key }}', topic: '${{ steps.check.outputs.topic }}', id: '${{ steps.make.outputs.id }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}   # a run that waited must see what the one before posted
+      - id: check
+        env:
+          FB_PAGE_ID: ${{ !inputs.dry && secrets.FB_PAGE_ID || '' }}
+          FB_PAGE_TOKEN: ${{ !inputs.dry && secrets.FB_PAGE_TOKEN || '' }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          if [ -z "$DRY" ]; then python3 run.py check
+          elif [[ "$DRY" =~ ^(reel|card)(\ ([A-Za-z0-9_.:-]{1,80}))?$ ]]; then echo "do=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"; echo "topic=${BASH_REMATCH[3]:-auto}" >> "$GITHUB_OUTPUT"
+          else echo 'Please type "reel" or "card", if you like with a topic.'; exit 1; fi
+      - if: steps.check.outputs.do == 'reel'
+        uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
+      - if: steps.check.outputs.do == 'reel'
+        uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - if: steps.check.outputs.do == 'reel'
+        uses: actions/cache@v4
+        with: {path: "*.onnx\nvoices-v1.0.bin\n~/.cache/huggingface", key: voice-v1}
+      - if: steps.check.outputs.do == 'reel'
+        run: |
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm ci --no-audit --no-fund --ignore-scripts
+          pip install -q -r requirements.txt
+          bash fetch.sh
+      - id: make
+        name: Choose the topic, collect the facts, record the voice
+        if: steps.check.outputs.do == 'reel'
+        env:
+          FB_PAGE_ID: ${{ !inputs.dry && secrets.FB_PAGE_ID || '' }}
+          FB_PAGE_TOKEN: ${{ !inputs.dry && secrets.FB_PAGE_TOKEN || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY: ${{ inputs.dry }}
+          KEY: ${{ steps.check.outputs.key }}
+          TOPIC: ${{ steps.check.outputs.topic }}
+        run: if [ -n "$DRY" ]; then python3 run.py prepare --dry "$TOPIC"; else python3 run.py prepare; fi
+      - if: steps.make.outputs.id
+        uses: actions/upload-artifact@v4
+        with: {name: work, path: "out/${{ steps.make.outputs.id }}.*", retention-days: 2}
+  render:
+    needs: start
+    if: needs.start.outputs.id
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions: {contents: read}
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.dry && github.ref || 'main' }}", persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: |
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm ci --no-audit --no-fund --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with: {name: work, path: out}
+      - env: {CHROME: /usr/bin/google-chrome, ID: '${{ needs.start.outputs.id }}', P: '${{ matrix.part }}'}
+        run: node render.mjs "$ID" part "$P" 8 || node render.mjs "$ID" part "$P" 8
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.part }}", path: "out/*.part*.mp4\nout/*.jpg", retention-days: 1, compression-level: 0}
+  finish:
+    needs: [start, render]
+    if: ${{ !cancelled() && needs.start.result == 'success' && needs.start.outputs.id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - run: |
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm ci --no-audit --no-fund --ignore-scripts
+      - name: Join, check, wait for the minute, post
+        env:
+          FB_PAGE_ID: ${{ !inputs.dry && secrets.FB_PAGE_ID || '' }}
+          FB_PAGE_TOKEN: ${{ !inputs.dry && secrets.FB_PAGE_TOKEN || '' }}
+          DRY: ${{ inputs.dry }}
+          ID: ${{ needs.start.outputs.id }}
+        run: if [ -n "$DRY" ]; then python3 run.py finish "$ID" 8 --dry; else python3 run.py finish "$ID" 8; fi
+      - if: ${{ always() && inputs.dry }}
+        uses: actions/upload-artifact@v4
+        with: {name: reel, path: "out/${{ needs.start.outputs.id }}.mp4\nout/${{ needs.start.outputs.id }}.jpg\nout/${{ needs.start.outputs.id }}.json", retention-days: 5}
+  card:
+    needs: start
+    if: needs.start.outputs.do == 'card'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.dry && github.ref || 'main' }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: |
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm ci --no-audit --no-fund --ignore-scripts
+          pip install -q -r requirements.txt
+      - name: Make the picture, wait for the minute, post
+        env:
+          FB_PAGE_ID: ${{ !inputs.dry && secrets.FB_PAGE_ID || '' }}
+          FB_PAGE_TOKEN: ${{ !inputs.dry && secrets.FB_PAGE_TOKEN || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHROME: /usr/bin/google-chrome
+          DRY: ${{ inputs.dry }}
+          KEY: ${{ needs.start.outputs.key }}
+          TOPIC: ${{ needs.start.outputs.topic }}
+        run: if [ -n "$DRY" ]; then python3 run.py card --dry "$TOPIC"; else python3 run.py card; fi
+      - if: ${{ always() && inputs.dry }}
+        uses: actions/upload-artifact@v4
+        with: {name: card, path: "out/k*.jpg\nout/k*.json", retention-days: 5}
