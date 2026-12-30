@@ -246,6 +246,12 @@ def born(w):
     m=re.search(r'birth[ _]date[^|]*?(?:\|\s*(?:df|mf)\s*=\s*\w+\s*)*\|\s*(\d{4})\s*\|\s*(\d+)\s*\|\s*(\d+)',w,re.I);return [int(m[1]),int(m[2]),int(m[3])] if m else None
 def club(s):
     s=re.sub(r'\{\{[^{}]*\}\}|\'\'+|→|&nbsp;|\(loan\)|<[^>]*>',' ',flat(s));return re.sub(r'\s+',' ',s).strip(' *†')
+def ogold(w):
+    m=re.search(r'\n==+ *(?:Honou?rs|Career honou?rs)[^\n]*',w)
+    for l in w[m.end():].split('\n') if m else ():
+        t=flat(l).lstrip('* ')
+        if re.match(r"(\d ?x )?('')*(Summer )?Olympic(s| Games)? gold|(\d ?x )?Gold medal[^:]*Olympic|(Summer )?Olympic(s| Games| Gold Medal)?s?( \(\d\))?:",t,re.I) and not re.search('silver|bronze|under|runner',t.split(':')[0],re.I): return span(t.partition(':')[2].split('silver')[0].split(';')[0])
+    return 0
 def read(key):
     p=P[key];w=clean(S.read('w',p[2]))
     if 'nfobox football biography' not in w: raise ValueError('no footballer page '+p[2])
@@ -262,7 +268,7 @@ def read(key):
     h=honours(w);G=re.findall(r'\{\{\s*Medal\s*\|\s*(?:Gold|W)\s*\|([^\n]*)',w,re.I);gw=sum(bool(re.search(r'\d{4} FIFA (Women.s )?World Cup',x)) for x in G)
     if not h.get('wc'): h['wc']=gw
     elif gw and gw!=h['wc']: h['wc']=None   # two places on the page, two answers: nobody knows
-    h['ol']=sum('Summer Olympics' in x for x in G);wm=woman(key);nw=re.search(r'club[_ ]number\s*=\s*(\d+)',w)
+    h['ol']=sum('Summer Olympics' in x for x in G) or ogold(w);h['wc']=None if not h.get('wc') and not h.get('_') and not G else h['wc'];wm=woman(key);nw=re.search(r'club[_ ]number\s*=\s*(\d+)',w)
     return dict(ca=ca,cg=cg,ic=sum(x[1] for x in N),ig=sum(x[2] for x in N),wc=h.get('wc',0),uc=h.get('uc',0),co=h.get('co',0),ol=h['ol'],lg=None if wm else h.get('lg',0),ht=height(re.sub(r'\n',' ',w[w.find('height'):][:120]) if re.search(r'\|\s*height\s*=',w) else ''),born=born(w),path=path,nat=[x[0] for x in N])
 # ---------- numbers a reel may use
 def lists():
@@ -281,8 +287,12 @@ def lists():
     for t in T.tables("FIFA Women's World Cup"):
         if t['head'][:3]==['Rank','Player','Goals scored']:
             for r in t['rows']: wg[nm(r[1])]=n(r[2])
-    if len(bo)<30 or len(wg)<80 or len(ug)<30: raise ValueError('lists not readable')
-    return dict(bo=bo,wg=wg,ug=ug)
+    win={}
+    for t in T.tables('List of FIFA World Cup winning players'):
+        if t['head'][:2]==['Player','Team'] and len(t['rows'])>300:
+            for r in t['rows']: win[nm(r[0])]=n(r[2])
+    if len(win)<300 or len(bo)<30 or len(wg)<80 or len(ug)<30: raise ValueError('lists not readable')
+    return dict(bo=bo,wg=wg,ug=ug,win=win)
 NUM=dict(ca=60,cg=70,ic=20,ig=20,wc=1,uc=1,co=1,lg=2,ol=1,bo=1,wcg=12,ucg=20)   # by how much a number can grow in a year
 AGO=lambda:datetime.date.today().year
 def check(old,new,age):
@@ -300,6 +310,8 @@ def grow(a,b,age): return (b,b) if all(b[x].get(k,0)>=c for x in a for k,c in a[
 def stats(k):
     q=dict(S.saved('players',k,lambda:read(k),check));T=S.saved('lists','people',lists,grow);nm=re.sub(r'\s*\(.*','',P[k][2]);nm={'xavi':'Xavi','suarez':'Luis Suárez','r9':'Ronaldo','sophia':'Sophia Wilson'}.get(k,nm)
     q['bo']=None if P[k][11]=='0' else 0 if k=='suarez' else T['bo'].get(nm,0);q['wcg']=T['wg'].get(nm);q['ucg']=T['ug'].get(nm) if not woman(k) else None
+    if woman(k): q['ol']=q['ol'] or None;q['bo']=q['bo'] if int(P[k][10])>=2010 else None   # her award exists since 2018
+    elif q['wc'] is not None and q['wc']!=T['win'].get(nm,0): print('  World Cup count differs from the list of winners:',k,q['wc'],T['win'].get(nm));q['wc']=None
     q['ag']=q['cg']+q['ig'] if q['cg'] is not None and q['ig'] is not None else None;g=(q['ca'] or 0)+(q['ic'] or 0);q['gpg']=round(q['ag']/g,2) if q['ag'] is not None and q['ca'] and g>150 else None
     q['big']=sum(q[x] for x in('wc','co','uc','lg')) if None not in(q['wc'],q['co'],q['uc'],q['lg']) else None
     for s in SKIP.get(k,()): q[s]=None
