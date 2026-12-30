@@ -350,9 +350,10 @@ def guess(k,R,V):
     C=C[:6]
     if len(C)<5: raise Drop('not enough clues')
     he_='HER' if w else 'HIM';hk=R.choice([(f'CAN YOU NAME {he_}?',f"You know this {'woman' if w else 'man'}. Say the name before the lights come on."),('WHO AM I?',"Somebody stands in the dark. Every clue gives a little more light."),('6 CLUES. 1 NAME.' if len(C)==6 else '5 CLUES. 1 NAME.',"First name that comes to your mind, lock it in. Then listen."),(f'WHO IS {he_[0]+he_[1:] if 0 else ("SHE" if w else "HE")}?',"Most people need the last clue. Let's see how fast you are.")])
+    qa=R.choice([('HOW MANY CLUES DID YOU NEED?','How many clues did you need?'),('WHICH CLUE GAVE IT AWAY?','Which clue gave it away?'),('WHO DID YOU SAY FIRST?','Be honest, which name did you say first?'),('TOO EASY OR TOO HARD?','So, too easy or too hard?')])
     b=[beat('hook',hk[1],who=[k],text=hk[0])]+[beat('clue',c[3],n=i+1,type=c[0],text=c[1],sub=c[2],**({'kit':c[4]} if c[4] else {})) for i,c in enumerate(C)]
-    b+=[beat('wait',"Three. Two. One.",text='LAST CHANCE',sec=3),beat('reveal',f"{full(k)}!",k=k,line=full(k).upper()),beat('ask',"How many clues did you need?",text='HOW MANY CLUES DID YOU NEED?')]
-    return film('guess',s,'GUESS THE PLAYER' if s in('soccer','nba','nfl') else 'GUESS THE CHAMPION',hk[0],'HOW MANY CLUES DID YOU NEED?',[k],[],b,caption(s,R.choice([f"{W.W(len(C)).capitalize()} clues, one {'legend' if fame(k)>=8 else 'star'}. Can you name {he_.lower()}?",f"Can you name this {'woman' if w else 'man'} before the last clue?",f"Who is {'she' if w else 'he'}? {W.W(len(C)).capitalize()} clues in the dark",f"Guess the {'player' if s in('soccer','nba','nfl') else 'champion'}: how many clues do you need?"]),f"First clues: {C[0][1].lower().capitalize()}, {C[1][1].title() if len(C[1][1])>4 else C[1][1]}. The last one is easy, so say the name before the lights come on.","How many clues did you need?",['guesstheplayer','soccerquiz' if s=='soccer' else 'sportsquiz'],['#trivia']))
+    b+=[beat('wait',"Three. Two. One.",text='LAST CHANCE',sec=3),beat('reveal',f"{full(k)}!",k=k,line=full(k).upper()),beat('ask',qa[1],text=qa[0])]
+    return film('guess',s,'GUESS THE PLAYER' if s in('soccer','nba','nfl') else 'GUESS THE CHAMPION',hk[0],qa[0],[k],[],b,caption(s,R.choice([f"{W.W(len(C)).capitalize()} clues, one {'legend' if fame(k)>=8 else 'star'}. Can you name {he_.lower()}?",f"Can you name this {'woman' if w else 'man'} before the last clue?",f"Who is {'she' if w else 'he'}? {W.W(len(C)).capitalize()} clues in the dark",f"Guess the {'player' if s in('soccer','nba','nfl') else 'champion'}: how many clues do you need?"]),f"First clues: {C[0][1].lower().capitalize()}, {C[1][1].title() if len(C[1][1])>4 else C[1][1]}. The last one is easy, so say the name before the lights come on.",qa[1],['guesstheplayer','soccerquiz' if s=='soccer' else 'sportsquiz'],['#trivia']))
 # ---------- top lists and rankings
 def person(n):
     """key of somebody we can show, for a name in a list"""
@@ -485,7 +486,11 @@ def varied(t,no):
     if t.startswith('fresh:'): f=fresh.get(t);f['no']=no;return f
     best=None
     for salt in range(9):
-        f=build(t,no,salt);e=len(fresh.worn(f,False))
+        try: f=build(t,no,salt)
+        except Exception:
+            if best: continue   # other words, other comparisons: this mixture does not work
+            raise
+        e=len(fresh.worn(f,False))
         if best is None or e<best[0]: best=(e,f)
         if not e: break
     return best[1]
