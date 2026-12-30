@@ -47,8 +47,13 @@ def look(k,sport):
     if k in PP: return dict(PP[k])
     if Q.isP(k) or Q.isU(k) or k in X: return Q.look(k)
     return extra(k,sport)
+# stories that play at a club: the shirt (and number) of that club, not of the country or of a later team
+AT={k:dict(q.split('=') for q in v.split()) for k,v in dict(leicester='vardy=leicester,9 mahrez=leicester,26',vardy='vardy=leicester,9',istanbul='gerrard=liverpool,8 maldini=milan,3 shevchenko=milan,7',aguero='aguero=mancity,16',remontada='neymar=barca,11 messi=barca,10',anfield4='messi=barca,10',napkin='messi=barca,10',drogba12='drogba=chelsea,11 robben=bayern,10 tmuller=bayern,25',lautern='ballack=lautern,13',rodrygo='benzema=real,9',alisson='salah=liverpool,11',
+    lebron31='lebron=cle,23',rayallen='lebron=heat,6',wilt100='wilt=gsw,13',clark='clark=ste,22').items()}
 def film(id,R):
     import topics as Q
+    def look(k,sp,own=globals()['look']):
+        l=own(k,sp);c,_,n=AT.get(id,{}).get(k,'').partition(',');return {**l,'kit':shirt(c),'no':n} if c else l
     s=B[id];ok=S.box('stories').get(id)
     if not ok or not ok['v']: raise ValueError('story not confirmed by its source: '+id)
     who={};b=[]

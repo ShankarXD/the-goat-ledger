@@ -132,7 +132,11 @@ def test_three_weeks():
     def slow(h): return lambda:setattr(M,'hang',lambda t:h*60)
     def item(o,k,v): return lambda:o.__setitem__(k,v)
     best=lambda:BROKEN.update(x['t'] for x in sorted(BANK,key=lambda x:-V[x['t']][0])[:60]);V=json.load(open('viral.json'))
-    M.linked=False;EV={(2,'00:30'):put(M,'linked',True),                          # Instagram is linked on the third day
+    def hand():
+        shutil.rmtree('out',ignore_errors=True)
+        def go(): os.makedirs('out',exist_ok=True);J=dict(topic='hand:one',format='story',sport='soccer',who={'pele':{}},dur=30,caption=dict(title='By hand',text='[hand:one] By hand',tags='#soccer'));json.dump(J,open('out/h1.json','w'));[open('out/h1.'+x,'w').write('x') for x in('mp4','jpg')];run.by_hand([]);run.by_hand([])
+        job(go);assert run.S['posts'][f'{run.now().date()}-r0'].get('fb'),run.S['posts'];print('by hand ok')
+    M.linked=False;EV={(4,'04:10'):hand,(2,'00:30'):put(M,'linked',True),                          # Instagram is linked on the third day
         (5,'00:30'):slow(4),(6,'00:30'):slow(0),                                  # Instagram hangs for four hours, all day (Monday)
         (6,'10:30'):once('crash after facebook'),(6,'19:30'):once('crash after instagram'),
         (7,'10:30'):item(RACE,0,3),                                               # three rejected pushes in a row
@@ -162,13 +166,13 @@ def test_three_weeks():
     for n in range(21):
         S=[s for s in run.slots(start.date()+D.timedelta(days=n))];want=[s.at for s in S if s.kind=='r'];cw=[s.at for s in S if s.kind=='c'];got=byday[n];gc=[t for t,_ in cards if day(t)==n]
         if n not in odd|{0}:
-            assert len(got)==len(want) and len(gc)==2,(n,got,gc)
+            got=got[n==4:];assert len(got)==len(want) and len(gc)==2,(n,got,gc)
             for a,b in zip(got+gc,want+cw): assert -5<=(a-b).total_seconds()<=180,(n,str(a),str(b))
         elif len(got)<len(want) or len(gc)<2: miss.append(f'day {n}: {len(got)}/{len(want)} reels, {len(gc)}/2 pictures')
         assert len(got)<=len(want) and len(gc)<=2 and len(got)>=(2 if n in(0,14,15) else len(want)-(n==0)),(n,got)
         for t in got+gc: assert 7<=t.hour<=23
     # 4. variety
-    B={x['t']:x for x in BANK};H=[(t,B[c]) for t,c in reels];share=sum(x['sport']!='soccer' for _,x in H)/len(H)
+    B={'hand:one':dict(t='hand:one',sport='soccer',format='hand',who=['pele']),**{x['t']:x for x in BANK}};H=[(t,B[c]) for t,c in reels];share=sum(x['sport']!='soccer' for _,x in H)/len(H)
     assert .2<=share<=.3,share
     for i in range(len(H)-3): assert sum(x['sport']!='soccer' for _,x in H[i:i+4])==1 or i<1,i
     for n in range(21):

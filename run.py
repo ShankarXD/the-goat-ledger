@@ -54,7 +54,10 @@ def public(*files):
 class Slot:
     def __init__(s,kind,day,i,h): s.kind,s.day=kind,day;s.key=f'{day}-{kind}{i}';s.at=D.datetime.combine(day,D.time(*map(int,h.split(':'))),TZ)
 def slots(day): c=CFG['weekend' if day.weekday()>4 else 'weekday'];return sorted([Slot(k,day,i,h) for k,L in(('r',c['reels']),('c',c['cards'])) for i,h in enumerate(L,1)],key=lambda s:s.at)
-def slot(key): m=re.fullmatch(r'(\d{4}-\d\d-\d\d)-([rc]\d)',key or '');return next((s for s in slots(D.date.fromisoformat(m[1])) if s.key==key),None) if m else None
+def slot(key):   # r0: the one a day that is sent by hand, at once
+    m=re.fullmatch(r'(\d{4}-\d\d-\d\d)-([rc]\d)',key or '')
+    if m and m[2]=='r0': return Slot('r',D.date.fromisoformat(m[1]),0,'00:00')
+    return next((s for s in slots(D.date.fromisoformat(m[1])) if s.key==key),None) if m else None
 LONG_AGO=D.datetime(2020,1,1,tzinfo=TZ)
 def last(f): return max((when(p[f]) for p in S['posts'].values() if p.get(f)),default=LONG_AGO)   # f: 'at' Facebook, 'igat' Instagram
 def night(day): return D.datetime.combine(day,D.time(23,45),TZ)
@@ -120,7 +123,8 @@ def prepare(dry=False,topic=None):
     if topic and topic!='auto': C=[x for x in L if x['t']==topic]
     else: C=choose(L,s.day if s else t.date(),scorer(L))
     i=f"t{t:%d%H%M}" if dry else f"e{S['no']+1:04d}";fail=[]
-    for x in C[:8]:
+    if len(C)>12: C=C[:4]+random.Random(str(t)).sample(C[4:120],min(6,len(C)-4))   # never the same few again and again on a day when the best have no data
+    for x in C[:10]:
         if now()-t>mins(40): break
         try:
             for f in os.listdir('out'):
@@ -137,8 +141,15 @@ def prepare(dry=False,topic=None):
         say('chosen:',x['t']);out(id=i);return i
     raise SystemExit('No topic could be made this time. The next check tries again.')
 # ---- the film
+def by_hand(run):
+    """a film that a test made and a person has seen goes out now"""
+    i=[f[:-4] for f in os.listdir('out') if f.endswith('.mp4') and os.path.exists('out/'+f[:-4]+'.json')][0];J=json.load(open(f'out/{i}.json'))
+    if any(p.get('t')==J['topic'] for p in S['posts'].values()): say('That one is out already.');return
+    if not S['start']: S['start']=stamp(now())
+    json.dump(dict(key=f'{now().date()}-r0',t=J['topic'],f=J['format'],s=J['sport'],w=list(J.get('who') or [])),open(f'out/{i}.slot.json','w'));finish(i,0)
 def film(i,n):
     """join it, then look at it: size, speed, length, picture and sound"""
+    if not n: J=json.load(open(f'out/{i}.json'));look(f'out/{i}.mp4',J['dur']);return f'out/{i}.mp4',f'out/{i}.jpg',J['caption']
     have=len([f for f in os.listdir('out') if re.fullmatch(re.escape(i)+r'\.part\d+\.mp4',f)])
     if have!=n: raise RuntimeError(f'only {have} of {n} stretches arrived')
     do(['node','render.mjs',i,'join'],900);J=json.load(open(f'out/{i}.json'));look(f'out/{i}.mp4',J['dur']);jpg=f'out/{i}.jpg'
@@ -291,7 +302,7 @@ def recover():
     else: f=G.fb_out(q['v']) if q.get('v') else False
     if f is None and age<mins(180): say('Facebook does not answer yet.');return True
     if f is not False: rec.update(fb=q.get('v') or f or 'unknown',at=q['at'])
-    elif q.get('v') and age<mins(180) and slot(k).day==t.date() and last('at')+GAP<=t:
+    elif q.get('v') and age<mins(180) and k[:10]==str(t.date()) and last('at')+GAP<=t:
         try: at=stamp(now());rec.update(fb=G.fb_publish(q['v'],q['cap']),at=at)
         except (G.Refused,G.Lost) as e: say(e)
     if q.get('box'): rec.update(igbox=q['box'],boxed=q.get('boxed') or q['at'])
@@ -361,8 +372,9 @@ def card(dry=False,topic=None):
         if x!='ERROR': insta(s.key,rec,ig,box if x=='FINISHED' else None,[box])
     except (G.Refused,G.Lost,RuntimeError) as e: say('Instagram did not take the picture:',e)
 def key():
+    if G.BAD: raise SystemExit(f'The Facebook key does not work: {G.BAD}')
     if not(G.PAGE and G.TOK): say('Not connected yet.');return
-    d=G.call('GET','debug_token',dict(input_token=G.TOK)).get('data',{});e,a=d.get('expires_at'),d.get('data_access_expires_at') or 0;f=lambda x:time.strftime('%Y-%m-%d',time.gmtime(x))
+    d=G.call('GET','debug_token',dict(input_token=G.USER or G.TOK)).get('data',{});e,a=d.get('expires_at'),d.get('data_access_expires_at') or 0;f=lambda x:time.strftime('%Y-%m-%d',time.gmtime(x))
     say('key works:',d.get('is_valid'),'| runs out:','never' if not e else f(e),'| data access until:',f(a) if a else 'not said')
     if not d.get('is_valid') or min([x for x in(e,a) if x],default=9e12)-time.time()<12*86400: raise SystemExit('The Facebook key needs renewing soon: open "Connect The GOAT Ledger" on the Mac once.')
 def main(a):
@@ -372,6 +384,7 @@ def main(a):
     elif a[0]=='finish': finish(a[1],int(a[2]),dry)
     elif a[0]=='card': card(dry,topic)
     elif a[0]=='key': key()
+    elif a[0]=='now': by_hand(a[1:])
     else: raise SystemExit(__doc__)
 load();BASE=git('rev-parse','HEAD').stdout.strip() if GIT else ''
 if __name__=='__main__':

@@ -6,10 +6,27 @@ on:
   workflow_dispatch:
     inputs:
       dry: {description: 'Test only, posts nothing: "reel" or "card", if you like with a topic, e.g. reel duel:messi:ronaldo', default: ''}
+      now: {description: 'Number of a finished test run: posts its reel at once', default: ''}
 permissions: {}
 concurrency: {group: "${{ inputs.dry && format('test-{0}', github.run_id) || 'post' }}", cancel-in-progress: false}
 jobs:
+  now:
+    if: inputs.now
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {name: reel, path: out, run-id: '${{ inputs.now }}', github-token: '${{ github.token }}'}
+      - run: which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 run.py now
   start:
+    if: ${{ !inputs.now }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions: {contents: write}

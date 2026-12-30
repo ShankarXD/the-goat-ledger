@@ -8,7 +8,7 @@ sleep=time.sleep
 def clean(s):
     """nothing secret may reach the public log"""
     s=str(s)
-    for k in(TOK,os.environ.get('GEMINI_API_KEY','').strip()): s=s.replace(k,'***').replace(urllib.parse.quote(k),'***') if k else s
+    for k in(TOK,globals().get('USER') or '',os.environ.get('GEMINI_API_KEY','').strip()): s=s.replace(k,'***').replace(urllib.parse.quote(k),'***') if k else s
     return re.sub(r'EAA[A-Za-z0-9]{12,}|AIza[\w-]{20,}|(?<=access_token=)[^&\s"]+','***',s)
 def say(*a): print(*[clean(x) for x in a],flush=True)
 class Refused(RuntimeError):
@@ -35,6 +35,17 @@ def call(method,path,data=None,headers=(),file=None,form=None,t=300):
     if isinstance(j,dict) and j.get('debug_info'): raise Refused(dict(message=str(j['debug_info'])[:200],code=j['debug_info'].get('type') if isinstance(j['debug_info'],dict) else None))
     return j
 get=lambda path,**d:call('GET',path,d,t=60)
+USER=BAD=None
+def login():
+    """connected from a phone: only one key was saved, the person's own. The Page's key is asked for with it, each time, and never stored or shown"""
+    global PAGE,TOK,USER,BAD
+    if PAGE or not TOK: return
+    USER=TOK
+    try: P=[p for p in get('me/accounts',limit=100,fields='id,name,access_token').get('data',[]) if p.get('name','').strip().lower()==json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'config.json')))['page'].lower()]
+    except (Refused,Lost) as e: BAD=e;say('The key was not accepted:',e);return
+    if len(P)==1: PAGE,TOK=P[0]['id'],P[0]['access_token']
+    else: BAD=Refused(dict(message='the key does not show the Page, tick it when making the key'));say(BAD)
+login()
 def stop(e): return getattr(e,'code',None) in FATAL|LIMIT
 def retry(f,n=3,wait=20):
     for i in range(n):
