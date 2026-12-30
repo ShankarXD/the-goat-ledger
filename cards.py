@@ -12,7 +12,7 @@ def stats(k):
     if k not in MEMO: MEMO[k]=P.stats(k) if IN(k) else U.stats(k) if k in U.P else C.stats(k)
     return MEMO[k]
 he=lambda k:'She' if lady(k) else 'He';his=lambda k:'her' if lady(k) else 'his'
-nm=lambda k:look(k)['full'];MC=dict(r9='Ronaldo Nazário',bsanders='Barry Sanders',emmitt='Emmitt Smith',jjwatt='J.J. Watt')
+nm=lambda k:look(k)['full'];MC=dict(r9='Ronaldo Nazário',bsanders='Barry Sanders',emmitt='Emmitt Smith',watt='J.J. Watt',bjk='Billie Jean King',shaq='Shaq')
 def sn(k):
     """the short name as it is written in a sentence"""
     n=look(k)['n'];f=nm(k)
@@ -26,7 +26,7 @@ COUNTRY=lambda k:P.COUNTRY.get(P.P[k][3],'')
 the=lambda c:'the '+c if c in('United States','Netherlands','Czech Republic','Soviet Union','Ivory Coast') else c
 adj=dict(br='Brazil',ar='Argentina')
 fnum=lambda v,f='n':f'{v:.2f}' if f=='r' else f'{v:.1f}' if f=='r1' else f'{int(v):,}'
-def feet(m): i=round(m/.0254);return f'{i//12}′{i%12}″',f'{i//12} foot {i%12}'
+def feet(m): i=round(m/.0254);return f'{i//12}′{i%12}″',f'{i//12} foot {i%12}' if i%12 else f'{i//12} feet'
 # ---------- the statistics a plate may show: label in a table, words under a big number, format, weight
 ST={'soccer':dict(wc=('WORLD CUPS','World Cups','n',5),bo=("BALLON D’ORS","Ballon d’Ors",'n',5),uc=('CHAMPIONS LEAGUES','Champions Leagues','n',4),co=('CONTINENTAL TITLES','continental titles','n',2.2),lg=('LEAGUE TITLES','league titles','n',2.6),ag=('CAREER GOALS','goals for club and country','n',4),ig=('GOALS FOR COUNTRY','goals for {c}','n',3.6),wcg=('WORLD CUP GOALS','World Cup goals','n',3.8),ucg=('CHAMPIONS LEAGUE GOALS','Champions League goals','n',3.2),ic=('GAMES FOR COUNTRY','games for {c}','n',2.4),gpg=('GOALS PER GAME','goals per game','r',3)),
  'nba':dict(ch=('CHAMPIONSHIPS','championships','n',5),mvp=('MVP AWARDS','MVP awards','n',4.5),fm=('FINALS MVPS','Finals MVPs','n',4),pts=('CAREER POINTS','career points','n',4),st=('ALL-STAR GAMES','All-Star selections','n',3),reb=('REBOUNDS','career rebounds','n',2.6),ast=('ASSISTS','career assists','n',2.6),ppg=('POINTS PER GAME','points per game','r1',3.4),sc=('SCORING TITLES','scoring titles','n',3),ol=('OLYMPIC GOLDS','Olympic gold medals','n',2.4)),
@@ -43,11 +43,11 @@ def small(k,s):
     if s=='ag': return f'{nm(k)}. League games and national team only, {q["ca"]+q["ic"]:,} games in all.'
     if s=='ig': return f'{nm(k)}, in {q["ic"]} games for {the(COUNTRY(k))}.'
     if s=='gpg': return f'{nm(k)}. {q["ag"]} goals in {q["ca"]+q["ic"]} league and national team games.'
-    if s=='ic': return f'{nm(k)} played for {the(COUNTRY(k))} {q["ic"]} times and scored {q["ig"]} goals.'
+    if s=='ic': return f'{nm(k)} played for {the(COUNTRY(k))} {q["ic"]} times and scored {q["ig"]} goals.' if P.P[k][12]!='g' else f'{nm(k)} kept goal for {the(COUNTRY(k))} {q["ic"]} times.'
     if s=='ko': return f'{nm(k)}. {int(q["wn"])} wins in {int(q["fi"])} fights, {int(q["ko"])} of them by knockout.'
     if s=='kop': return f'{nm(k)}. {int(q["ko"])} of {int(q["wn"])} wins never reached the judges.'
     if s in('pts','reb','ast'): return f'{nm(k)}, in {his(k)} whole NBA career.' if not lady(k) else f'{nm(k)}, in her whole WNBA career.'
-    return f'{nm(k)}, the whole career.' if not born(k) else f'{nm(k)}, born in {born(k)}.'
+    W=[x for x in ranked(k) if x!=s and not {x,s}<={'ag','ig','gpg'} and not {x,s}<={'ko','kop','wn'}][:2];return f'{nm(k)}. Also '+' and '.join(f'{fnum(q[x],ST[sport(k)][x][2])} {words(k,x)}' for x in W)+'.' if W else f'{nm(k)}, born in {born(k)}.'
 born=lambda k:(stats(k).get('born') or [None])[0]
 OK=lambda k,s:stats(k).get(s) is not None
 # ---------- what a number is worth: a true sentence that compares it with other famous names
@@ -58,26 +58,27 @@ def against(k,s,t=''):
     for a in rivals(k):
         if not OK(a,s): continue
         x=stats(a)[s]
-        if x and 2*x<=v<2.35*x and x>=4: L.append((fame(a)+1.2,f'Twice as many as {sn(a)}.',[a]))
+        if x and 2*x<=v<2.35*x and x>=5 and (not IN(k) or P.P[a][12]==P.P[k][12]): L.append((fame(a)-1,f'{"Exactly t" if 2*x==v else "More than t"}wice as many as {sn(a)}.',[a]))
     R=[a for a in rivals(k) if OK(a,s) and stats(a)[s]>=(3 if ST[sp][s][2]=='n' and v<30 else .2*v)][:26]
     for a,b in itertools.combinations(R,2):
         x=stats(a)[s]+stats(b)[s]
         if .84*v<=x<v: L.append(((fame(a)+fame(b))/2+1.6*(IN(k) and P.P[a][3]==P.P[b][3]==P.P[k][3]),f'More than {sn(a)} and {sn(b)} put together.',[a,b]))
     if not L: return None
     L.sort(key=lambda x:(-x[0],x[1]));return pick(L[:4],t or k+s)
-def rivals(k): return [a for a in sorted(P.P if IN(k) else U.P,key=lambda a:(-fame(a),a)) if a!=k and sport(a)==sport(k) and lady(a)==lady(k) and (not IN(k) or P.P[a][12]!='g') and fame(a)>=8]
+def rivals(k): return [a for a in sorted(P.P if IN(k) else U.P,key=lambda a:(-fame(a),a)) if a!=k and sport(a)==sport(k) and lady(a)==lady(k) and (not IN(k) or P.P[a][12] in'fm') and fame(a)>=8 and (off(a).get('born') or [0])[0]<1994]
 # ---------- plates
 RED='#a3241d';Q=dict
 def post(title,text,tags): return Q(title=title[:95],text=text,tags=' '.join(dict.fromkeys(tags)))
 TAG=lambda s:'#'+re.sub(r'[^A-Za-z0-9]','',__import__('unicodedata').normalize('NFKD',s).encode('ascii','ignore').decode())
 SPT=dict(soccer=['#soccer','#football'],nba=['#nba','#basketball'],nfl=['#nfl','#americanfootball'],boxing=['#boxing','#boxinghistory'],tennis=['#tennis','#grandslam'])
-def tags(ks,sp,x=()): return ([*x]+[TAG(sn(k)) if k in P.P or k in U.P else TAG(C.look(k)['n'].title()) for k in ks[:2]]+SPT[sp]+['#sportshistory','#goat'])[:5]
+def tags(ks,sp,x=()): return ([*x]+[TAG(sn(k)) if k in P.P or k in U.P else '#'+re.sub(r'\W','',re.sub('^the ','',clname(k))) for k in ks[:2]]+SPT[sp]+['#sportshistory','#goat'])[:5]
 SRC='Numbers: Wikipedia.'
 ACT=dict(f=['celebrate:1.4','point:.8','juggle:.5','celebrate:.8','dribble:.3','hips:1'],m=['juggle:.5','point:.8','cross:1','hips:1','celebrate:1.4'],d=['cross:1','hips:1','point:.8','celebrate:1.4'],g=['cross:1','hips:1','celebrate:1.4'])
 def act(k,t,calm=0):
     L=['cross:1','hips:1','stand:.4'] if calm or not IN(k) else ACT[P.P[k][12]]
     if not IN(k) and not calm: L=['celebrate:1.4','cross:1','hips:1','point:.8']
     a,b=pick(L,t+k).split(':');return Q(act=a,t=float(b))
+one=lambda l,v:l if v!=1 else re.sub(r'(CUP|TITLE|BOWL|LEAGUE|SHIELD|FINAL|MVP|SEASON|MEDAL|GOLD|AWARD|CHAMPIONSHIP|GRAND SLAM|D’OR|WIMBLEDON|OPEN)S\b',r'\1',l)
 def pl_n(t):
     _,k,s=t.split(':');q=stats(k);v=q[s];f=ST[sport(k)][s][2];a=against(k,s,t)
     head=a[1] if a else unique(k,s)
@@ -130,19 +131,25 @@ def clubduel(t,a,b):
 def kitof(name):
     for D in(C.C,C.F):
         for k,r in D.items():
-            if name.lower() in(r[1].lower(),r[2].lower().replace('the ',''),r[3].lower()) or re.fullmatch(r[6],name): return C.look(k)['kit']
+            if name.lower() in(r[1].lower(),r[3].split()[-1].lower() if D is C.F else '',r[2].lower().replace('the ',''),r[3].lower()) or re.fullmatch(r[6],name): return C.look(k)['kit']
     return None
+NICK=set('HAWKS CELTICS NETS HORNETS BULLS CAVALIERS MAVERICKS NUGGETS PISTONS WARRIORS ROCKETS PACERS CLIPPERS LAKERS GRIZZLIES HEAT BUCKS TIMBERWOLVES PELICANS KNICKS THUNDER MAGIC 76ERS SUNS BLAZERS KINGS SPURS RAPTORS JAZZ WIZARDS SUPERSONICS BULLETS ROYALS LYNX ACES MERCURY LIBERTY FEVER SKY STORM DREAM SPARKS MYSTICS CARDINALS FALCONS RAVENS BILLS PANTHERS BEARS BENGALS BROWNS COWBOYS BRONCOS LIONS PACKERS TEXANS COLTS JAGUARS CHIEFS RAIDERS CHARGERS RAMS DOLPHINS VIKINGS PATRIOTS SAINTS GIANTS JETS EAGLES STEELERS 49ERS SEAHAWKS BUCCANEERS TITANS COMMANDERS OILERS'.split())
 def path(k):
     o=[]
     for c,a,b,loan,*_ in stats(k)['path']:
-        if loan or re.search(r'\bII\b|\bB$|Castilla|reserve|U-?\d\d|Mega|Academy',c): continue
+        if loan or re.search(r'\bII\b|\bB$|\b2$|\bC$|Castilla|[Rr]eserve|U-?\d\d|Academy',c): continue
+        if not IN(k):
+            u=c.upper().split()[-1]
+            if u not in NICK: continue
+            c='Trail Blazers' if u=='BLAZERS' else c.split()[-1]
+        if o and (o[-1][2] or a)<a-9 and IN(k): break   # a farewell game years later is no station of a career
         if o and o[-1][0]==c: o[-1][2]=b;continue
         o.append([c,a,b])
     return o
 def pl_g(t):
     k=t.split(':')[1];q=stats(k);R=path(k);sp=sport(k);H=he(k)
     if sp in('soccer','nba','nfl') and not 3<=len(R)<=7: raise ValueError('no telling path')
-    e=lambda y:'' if y is None else f'{y%100:02d}' if y>=2000 or y<2000 else '';pr=[[c.replace('New York Cosmos','NY Cosmos').upper(),f'{a}–{e(b)}' if a!=b else str(a),kitof(c) or Q(a=['#e6d3a8','#dcc9a2'][i%2],b='#e6d3a8',p='plain')] for i,(c,a,b) in enumerate(R)]
+    e=lambda a,b:'' if b is None else f'{b%100:02d}' if a//100==b//100 else str(b);pr=[[c.replace('New York Cosmos','NY Cosmos').upper(),f'{a}–{e(a,b)}' if a!=b else str(a),kitof(c) or Q(a=['#e6d3a8','#dcc9a2'][i%2],b='#e6d3a8',p='plain')] for i,(c,a,b) in enumerate(R)]
     cl=[]
     if IN(k):
         cl.append([COUNTRY(k).upper(),f'{H} played {q["ic"]} games for this country'+(f' and scored {q["ig"]} goals.' if P.P[k][12]!='g' and q['ig'] else '.')] if q['ic'] else None)
@@ -160,13 +167,16 @@ def pl_g(t):
     return L,post(f'Who is {H.lower()}?',f'{"Clubs, years, numbers" if len(R)>=3 else "Numbers and years"}, no name. The answer is on the last picture.\n\nAt which clue did you know?\n\n{SRC}',(['#guesstheplayer','#soccerquiz' if sp=='soccer' else '#sportsquiz']+SPT[sp]+['#sportshistory'])[:5])
 def best(k):
     """the number a player is known for"""
+    L=ranked(k)
+    if not L: raise ValueError('no number '+k)
+    return L[0]
+def ranked(k):
     q=stats(k);sp=sport(k);W=dict(wc=lambda v:v*3.2,bo=lambda v:v*2.4,uc=lambda v:v*1.7,wcg=lambda v:v*.45,ig=lambda v:v*.07,ag=lambda v:v*.0105,lg=lambda v:v*.45,ic=lambda v:v*.035,ch=lambda v:v*2.3,mvp=lambda v:v*2.2,pts=lambda v:v/6500,ppg=lambda v:v*.17,ptd=lambda v:v/75,ryd=lambda v:v/2400,cyd=lambda v:v/2300,sk=lambda v:v/18,ko=lambda v:v/9,wn=lambda v:v/16 if sp=='boxing' else v/300,gs=lambda v:v*.8,wk=lambda v:v/45,st=lambda v:v*.33)
     L=[(W[s](q[s]),s) for s in W if s in ST[sp] and q.get(s)]
-    if not L: raise ValueError('no number '+k)
-    return max(L)[1]
+    return [x for _,x in sorted(L,reverse=True)]
 def pl_k(t):
     ks=t.split(':')[1:];sp=sport(ks[0]);R=[];used=[]
-    for k in ks: b=best(k);l=ST[sp][b][0];R.append([fnum(stats(k)[b],ST[sp][b][2]),l])
+    for k in ks: b=best(k);l=one(ST[sp][b][0],stats(k)[b]);R.append([fnum(stats(k)[b],ST[sp][b][2]),l])
     h=pick(['You keep one.','One stays.','Only one stays.','Pick one.'],t);same=IN(ks[0]) and len({P.P[k][3] for k in ks})==1
     return [Q(lay='keep',who=[look(k) for k in ks],head=h,rows=R,acts=[act(k,t,1) for k in ks])],post(f'{sn(ks[0])}, {sn(ks[1])} or {sn(ks[2])}?',f'{nm(ks[0])}, {nm(ks[1])}, {nm(ks[2])}. '+(f'Three from {the(COUNTRY(ks[0]))}, ' if same else 'Three legends, ')+'one place in your team.\n\nWho stays, and why?\n\n'+SRC,tags(ks,sp))
 def pl_c(t):
@@ -176,78 +186,99 @@ def pl_c(t):
     if k in C.N: L=[('wf','WORLD CUP FINALS'),('ww','WORLD CUP GAMES WON'),('wg','WORLD CUP GOALS'),('ct','CONTINENTAL TITLES'),('wp','WORLD CUPS PLAYED')];head=('World Cups won' if q['wt'] else 'games at World Cups') if big!=1 else 'World Cup won'
     elif k in C.F: L=[('ch','NBA TITLES' if sp=='nba' else 'SUPER BOWLS WON'),('fi','NBA FINALS' if sp=='nba' else 'SUPER BOWLS PLAYED'),('mv','MVP SEASONS'),('fm','FINALS MVPS' if sp=='nba' else 'SUPER BOWL MVPS')];head='The first year on this page'
     else: L=[('uc','EUROPEAN CUPS'),('lib','LIBERTADORES'),('mc','MLS CUPS'),('lg','LEAGUE TITLES'),('cu','NATIONAL CUPS'),('ss','SUPPORTERS’ SHIELDS'),('el','EUROPA LEAGUES'),('cc','CONCACAF TITLES'),('cap','SEATS AT HOME')];head='The first year on this page'
-    for s,l in L:
-        if q.get(s): R.append([fnum(q[s]),l.replace('CUPS','CUP').replace('TITLES','TITLE').replace('SUPER BOWLS','SUPER BOWL').replace('WINS','WIN').replace('LEAGUES','LEAGUE').replace('SHIELDS','SHIELD').replace('NBA FINALS','NBA FINAL').replace('MVPS','MVP').replace('SEASONS','SEASON') if q[s]==1 else l])
+    R=[[fnum(q[s]),one(l,q[s])] for s,l in L if q.get(s)]
     if len(R)<2: raise ValueError('too few facts')
     if k in C.N: h=f'{["No","One","Two","Three","Four","Five","Six"][q["wt"]] if q["wt"]<7 else q["wt"]} World Cup{"" if q["wt"]==1 else "s"} won' if q['wt'] else f'{big} games at World Cups'
-    else: h=f'Founded in {big}'
-    a=', '.join(f'{x} {y.lower()}' for x,y in R[:3]).replace('mls','MLS').replace('nba','NBA').replace('mvp','MVP').replace('concacaf','CONCACAF').replace('european','European').replace('super bowl','Super Bowl').replace('world cup','World Cup').replace('europa league','Europa League').replace('libertadores','Copa Libertadores').replace('finals MVPs','Finals MVPs')
-    return [Q(lay='club',club=Q(n=v['n'],kit=v['kit'],since=str(big)),head=h,facts=R[:3])],post(f'{cap(full)}: {h[0].lower()+h[1:] if k not in C.N else h}',f'{cap(full)}. {h}. {cap(a)}.\n\nWhat is the first player you think of?\n\n{SRC}',tags([k],sp,['#'+re.sub(r"\W","",full.replace("the ","").title())]))
+    else: y=datetime.date.today().year;h=f'{y-int(big)} years in the book'
+    a=', '.join(f'{x} {y.lower()}' for x,y in R[:3]).replace('mls','MLS').replace('nba','NBA').replace('mvp','MVP').replace('concacaf','CONCACAF').replace('european cup','European Cup').replace('super bowl','Super Bowl').replace('world cup','World Cup').replace('europa league','Europa League').replace('libertadores','Copa Libertadores').replace('finals MVPs','Finals MVPs')
+    return [Q(lay='club',club=Q(n=v['n'],kit=v['kit'],since=str(big)),head=h,facts=R[:3])],post(f'{cap(full)}: {h}' if k in C.N else f'{cap(full)}: founded in {big}',f'{cap(full)}'+(f'. {h}. ' if k in C.N else f', founded in {big}. ')+f'{cap(a)}.\n\nWhat is the first player you think of?\n\n{SRC}',tags([k],sp))
 cap=lambda s:s[:1].upper()+s[1:]
-# ---------- lists. Every one is complete: the names behind the first five can not be missing from our tables
-def club_top(D,s,f=lambda k:True): return lambda:[(C.look(k)['n'],stats(k)[s],C.look(k)['kit'],k) for k in D if f(k) and stats(k).get(s)]
-def ppl_top(D,s,f=lambda k:True): return lambda:[(look(k)['n'],stats(k)[s],look(k)['kit'],k) for k in D if f(k) and stats(k).get(s) is not None]
-def list_top(box,ex=()): return lambda:[(n.split()[-1].upper() if n.count(' ') and n not in FULLN else FULLN.get(n,n).upper(),v,next((look(k)['kit'] for k in P.P if P.P[k][2].split(' (')[0]==n),None),next((k for k in P.P if P.P[k][2].split(' (')[0]==n),None)) for n,v in (stats('messi') and S.box('lists')['people']['v'][box]).items()]
-FULLN={'Marco van Basten':'Van Basten','Gerd Müller':'Gerd Müller','Alfredo Di Stéfano':'Di Stéfano','Ronaldo':'R9 Ronaldo','Cristiano Ronaldo':'Ronaldo','Just Fontaine':'Just Fontaine','Thomas Müller':'Thomas Müller'}
-men=lambda k:not lady(k);LEAGUE=lambda l:lambda k:C.C[k][5]==l
-TOP={ # id: (headline, small print, rows, sport, format)
- 'eurocups':('Most European Cups','Champions League and the European Cup before it',club_top(C.C,'uc'),'soccer'),'eurofinals':('Most European Cup finals','Finals played, won or lost',club_top(C.C,'uf'),'soccer'),'uclwins':('Most wins in the Champions League','Games won, the European Cup included',club_top(C.C,'uw'),'soccer'),'supercups':('Most European Super Cups','',club_top(C.C,'sc'),'soccer'),
- 'england':('Most league titles in England','',club_top(C.C,'lg',LEAGUE('en')),'soccer'),'spain':('Most league titles in Spain','',club_top(C.C,'lg',LEAGUE('es')),'soccer'),'mlscups':('Most MLS Cups','',club_top(C.C,'mc',LEAGUE('us')),'soccer'),
- 'worldcups':('Most World Cups','Men’s World Cups',club_top(C.N,'wt'),'soccer'),'wcfinals':('Most World Cup finals','Finals played, won or lost',club_top(C.N,'wf'),'soccer'),'wcgoals':('Most World Cup goals by a country','Men’s World Cups',club_top(C.N,'wg'),'soccer'),'wcwins':('Most World Cup games won','Men’s World Cups',club_top(C.N,'ww'),'soccer'),
- 'ballon':('Most Ballon d’Ors','The award for the best player in the world',list_top('bo'),'soccer'),'wcscorers':('Most World Cup goals by a player','Men’s and women’s World Cups',list_top('wg'),'soccer'),'uclscorers':('Most Champions League goals','European Cup goals included',list_top('ug'),'soccer'),
- 'nbatitles':('Most NBA titles by a team','',club_top(C.F,'ch',lambda k:C.F[k][4]=='nba'),'nba'),'nbafinals':('Most NBA Finals by a team','Finals played, won or lost',club_top(C.F,'fi',lambda k:C.F[k][4]=='nba'),'nba'),'superbowls':('Most Super Bowls won by a team','',club_top(C.F,'ch',lambda k:C.F[k][4]=='nfl'),'nfl')}
+# ---------- lists. They come whole from the pages that keep them (tops.py), four more from our complete tables of clubs
+import tops as T
+PROPER="UEFA Cup|UEFA Super Cups|European Cups|MLS Cup|NBA Finals|World Cup|World Cups|Champions League|Super Cup|European|Europa League|Europa Leagues|Europe|Euros|Libertadores|Premier League|La Liga|Grand Slam|Super Bowl|Super Bowls|Ballon d’Ors|Golden Shoes|MLS Cups|MLS|NBA|NFL|MVPs|MVP|UEFA|DFB-Pokal|Copa del Rey|Copa América|FA Cups|Liga MX|English|Spanish|Italian|German|French|Portuguese|Dutch|Argentine|Brazilian|North \\+ Central America|Club World Cups|Women’s|AP"
+def sc(l):
+    """the label of a list in normal letters"""
+    l=l.lower().replace("'",'’')
+    for p in sorted(PROPER.split('|'),key=lambda p:len(p)): l=re.sub(r'(?<![\w’])'+p.lower()+r'(?![\w])',p.replace('\\',''),l)
+    return l.replace('club World Cups','Club World Cups').replace('North + Central America','North and Central America')
+HEAD=dict(eng='Most league titles in England',spa='Most league titles in Spain',ita='Most league titles in Italy',ger='Most league titles in Germany',fra='Most league titles in France',por='Most league titles in Portugal',ned='Most league titles in the Netherlands',arg='Most league titles in Argentina',bra='Most league titles in Brazil',mex='Most league titles in Mexico',liberta='Most Copa Libertadores titles',concacaf='Most CONCACAF Champions Cups',intgoals='Most goals for a national team',wintgoals='Most goals for a national team',intcaps='Most games for a national team',wcwteam='Most goals at Women’s World Cups',wcwomen='Most goals at Women’s World Cups',wcteamgoals='Most World Cup goals by a country',nbatitles='Most NBA titles by a team',sbteam='Most Super Bowls by a team',ucltitles='Most European Cups',mlscup='Most MLS Cups',supercup='Most European Super Cups',cwc='Most Club World Cups',nbalost='Most NBA Finals lost',fees='The biggest transfer fees',stad='The biggest soccer stadiums',ballonc='Ballon d’Ors by country',ballonk='Most Ballon d’Ors won at one club',nba1game='Most points in one NBA game',uclseason='Most Champions League goals in one season',mlsseason='Most MLS goals in one season',wkmrow='Most weeks in a row at number one',uclnation='European Cups by country',plhatclub='Most Premier League hat tricks by a club',uclwins='Most European Cups as a player',uclassists='Most assists in the Champions League',plpens='Most penalties scored in the Premier League',plfree='Most free kick goals in the Premier League',plclean='Most clean sheets in the Premier League',plhat='Most Premier League hat tricks',ucllost='Most European Cup finals lost',wcfinals='Most goals in World Cup finals',eurogoals='Most goals at the Euros',euro='Most European Championships',hwdef='Most title defenses in one reign',nflmvp='Most NFL MVP awards',nbamvp='Most NBA MVP awards',nbafmvp='Most NBA Finals MVPs',pokal='Most German Cups',copadelrey='Most Spanish Cups')
+def lists():
+    if not LISTS:
+        for k,r in T.L.items():
+            if k in('boxko','wtransfer') or len(r)<14: continue
+            lab=sc(r[9]);us=r[1] in('nba','nfl') and k not in HEAD;sb={'wcgames':'','uclwins':'','ballonk':'','liberta':'','wcteampart':'','plclean':'','plpens':'','plfree':'','plhat':'','uclassists':'','wcfinals':'','wcwomen':'','wcwteam':'','supercup':'','mlscup':'','nbatitles':'','sbteam':'','ucllost':'','sblost':'','nbalost':'','concacaf':'','mex':'','bra':'','fees':'In millions of euros','wcteamgoals':'Men’s World Cups','wcteam':'Men’s World Cups','wcteamwins':'Men’s World Cups','wcgoals':'Men’s World Cups','wkmrow':'Men','nflpow':'Quarterbacks','hwdef':'Heavyweights','ucltitles':'Including the Champions League','el':'Including the UEFA Cup','nbastl':'Regular season, since 1973','nbablk':'Regular season, since 1973','nba1game':'The best game of each player'}.get(k);LISTS[k]=(HEAD.get(k) or 'Most '+(('NBA ' if r[1]=='nba' else 'NFL ')+lab if us and not re.search('NBA|NFL|Super',lab) else lab),sb if sb is not None else cap(sc(r[10])) if k not in('stad','uclseason','mlsseason','uclnation','ballonc','nbamvp','nflmvp','plhatclub') else '',lambda k=k:named(T.rows(k),k),r[1],'eur' if k=='fees' else 'n')
+        for k in T.NT:
+            c=C.N[k][2] if k in C.N else None
+            if c: LISTS[k+'.Goals']=(f'Most goals for {the(c)}','Men, all time',lambda k=k:named(T.nation(k,'Goals'),k),'soccer','n');LISTS[k+'.Caps']=(f'Most games for {the(c)}','Men, all time',lambda k=k:named(T.nation(k,'Caps'),k),'soccer','n')
+        for k,h,b,D,q in(('eurofinals','Most European Cup finals','Finals played, won or lost',C.C,'uf'),('clubwins','Most wins in the Champions League','Games won, the European Cup included',C.C,'uw'),('nationfinals','Most World Cup finals','Finals played, won or lost',C.N,'wf'),('nbafinals','Most NBA Finals by a team','Finals played, won or lost',{k:1 for k in C.F if C.F[k][4]=='nba'},'fi')): LISTS[k]=(h,b,lambda D=D,q=q:sorted([(C.look(x)['n'],stats(x)[q],C.look(x)['kit'],x) for x in D if stats(x).get(q)],key=lambda x:-x[1]),'nba' if k=='nbafinals' else 'soccer','n')
+    return LISTS
+LISTS={}
+def named(R,i):
+    """[(name on the plate, value, kit, our key)]"""
+    P1={(P.FULL.get(k) if k not in('r9',) else None) or re.sub(r'\s*\(.*','',P.P[k][2]):k for k in P.P};P1['Luis Suárez']='suarez';U1={U.look(k)['full']:k for k in U.P};o=[];typ=T.L[i][2] if i in T.L else 'p';sp=T.L[i][1] if i in T.L else 'soccer'
+    for n,v in R:
+        k=None
+        if typ=='p': k=(P1 if sp=='soccer' else U1).get(n) or ('r9' if n=='Ronaldo' and sp=='soccer' else None)
+        elif typ!='s': k=next((x for D in(C.C,C.N,C.F) for x,r in D.items() if n in(r[2],r[3],r[2].replace('the ','')) or D is not C.N and re.fullmatch(r[6],n)),None)
+        d=(look(k)['n'] if typ=='p' else C.look(k)['n']) if k else n.upper() if len(n)<=17 or typ!='p' else ' '.join(n.split()[1:]).upper()
+        kt=(look(k) if typ=='p' else C.look(k))['kit'] if k else None;o.append((d,v,kt,k,n))
+    return o
+GOODR=lambda i:not re.search(r'^(fees|stad|uclnation|ballonc|ucllost|nbalost|sblost)$',i)
+men=lambda k:not lady(k);done=lambda k:(off(k).get('born') or [2000])[0]<=1996
 GROUP={} # "five of ours, ranked": says itself that it is a choice
 def groups():
     if GROUP: return GROUP
     for cc in ('br','gb-eng','de','es','fr','nl','ar','it','us'):
         for s,l in(('ag','career goals'),('ig',f'goals for {the(P.COUNTRY[cc])}'),('ic',f'games for {the(P.COUNTRY[cc])}')):
             for w in(0,1):
-                K=[k for k in sorted(P.P,key=lambda k:(-fame(k),k)) if P.P[k][3]==cc and lady(k)==bool(w) and (s=='ic' or P.P[k][12] in'fm')]
+                K=[k for k in sorted(P.P,key=lambda k:(-fame(k),k)) if done(k) and P.P[k][3]==cc and lady(k)==bool(w) and (s=='ic' or P.P[k][12] in'fm')]
                 if len(K)>=5: GROUP[f'{cc}.{s}'+('.w' if w else '')]=(f'Five {"women" if w else "legends"} of {the(P.COUNTRY[cc])}, by {l}','League and national team goals' if s=='ag' else '',K[:5] if s!='ig' else [k for k in K if P.P[k][12]=='f'][:5],s,'soccer')
     era={d:[k for k in sorted(P.P,key=lambda k:(-fame(k),k)) if men(k) and P.P[k][10]==d and P.P[k][12] in'fm'] for d in('1970','1980','1990','2000','2010','2020')}
     for d,K in era.items():
         for s,l in(('ag','career goals'),('ig','goals for their country'),('lg','league titles')):
+            if d=='2020' and s=='lg': continue
             if len(K)>=5: GROUP[f'{d}.{s}']=(f'Five stars of the {d}s, by {l}','League and national team goals' if s=='ag' else '',K[:5],s,'soccer')
     for sp,L in dict(nba=('pts','st','ch','mvp','reb','ast'),nfl=('ptd','pyd','ryd','cyd','ctd','st'),boxing=('ko','wn','kop','fi'),tennis=('gs','wk','ti','wi','uo')).items():
         for w in(0,1):
             for s in L:
                 for part in(0,1):
-                    K=[k for k in sorted(U.P,key=lambda k:(-fame(k),k)) if sport(k)==sp and lady(k)==bool(w)];K=[k for k in K if off(k).get(s) is not None and (off(k)[s] or 0)>0]
+                    K=[k for k in sorted(U.P,key=lambda k:(-fame(k),k)) if done(k) and sport(k)==sp and lady(k)==bool(w)];K=[k for k in K if off(k).get(s) is not None and (off(k)[s] or 0)>0]
                     if s in('ptd','pyd','ryd','cyd','ctd'): K=[k for k in K if off(k)[s]>=dict(ptd=100,pyd=20000,ryd=6000,cyd=6000,ctd=50)[s]]
                     K=K[part*5:part*5+5]
-                    if len(K)==5: GROUP[f'{sp}.{s}'+('.w' if w else '')+('.2' if part else '')]=(f'Five {dict(nba="NBA legends" if not w else "WNBA stars",nfl="NFL greats",boxing="great boxers",tennis="tennis greats")[sp]}, by {ST[sp][s][1].replace("percent of {h} wins by knockout","share of wins by knockout")}','',K,s,sp)
+                    if len(K)==5: GROUP[f'{sp}.{s}'+('.w' if w else '')+('.2' if part else '')]=(f'Five {"more " if part else ""}{dict(nba="NBA legends" if not w else "WNBA stars",nfl="NFL greats",boxing="great boxers",tennis="tennis greats")[sp]}, by {ST[sp][s][1].replace("percent of {h} wins by knockout","share of wins by knockout")}','',K,s,sp)
     return GROUP
 def off(k):
     """the saved reading, for planning only"""
     b=S.box('players' if IN(k) else 'us').get(k);return b['v'] if b else {}
+nameof=lambda x:sn(x[3]) if x[3] in P.P or x[3] in U.P else clname(x[3]) if x[3] else x[4]
+val=lambda v,f:f'€{v:g}M' if f=='eur' else fnum(v,f)
 def pl_t(t):
-    i=t.split(':',1)[1];n=5
-    if i in TOP: head,sub,f,sp=TOP[i];L=[x for x in f() if x[1]];fm='n'
-    else: head,sub,K,s,sp=groups()[i];L=ppl_top(K,s)();fm=ST[sp][s][2]
-    L.sort(key=lambda x:-x[1]);R=L[:n]
-    if len(R)<5 and not(i=='mlscups' and len(R)>=4): raise ValueError('list too short')
-    more=[x for x in L[n:] if x[1]==R[-1][1]];sub=(sub+'. ' if sub and more else sub)+(f'{len(more)} more with {fnum(R[-1][1],fm)}' if more else '')
-    who=R[0][3] if R[0][3] in P.P or R[0][3] in U.P else None;cloth=all(x[2] for x in R);lay=pick(['stack','ribbons'] if cloth else ['stack','table'],t) if who else pick(['ribbons','stack'],t)
-    if lay=='ribbons': rs=[[x[0],fnum(x[1],fm),float(x[1]),x[2]] for x in R]
-    else: rs=[[x[0],fnum(x[1],fm)] for x in R]
-    a=act(who,t) if who else {};return [Q(lay=lay,head=head,sub=sub,rows=rs,who=[look(who)] if who else [],**a)],post(head,f'{head}. '+' '.join(f'{j+1}. {x[0].title() if x[3] not in P.P and x[3] not in U.P else sn(x[3])} {fnum(x[1],fm)}.' for j,x in enumerate(R)).replace('Fc','FC')+('' if i in TOP else ' Our choice of five, ranked by one number.')+f'\n\n{"Who will be number one in ten years?" if i in TOP else "Who is missing from this page?"}\n\n{SRC}',tags([x[3] for x in R if x[3]],sp))
+    i=t.split(':',1)[1];own=i in groups()
+    if not own: head,sub,f,sp,fm=lists()[i];L=[x for x in f() if x[1]]
+    else: head,sub,K,s,sp=groups()[i];fm=ST[sp][s][2];L=[(look(k)['n'],stats(k)[s],look(k)['kit'],k,nm(k)) for k in K if stats(k).get(s)];sub='Our choice of five'+(', '+sub[0].lower()+sub[1:] if sub else '')
+    L.sort(key=lambda x:-x[1]);R=L[:5]
+    if len(R)<5 or not R[-1][1]: raise ValueError('list too short')
+    more=[x for x in L[5:] if x[1]==R[-1][1]];sub=(sub+'. ' if sub and more else sub)+(f'{len(more)} more with {val(R[-1][1],fm)}.' if more and len(L)<14 else 'Others have as many as number five.' if more else '')
+    k=R[0][3];who=k if k in P.P or k in U.P else None;cloth=all(x[2] for x in R);lay=pick((['ribbons','ribbons'] if cloth else [])+['stack','stack','table'],t)
+    rs=[[x[0],val(x[1],fm)]+([float(x[1]),x[2]] if lay=='ribbons' else []) for x in R];a=act(who,t) if who else {}
+    return [Q(lay=lay,head=head,sub=sub,rows=rs,who=[look(who)] if who else [],prop={'nba':'basketball','nfl':'gridball','tennis':'racket','boxing':'glove'}.get(sp,'cup') if not who else None,**a)],post(head+(f' ({sub.split(",")[0].split(".")[0].lower()})' if re.match('(Wom|M)en',sub) else ''),f'{head}.\n\n'+'\n'.join(f'{j+1}. {cap(nameof(x))} {val(x[1],fm)}' for j,x in enumerate(R))+('' if not own else '\n\nOur choice of five, ranked by one number.')+f'\n\n{"Which name surprised you?" if not own else "Who is missing from this page?"}\n\n{SRC}',tags([x[3] for x in R if x[3]],sp))
 def pl_r(t):
-    i=t.split(':')[1];head,sub,f,sp=TOP[i];L=sorted([x for x in f() if x[1]],key=lambda x:-x[1]);a,b=L[0],L[1]
-    if a[1]==b[1]: raise ValueError('two at the top')
-    name=lambda x:sn(x[3]) if x[3] in P.P or x[3] in U.P else clname(x[3]) if x[3] else x[0].title();who=a[3] if a[3] in P.P or a[3] in U.P else None
-    return [Q(lay='record',head=f'{cap(name(a))}. Nobody has more.',big=fnum(a[1]),unit=re.sub(r'^Most ','',head).upper().split(' BY A ')[0].split(' WON BY')[0],line=f'Next is {name(b)} with {fnum(b[1])}.',who=[look(who)] if who else [],prop='cup' if not who else None,**(act(who,t,1) if who else {}))],post(f'{head}: {name(a)}',f'{head}: {name(a)} with {fnum(a[1])}. Next is {name(b)} with {fnum(b[1])}.\n\nDoes this record ever fall?\n\n{SRC}',tags([a[3]] if a[3] else [],sp))
+    i=t.split(':')[1];head,sub,f,sp,fm=lists()[i];L=sorted([x for x in f() if x[1]],key=lambda x:-x[1]);a,b=L[0],L[1]
+    if not GOODR(i) or a[1]<b[1]*1.08 or not head.startswith('Most '): raise ValueError('no lonely record')
+    k=a[3];who=k if k in P.P or k in U.P else None;u=re.sub(r'^Most ','',head);yr=next((x[1] for x in re.finditer(r'(?i)(since \d+|men|women)',sub)),'')
+    return [Q(lay='record',head=f'{cap(nameof(a))}. Nobody has more.',big=val(a[1],fm),unit=(u+(f', {yr}' if yr and yr.lower() not in u.lower() else '')).upper(),line=f'Next is {nameof(b)} with {val(b[1],fm)}.',who=[look(who)] if who else [],prop='cup' if not who else None,**(act(who,t,1) if who else {}))],post(f'{head}: {nameof(a)}',f'{head}: {nameof(a)} with {val(a[1],fm)}. Next is {nameof(b)} with {val(b[1],fm)}.\n\nDoes this record ever fall?\n\n{SRC}',tags([k] if k else [],sp))
 # ---------- one fact, only when the numbers prove it
 def facts(k,q):
     """{key: (headline, line)} from one reading. The same rules plan the year (saved reading) and make the plate (live reading)"""
-    o={};sp=sport(k);H,h=he(k),his(k);n=sn(k);f=nm(k);pa=[x for x in q.get('path') or [] if not x[3]];y=q.get('born');names=[x[0] for x in pa];end=pa[-1][2] if pa else None
+    o={};sp=sport(k);H,h=he(k),his(k);n=sn(k);f=nm(k);pa=[[re.sub(r'\s*\(.*','',x[0]),*x[1:]] for x in q.get('path') or [] if not x[3]];y=q.get('born');names=[x[0] for x in pa];end=pa[-1][2] if pa else None
     if sp=='soccer':
         if len(set(names))==1 and pa[0][2] and pa[0][2]-pa[0][1]>=10: o['one']=(f'{pa[0][2]-pa[0][1]} years. One club.',f'{f} played league soccer only for {names[0]}, {pa[0][1]} to {pa[0][2]}'+(f', {q["ca"]} games.' if q.get('ca') else '.'))
         if len(set(names))>=8: o['many']=(f'{len(set(names))} clubs. One career.',f'{f} played for {names[0]} first and {names[-1]} last.')
-        if pa and y and pa[0][1]-y[0]<=16 and fame(k)>=8: o['kid']=(f'A pro in the year {h} classmates turned {pa[0][1]-y[0]}.',f'{f}, born in {y[0]}, joined the first team of {names[0]} in {pa[0][1]}.')
-        if pa and end and end-pa[0][1]>=20: o['long']=(f'{end-pa[0][1]} years between the first season and the last.',f'{f} started at {names[0]} in {pa[0][1]} and stopped in {end}.')
+        if pa and y and pa[0][1]-y[0]<=16 and fame(k)>=8: o['kid']=(f'In a first team the year {H.lower()} turned {pa[0][1]-y[0]}.',f'{f}, born in {y[0]}, joined the first team of {names[0]} in {pa[0][1]}.')
+        if pa and end and 20<=end-pa[0][1]<=30: o['long']=(f'{end-pa[0][1]} years between the first season and the last.',f'{f} started at {names[0]} in {pa[0][1]} and stopped in {end}.')
         if q.get('ht') and q['ht']<=1.702 and q.get('ig') is not None and fame(k)>=8: o['small']=(f'{feet(q["ht"])[1]}. A giant anyway.',f'{f} scored {q["cg"]+q["ig"]} goals for club and country.' if q.get('cg') and q['cg']+q['ig']>80 else f'{f} played {q["ic"]} games for {the(COUNTRY(k))}.')
         if q.get('ht') and q['ht']>=1.93: o['tall']=(f'{feet(q["ht"])[1]} tall.',f'{f} played {q["ic"]} games for {the(COUNTRY(k))}'+(f' and scored {q["ig"]} goals.' if q.get('ig') else '.'))
-        if q.get('wc')==0 and fame(k)>=8.8 and not lady(k) and end and y[0]<1988: o['nocup']=(f'{n} never won a World Cup.',f'{f} still scored {q["cg"]+q["ig"]} goals for club and country.' if q.get('cg') and P.P[k][12]=='f' else f'{f} still played {q["ic"]} games for {the(COUNTRY(k))}.')
+        if q.get('wc')==0 and fame(k)>=8.8 and not lady(k) and end and y[0]<1988: o['nocup']=(f'{n} never won a World Cup.',f'{H} still scored {q["cg"]+q["ig"]} goals for club and country.' if q.get('cg') and P.P[k][12]=='f' else f'{H} still played {q["ic"]} games for {the(COUNTRY(k))}.')
         if P.P[k][12]=='d' and q.get('cg') and q['cg']+q['ig']>=60: o['back']=(f'A defender with {q["cg"]+q["ig"]} goals.',f'{f}, {q["cg"]} in league games and {q["ig"]} for {the(COUNTRY(k))}.')
         if q.get('ic',0)>=150: o['caps']=(f'{q["ic"]} games for one country.',f'{f} played them all for {the(COUNTRY(k))}.')
         if lady(k) and q.get('ig',0)>=80: o['her']=(f'{q["ig"]} goals for {the(COUNTRY(k))}.',f'{f} scored them in {q["ic"]} games.')
@@ -256,11 +287,11 @@ def facts(k,q):
             top=max(pa,key=lambda x:x[5])
             if top[5]>=150: o['home']=(f'{top[5]} league goals for one club.',f'{f} scored them for {top[0]} in {top[4]} games, from {top[1]}'+(f' to {top[2]}.' if top[2] else ' on.'))
     if sp in('nba','nfl'):
-        if q.get('pick') and q['pick']>=9 and sp=='nba' or q.get('pick') and q['pick']>=30: v=int(q['pick'])-1;o['late']=(f'{v} players were picked before {n}.',f'{f} was number {v+1} in the draft'+(f' and won {q["ch"]} '+('title' if q['ch']==1 else 'titles')+'.' if q.get('ch') else f' and became an All-Star.' if sp=='nba' and q.get('st') else '.'))
+        if q.get('pick') and q['pick']>=9 and sp=='nba' or q.get('pick') and q['pick']>=30: v=int(q['pick'])-1;o['late']=(f'{v} players were picked before {n}.',f'{f} was number {v+1} in the draft'+(f' and won {["","a title","two titles","three titles","four titles","five titles","six titles","seven titles"][q["ch"]]}.' if q.get('ch') else f' and became an All-Star.' if sp=='nba' and q.get('st') else '.'))
         if len(set(names))==1 and pa[0][2] and pa[0][2]-pa[0][1]>=10: o['one']=(f'{pa[0][2]-pa[0][1]} years. One team.',f'{f} played only for the {names[0]}, {pa[0][1]} to {pa[0][2]}.')
         if q.get('ht') and sp=='nba' and not lady(k) and q['ht']<=1.88: o['small']=(f'{feet(q["ht"])[1]} in a league of giants.',f'{f}, {q["st"]} times an All-Star.')
         if q.get('ht') and sp=='nba' and q['ht']>=2.13: o['tall']=(f'{feet(q["ht"])[1]} tall.',f'{f}, {q["st"]} times an All-Star.')
-        if q.get('ch',1)==0 and fame(k)>=8.5 and end: o['noring']=(f'{n} never won a ring.',f'{f} still made {q["st"]} '+('All-Star' if sp=='nba' else 'Pro Bowl')+' teams.')
+        if q.get('ch',1)==0 and fame(k)>=8.5 and end: o['noring']=(f'{n} never won a ring.',f'{H} still made {q["st"]} '+('All-Star' if sp=='nba' else 'Pro Bowl')+' teams.')
         if q.get('ch',0)>=4: o['rings']=(f'{q["ch"]} rings.',f'{f} won {q["ch"]} '+('NBA titles.' if sp=='nba' else 'Super Bowls.'))
     if sp=='boxing':
         if q.get('lo')==0 and q.get('fi'): o['zero']=(f'{int(q["fi"])} fights. No losses.',f'{f} won {int(q["wn"])} of them, {int(q["ko"])} by knockout.')
@@ -273,7 +304,7 @@ def facts(k,q):
         if q.get('ti') and q['ti']>=60: o['many']=(f'{int(q["ti"])} singles titles.',f'{f}, {q["gs"]} of them at Grand Slams.')
     return o
 def pl_f(t):
-    _,k,x=t.split(':');a,b=facts(k,stats(k))[x];return [Q(lay='fact',v=seed(t)%2,who=[look(k)],head=a,line=b,**act(k,t))],post(f'{sn(k)}: {a}',f'{a} {b}\n\n{pick(["What do you remember first?","Did you know that?","Who comes close today?"],t)}\n\n{SRC}',tags([k],sport(k)))
+    _,k,x=t.split(':');a,b=facts(k,stats(k))[x];return [Q(lay='fact',v=seed(t)%2,who=[look(k)],head=a,line=b,**act(k,t))],post(a if sn(k) in a else f'{sn(k)}: {a}',f'{a} {b}\n\n{pick(["What do you remember first?","Did you know that?","Who comes close today?"],t)}\n\n{SRC}',tags([k],sport(k)))
 # ---------- on this day: finals and birthdays. Dates are kept here for planning, everything else is read live and the date must agree
 MO='January February March April May June July August September October November December'.split()
 YR=lambda s:[tuple(x.split(':')) for x in s.split()]
@@ -315,7 +346,7 @@ def pl_o(t):
     if t.startswith('o:b:'):
         k=t.split(':')[2];q=stats(k);y,m,d=q['born'];b=best(k)
         if (m,d)!=tuple((off(k).get('born') or [0,m,d])[1:]): raise ValueError('birthday changed')
-        l=f'{nm(k)}. {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)}.';h=f'{sn(k)} was born on this day.' ;return [Q(lay='date',day=str(d),month=MO[m-1].upper(),year=str(y),who=[look(k)],head=h,line=l,**act(k,t))],post(f'{MO[m-1]} {d}, {y}: {sn(k)}',f'On this day in {y}: {nm(k)} was born. {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)} followed.\n\nWhat was the best moment?\n\n{SRC}',tags([k],sport(k),['#onthisday']))
+        l=f'{nm(k)}. {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)}.';h=f'{sn(k)} was born on this day.' ;return [Q(lay='date',day=str(d),month=MO[m-1].upper(),year=str(y),who=[look(k)],head=h,line=l,**act(k,t))],post(f'{MO[m-1]} {d}, {y}: {sn(k)}',f'On this day in {y}, {nm(k)} was born. The number that stands out today: {fnum(q[b],ST[sport(k)][b][2])} {words(k,b)}.\n\nWhat was the best moment?\n\n{SRC}',tags([k],sport(k),['#onthisday']))
     p=t[2:].replace('_',' ').replace('~',"'").replace('Copa America','Copa América');D=days()[p];v=S.saved('matches',p,lambda:match(S.read('w',p)),lambda o,n,a:(n,n));y,m,d=v['d'];sb=p.startswith('Super')
     if (y,m,d)!=tuple(D): raise ValueError('the date does not agree '+p)
     (a,b),(x,z)=v['t'],v['s'];w=re.search(r'(\S.*?) won (\d+[–-]\d+) on penalties',re.sub(r'^After [\w ]*?extra time\s*','',v['x']))
@@ -330,7 +361,7 @@ def pl_o(t):
     if x==z: h=f'{cap(the(wn))} win it on penalties.';ln2=f'{name} final in {v["ci"]}: {A}–{B} against {the(ln)}, then {w[2]} in the shootout.'
     elif sb: h=f'{wn} {"win" if wn=="Washington" else "win"} {name}.' if wn=='Washington' else f'The {nick(wn)} win {name}.';ln2=f'{A}–{B} against {"the " if ln!="Washington" else ""}{ln}.'+(f' {v["at"]:,} people watched it in {v["ci"]}.' if v['at'] and v['ci'] else '')
     else: h=f'{cap(the(wn))} beat {the(ln)} {A}–{B}.';ln2=f'{name} final, {v["ci"]}'+(', after extra time.' if et else '.')+(f' {v["at"]:,} people were in the stadium.' if v['at'] and v['at']>9999 else '')
-    return [Q(lay='date',day=str(d),month=MO[m-1].upper(),year=str(y),kit=wk,head=h,line=ln2,prop='cup' if not sb else 'gridball')],post(f'{MO[m-1]} {d}, {y}: {h}',f'On this day in {y}: {h} {ln2}\n\nWhere does this final rank for you?\n\n{SRC}',(['#onthisday']+([TAG(clname(wi).replace('the ','').title())] if wi else [])+SPT['nfl' if sb else 'soccer']+['#sportshistory'])[:5])
+    return [Q(lay='date',day=str(d),month=MO[m-1].upper(),year=str(y),kit=wk,head=h,line=ln2,prop='cup' if not sb else 'gridball')],post(f'{MO[m-1]} {d}, {y}: {h}',f'On this day in {y}: {h} {ln2}\n\nWhere does this final rank for you?\n\n{SRC}',(['#onthisday']+(['#'+re.sub(r'\W','',re.sub('^the ','',clname(wi)))] if wi else [])+SPT['nfl' if sb else 'soccer']+['#sportshistory'])[:5])
 def pl_x(t):
     """the verdict of a reel of the last days, told by its own film file"""
     r=t[2:];n='x'+hashlib.md5(r.encode()).hexdigest()[:8]
@@ -375,12 +406,14 @@ def plan1(o,keep,off0):
             for s,a,b in c:
                 u=int(not IN(a))
                 if cnt.get(a,0)>=5 or cnt.get(b,0)>=5 or n[u]>=(60 if u else 120): continue
-                if add(f'd:{a}:{b}',[a,b],s/2): cnt[a]=cnt.get(a,0)+1;cnt[b]=cnt.get(b,0)+1;n[u]+=1
+                R=rows(a,b,5,f'd:{a}:{b}');z=min(sum(q[3]==w for q in R) for w in'ab')
+                if z and add(f'd:{a}:{b}',[a,b],s/2-.4+.4*z): cnt[a]=cnt.get(a,0)+1;cnt[b]=cnt.get(b,0)+1;n[u]+=1
         E_=[*C.DERBY,('manutd','real'),('barca','bayern'),('ajax','milan'),('juve','real'),('chelsea','mancity'),('boca','river'),('liverpool','milan'),('n_ar','n_br'),('n_br','n_de'),('n_es','n_it'),('n_en','n_fr'),('n_ar','n_uy'),('n_mx','n_us'),('n_de','n_it'),('n_nl','n_pt'),('celtics','lakers'),('bulls','warriors'),('heat','knicks'),('sanant','bulls'),('cowboys','niners'),('steelers','patriots'),('chiefs','packers'),('giants','eagles'),('america','chivas'),('miami','galaxy')]
         for a,b in dict.fromkeys(tuple(x) for x in E_): add(f'd:{a}:{b}',[a,b],(C.fame(a)+C.fame(b))/2+.3,'soccer' if a not in C.F else C.F[a][4])
         for k in [*C.C,*C.N,*C.F]: add(f'c:{k}',[k],C.fame(k),C.F[k][4] if k in C.F else 'soccer')
-        for i in TOP: add(f't:{i}',[],9.6,TOP[i][3]);add(f'r:{i}',[],9.4,TOP[i][3])
-        for i,g in groups().items(): add(f't:{i}',[],8.7-.6*i.endswith('.2'),g[4])
+        for i,l in lists().items():
+            w=C.fame(i.split('.')[0])-1.1 if '.' in i else 9.6-.4*(i in('por','ned','arg','bra','fra','pokal','copa','hwdef','plpens'));add(f't:{i}',[],w,l[3]);add(f'r:{i}',[],w-.1,l[3])
+        for i,g in groups().items(): add(f't:{i}',[],8.2-.4*i.endswith('.2'),g[4])
         c=[]
         for x in itertools.combinations([k for k in A if fame(k)>=8.3 and not(IN(k) and P.P[k][12]=='g')],3):
             if len({sport(k) for k in x})>1 or len({lady(k) for k in x})>1: continue
@@ -420,7 +453,7 @@ def choose(used,recent,today=None):
         return x['w']*1.5+2.2*lack-14*(x['kind'] in last)-9*len(set(x['who'])&seen)-4*len(set(x['who'])&reel)-7*((x['sport']!='soccer')!=us)+(seed(x['t']+str(today))%100)/60
     L=[x for x in L if val(x)>-40];L.sort(key=lambda x:-val(x));return (O[:2] if cnt['x']==0 or 'x' not in last else [])+L
 def make(t,i,no=1):
-    pics,cap_=MAKE[t[0]](t)
+    pics,cap_=MAKE[t[0]](t);cap_={k:re.sub(r'\.\.(?!\.)','.',v) for k,v in cap_.items()};cap_['title']=cap(cap_['title'])
     for j,p in enumerate(pics): p.update(seed=(seed(t)+j*13)%9999,plate=no)
     os.makedirs(f'{HERE}/out',exist_ok=True);json.dump(pics,open(f'{HERE}/out/{i}.pics.json','w'),ensure_ascii=False)
     subprocess.run(['node','scripts/brand.mjs','card',i],check=True,cwd=HERE,timeout=1500)
