@@ -1,0 +1,6 @@
+node_modules/
+out/
+*.onnx
+*.bin.tmp
+voices-v1.0.bin
+__pycache__/
