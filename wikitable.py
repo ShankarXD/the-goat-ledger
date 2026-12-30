@@ -1,5 +1,5 @@
 """Reads ranking tables from Wikipedia lists: plain rows of text, with merged cells filled in."""
-import json,re,urllib.parse
+import functools,re
 from html.parser import HTMLParser
 import sources as S
 class P(HTMLParser):
@@ -31,11 +31,9 @@ class P(HTMLParser):
         q=s.st[-1]
         if s.cap: q['cap']+=d
         elif q['rows'] and q['rows'][-1]: q['rows'][-1][-1]['x']+=d
+@functools.lru_cache(maxsize=None)
 def tables(page):
-    import datetime # the page as it stood two days ago: jokes and mistakes in busy lists are usually gone by then
-    d=(datetime.date.today()-datetime.timedelta(days=2)).isoformat()+'T00:00:00Z'
-    o=json.loads(S.get('https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvlimit=1&rvprop=ids&redirects=1&format=json&formatversion=2&rvstart='+d+'&titles='+urllib.parse.quote(page),60))['query']['pages'][0]['revisions'][0]['revid']
-    j=json.loads(S.get(f'https://en.wikipedia.org/w/api.php?action=parse&prop=text&format=json&formatversion=2&disabletoc=1&disableeditsection=1&oldid={o}',60));p=P();p.feed(j['parse']['text']);out=[]
+    p=P();p.feed(S.read('h',page));out=[]
     for q in p.T:
         g={}
         for y,r in enumerate(q['rows']):
