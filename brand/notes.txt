@@ -1,0 +1,8 @@
+BRAND NOTES
+Name: The GOAT Ledger. Tagline: Every legend. Every number. Written down.
+Idea: one antique record book. Reels open it in a stadium at night, pictures ("plates") are its pages.
+Colours: aged ivory #f6eedc, ink #1b1a17, leather green #12452f, spine red #5a1713, gold leaf #f2c25c. Plus ONE kit colour of the subject on each plate.
+Type: Noto Serif Display Black, extra condensed (big words and numbers); Barlow Condensed Bold (labels, small print). Both SIL OFL, in brand/fonts.
+Words: short and plain, "soccer", no slang about losers, no emojis on pictures, at most one in a bio.
+Files: profile.png 1080x1080 (goat fits the round crop, readable at 40 px), cover.png 1640x924 (all words and figures lie in the band that desktops and phones both show).
+Make again: node --stack-size=30000 scripts/goat.mjs (the goat, after ulimit -s unlimited), node scripts/brand.mjs brand (both pictures).

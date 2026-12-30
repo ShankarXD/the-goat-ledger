@@ -1,0 +1,15 @@
+[
+ {
+  "lay": "avatar",
+  "w": 1080,
+  "h": 1080,
+  "file": "profile.png"
+ },
+ {
+  "lay": "cover",
+  "w": 1640,
+  "h": 924,
+  "file": "cover.png",
+  "line": "EVERY LEGEND. EVERY NUMBER. WRITTEN DOWN."
+ }
+]
