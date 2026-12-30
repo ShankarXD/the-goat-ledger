@@ -1,6 +1,7 @@
 """The reels: what to compare, tell or guess, and how. Numbers are fetched when a reel is made.
 topics.py list                      every planned topic as JSON (offline, fast)
 topics.py make <topic> <film>       out/<film>.json with live, checked data (env ENTRY_NO = number of the entry)
+topics.py fresh                     once every morning: new films about what is hot (fresh.py)
 topics.py plan                      builds plan.json
 topic ids: duel:a:b  club:a:b  race:<what>:a-b-c-d  guess:a  story:<name>  top:<list>  rank:<what>:a-b-c-d-e  num:<what>:a"""
 import json,os,re,sys,random,zlib,itertools,datetime
@@ -79,8 +80,8 @@ def pick(o,d,R,n=5):
     if n==5: q=R.choice([[l[0],u[0],l[1],u[1]],[u[0],l[0],u[1],l[1]],[l[0],u[0],u[1],l[1]],[u[0],l[0],l[1],u[1]],[u[1],l[1],l[0],u[0]]])
     else: q=R.choice([[l[0],u[0]],[u[0],l[0]]])
     return win,q+[last]
-HK=[("ONLY ONE CAN WIN","{A} or {B}? Five rounds, and it goes down to the very last one."),("5 ROUNDS. 1 WINNER.","{A} against {B}. No opinions today, only numbers."),("WHO HAS BIGGER NUMBERS?","Everybody has an opinion on {A} and {B}. The numbers have one too."),("LET'S SETTLE THIS","{A} or {B}? Pick one now. No changing your mind later."),("IT GETS VERY CLOSE","{A} against {B}. I promise, you will not know the winner until the end."),("WHO WINS THE LAST ROUND?","{A}, {B}, and a fight that is decided in the last second."),("PICK ONE. RIGHT NOW.","Quick, {A} or {B}? Lock it in, because it gets tight."),("NUMBERS DON'T LIE","Put {A} next to {B}, open the book, and hold your breath."),("WHO WAS REALLY BETTER?","{A} or {B}? Dads and sons have been fighting over this for years.")]
-HC=[("WHICH CLUB IS BIGGER?","{A} or {B}? Two giants, five rounds, one page in the book."),("ONLY ONE IS BIGGER","{A} against {B}. Pick your side before the first number falls."),("WHO HAS THE FULLER SHELF?","Open the trophy rooms of {A} and {B}. Somebody is about to be very quiet."),("5 ROUNDS. 1 WINNER.","{A} against {B}, and it is decided on the last page."),("THIS WILL HURT SOMEBODY","{A} or {B}? One half of the comments will not like this."),("WHO OWNS THE HISTORY?","{A} and {B}. All of their history in thirty seconds.")]
+HK=[("ONLY ONE CAN WIN","{A} or {B}? Five rounds, and it goes down to the very last one."),("5 ROUNDS. 1 WINNER.","{A} against {B}. No opinions today, only numbers."),("WHO HAS BIGGER NUMBERS?","Everybody has an opinion on {A} and {B}. The numbers have one too."),("LET'S SETTLE THIS","{A} or {B}? Pick one now. No changing your mind later."),("IT GETS VERY CLOSE","{A} against {B}. I promise, you will not know the winner until the end."),("WHO WINS THE LAST ROUND?","{A}, {B}, and a fight that is decided in the last second."),("PICK ONE. RIGHT NOW.","Quick, {A} or {B}? Lock it in, because it gets tight."),("NUMBERS DON'T LIE","Put {A} next to {B}, open the book, and hold your breath."),("ONE NAME GOES DOWN","Two names, one golden page. {A} or {B}, only one gets written down."),("THE LAST NUMBER HURTS","I looked up {A} and {B}, and the last number is the mean one."),("SAY A NAME NOW","Say it out loud before I start. {A} or {B}?"),("4 ROUNDS. STILL TIED.","After four rounds, {A} and {B} are tied. Guess what comes fifth."),("WHO BLINKS FIRST?","{A} walks out. {B} walks out. The book opens."),("ONE ROUND DECIDES IT","If you take away one number, {A} and {B} are perfectly even."),("CLOSER THAN YOU THINK","You think {A} against {B} is easy? Watch the score."),("BAR FIGHT, SETTLED","This is the {A} and {B} talk from every bar in town, but with numbers."),("WHICH SIDE ARE YOU ON?","Left side {A}, right side {B}. Where are you standing?"),("NOBODY RUNS AWAY WITH IT","{A} scores, {B} answers. It goes like this all the way."),("WHO WAS REALLY BETTER?","{A} or {B}? Dads and sons have been fighting over this for years.")]
+HC=[("WHICH CLUB IS BIGGER?","{A} or {B}? Two giants, five rounds, one page in the book."),("ONLY ONE IS BIGGER","{A} against {B}. Pick your side before the first number falls."),("WHO HAS THE FULLER SHELF?","Open the trophy rooms of {A} and {B}. Somebody is about to be very quiet."),("5 ROUNDS. 1 WINNER.","{A} against {B}, and it is decided on the last page."),("THIS WILL HURT SOMEBODY","{A} or {B}? One half of the comments will not like this."),("SHOW ME THE TROPHIES","{A} says history. {B} says history too. Fine, show me the trophies."),("ONE SHELF IS HEAVIER","Two trophy shelves, {A} and {B}. One of them is heavier, but only just."),("TWO ALL. THEN WHAT?","{A} and {B} are even after four rounds. Then it gets loud."),("PICK A SCARF","Pick a scarf, {A} or {B}, and do not take it off before the end."),("WHO OWNS THE HISTORY?","{A} and {B}. All of their history in thirty seconds.")]
 HN=[("WHICH COUNTRY IS BIGGER?","{A} against {B}. Forget the last game, we take all of history."),("ONLY ONE FLAG WINS","{A} or {B}? Five rounds, and it stays close until the end."),("WHO OWNS THE WORLD CUP?","{A}, {B}, and almost a hundred years of World Cups."),("FLAGS UP. WHO WINS?","{A} against {B}. Say your flag out loud. Here we go.")]
 HT=[("WHO HAS MORE HISTORY?","{A} or {B}? Forget this season. We take all of history."),("ONE CITY WILL BE LOUD","{A} against {B}. Five rounds, and the last one decides."),("PICK YOUR TEAM","{A} or {B}? Say it out loud. No switching.")]
 SPEC={('messi','ronaldo'):("STILL FIGHTING ABOUT THIS?","Messi or Ronaldo? Twenty years of arguing, five numbers, one page."),('lebron','jordan'):("JORDAN OR LEBRON?","Jordan or LeBron? Every barbershop in America has an answer. Here are the numbers."),('maradona','pele'):("THE FIRST BIG QUESTION","Before Messi and Ronaldo, the whole world fought about these two."),('haaland','mbappe'):("WHO OWNS THE NEXT DECADE?","Mbappé or Haaland? The two heirs, and only one page for them."),('n_ar','n_br'):("THE BIGGEST RIVALRY?","Argentina or Brazil? One border, two colors, and no polite answers."),('n_en','n_us'):("WHO INVENTED IT BETTER?","USA or England? One gave us the game. The other gave it a new name."),('messi','pele'):("OLD KING OR NEW KING?","Pelé had three World Cups. Messi has everything else. Or does he?"),('maradona','messi'):("ARGENTINA CAN'T DECIDE","Two number tens, one country, and a question that ruins dinners."),('barca','real'):("ONLY ONE CAN BE KING","Barcelona or Real Madrid? Half the planet just picked a side."),('brady','mahomes'):("CAN HE CATCH BRADY?","Tom Brady is done. Patrick Mahomes is not. How big is the gap?"),('ali','tyson'):("ALI OR TYSON?","Ali or Tyson? Your uncle has a strong opinion on this."),('messi','mbappe'):("KING VS THE HEIR","Messi against the man who took his record. Who has the bigger book?"),('curry','lebron'):("4 RINGS EACH. NOW WHAT?","LeBron or Curry? Both have four rings, so we need other numbers."),('n_mx','n_us'):("DOS A CERO?","USA or Mexico? This one gets loud in every backyard."),('celtics','lakers'):("LAKERS OR CELTICS?","Lakers or Celtics? The oldest fight in basketball, settled in five numbers."),('djokovic','federer'):("BEAUTY OR NUMBERS?","Federer or Djokovic? The heart says one name, the book says another. Maybe."),('graf','serena'):("SERENA OR STEFFI?","Serena or Steffi? Two queens, and only one throne."),('lebron','messi'):("MESSI OR LEBRON?","Different ball, same crown. Messi against LeBron."),('amorgan','marta'):("USA OR BRAZIL?","Alex Morgan or Marta? Two queens, one page."),('hamm','wambach'):("WHO IS THE USA'S QUEEN?","Mia Hamm or Abby Wambach? Three hundred goals between them.")}
@@ -333,9 +334,16 @@ def guess(k,R,V):
                 if q.get('wn'): tro.append(('number',f"{int(q['wn'])} WINS",'PROFESSIONAL',f"{W.cap(W.said(q['wn']))} wins as a professional.",None))
                 if q.get('ko'): tro.append(('number',f"{int(q['ko'])} KNOCKOUTS",'PROFESSIONAL',f"{W.cap(W.said(q['ko']))} of them by knockout.",None))
                 if q.get('ol'): tro.append(('trophy','OLYMPIC GOLD','',"And an Olympic gold medal.",None))
+                if q.get('rc'): hard.append(('number',f"{q['rc']:g} INCHES",'REACH',f"Arms of {W.said(q['rc'],'i')}, from fingertip to fingertip.",None))
+                if q.get('path') is not None and q.get('fi'): hard.append(('number',f"{int(q['fi'])} FIGHTS",'PROFESSIONAL',f"{W.cap(W.said(q['fi']))} professional fights.",None))
             C=hard+tro
         last=('text',sig[0],'',sig[1],None) if sig else None
     C=[c for c in C if c]
+    if last:   # nothing may be said twice: PICK 199 and PICK 199, 7 SUPER BOWLS and 7 RINGS
+        word=lambda x:{w.rstrip('S') for w in re.findall(r"[A-Z']{3,}|\d+",x.upper())}-{'THE','WON','AND','HIS','HER'};num_=lambda x:{w for w in re.findall(r'\d+',x)}
+        same=lambda c:c is not last and (len(word(c[1])&word(last[1]))>=2 or any(len(w)>1 for w in num_(c[1]+c[2])&num_(last[1])));D_=[c for c in C if not same(c)]
+        if len(D_)<4:last=None
+        else: C=D_
     if last:
         if last in C: C.remove(last)
         C=C[:5]+[last]
@@ -471,12 +479,24 @@ def number(t,k,R,V):
     return film('number',sp,f"{look(k)['n']} AGAINST {n}"[:26],hk,q[0],[] if c else [k]+g,[k]+g if c else [],b,caption(sp,f"{W.cap(nk)} has more than {names[:1].lower()+names[1:] if names.startswith('The ') else names} together",f"{lowc(lab)}{', '+sub.lower() if sub else ''}: {tx(v)} against {tx(s)}.",q[1],[W.name(look(k)['n']),W.name(look(live[-1][0])['n'])]))
 # ---------- looks of people who only appear in lists
 from extras import X
-def build(t,no=0):
+def varied(t,no):
+    """the same topic with other words, until opening, hook and closing question were not heard lately"""
+    import fresh
+    if t.startswith('fresh:'): f=fresh.get(t);f['no']=no;return f
+    best=None
+    for salt in range(9):
+        f=build(t,no,salt);e=len(fresh.worn(f,False))
+        if best is None or e<best[0]: best=(e,f)
+        if not e: break
+    return best[1]
+PLACE=dict(nba='court',nfl='gridiron',boxing='ring',tennis='court')
+def build(t,no=0,salt=0):
     """topic id -> film"""
-    a=t.split(':');R=random.Random(zlib.crc32(t.encode()));V=W.Voice(R.random());S.USED.clear()
+    a=t.split(':');R=random.Random(zlib.crc32(t.encode())+salt*7919);V=W.Voice(R.random());S.USED.clear()
     if a[0]=='story': import stories;f=stories.film(a[1],R)
     else: f=dict(duel=lambda:duel(a[1],a[2],R,V),club=lambda:duel(a[1],a[2],R,V),race=lambda:race(a[1],a[2].split('-'),R,V),guess=lambda:guess(a[1],R,V),top=lambda:top(a[1],R,V),rank=lambda:rank(a[1],a[2].split('-'),R,V),num=lambda:number(a[1],a[2],R,V))[a[0]]()
     if a[0]!='story': f['src']=S.links()[:12] or [S.link(x) for x in pages(t)]
+    if f['sport'] in PLACE and 'look' not in f: f['look']=dict(place=PLACE[f['sport']])
     return dict(id='',seed=zlib.crc32(t.encode())%10**6,no=no,topic=t,**f)
 def pages(t):
     """source pages when nothing was fetched (offline)"""
@@ -487,11 +507,12 @@ def pages(t):
 def plan(): return json.load(open(f'{HERE}/plan.json'))
 if __name__=='__main__':
     a=sys.argv[1:]
-    if a[:1]==['list']: print(json.dumps([{k:x[k] for k in('t','format','sport','who','text','d') if k in x} for x in plan()],ensure_ascii=False))
+    if a[:1]==['list']: import fresh;print(json.dumps(fresh.listing()+[{k:x[k] for k in('t','format','sport','who','text','d') if k in x} for x in plan()],ensure_ascii=False))
     elif a[:1]==['make'] and len(a)==3:
-        f=build(a[1],int(os.environ.get('ENTRY_NO') or 1));f['id']=a[2];os.makedirs(f'{HERE}/out',exist_ok=True)
+        import fresh;f=varied(a[1],int(os.environ.get('ENTRY_NO') or 1));f['id']=a[2];os.makedirs(f'{HERE}/out',exist_ok=True)
         import check;e=check.film(f)
         if e: print('not good enough:',e);sys.exit(3)
-        json.dump(f,open(f'{HERE}/out/{a[2]}.json','w'),ensure_ascii=False,indent=1);S.store();print('ready',a[1],'->',f'out/{a[2]}.json')
+        json.dump(f,open(f'{HERE}/out/{a[2]}.json','w'),ensure_ascii=False,indent=1);S.store();fresh.remember(f);print('ready',a[1],'->',f'out/{a[2]}.json')
+    elif a[:1]==['fresh']: import fresh;fresh.main('force' in a)
     elif a[:1]==['plan']: import planner;planner.main()
     else: print(__doc__);sys.exit(2)

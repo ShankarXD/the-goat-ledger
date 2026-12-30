@@ -23,7 +23,7 @@ def film(f):
         if k not in KINDS: A('kind '+k)
         if c>(32 if k in('race','rank') else 26 if k=='duel' else 24): A(f'{k} says too much ({c}): '+s)
         if '{' in s or '  ' in s or re.search(r'\bNone\b(?! (has|came|of))',s) or re.search(r'\.\.|\?\?|\b(?!twenty)(\w+) \1\b(?!,)',s.replace('Boutros','')) and not re.search(r'that that|had had|very very',s): A('odd words: '+s)
-        for x in b.get('who',[]) or []:
+        for x in ([b['who']] if isinstance(b.get('who'),str) else b.get('who') or [])+([b['club']] if b.get('club') else []):
             q=x if isinstance(x,str) else x['k']
             if not has(q): A('unknown '+str(q))
             if isinstance(x,dict) and x['act'] not in ACT: A('act '+x['act'])
