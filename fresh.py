@@ -156,12 +156,12 @@ def book(sport,extra=()):
     return o[:46]
 # ---------- the language model
 MOCK=os.environ.get('FRESH_MOCK');QUICK=os.environ.get('FRESH_QUICK');CALLS=[0]
-def ask(prompt,ok,temp=.9,schema=None,patient=150,small=False):
+def ask(prompt,ok,temp=.9,schema=None,patient=150,small=False,best=False):
     """tests: FRESH_MOCK = a file with a list of answers, used one after the other"""
     CALLS[0]+=1
     if MOCK:
         L=json.load(open(MOCK));a=L[CALLS[0]-1] if CALLS[0]<=len(L) else None;return ok(a) if a is not None else None
-    import speech;time.sleep(5);return speech.ask(prompt,ok,120 if QUICK else 300,temp,schema,0 if small else min(patient,45) if QUICK else patient,small)
+    import speech;time.sleep(5);return speech.ask(prompt,ok,120 if QUICK else 300,temp,schema,0 if small else min(patient,45) if QUICK else patient,small,best)
 KEYS=lambda sp:', '.join(sorted((k for k in(Q.P.P if sp=='soccer' else Q.U.P) if sp=='soccer' or Q.sport(k)==sp),key=lambda k:-Q.fame(k))[:90])
 SCHEMA='''BEATS you can combine in any order and number (8 to 13 in one film). Every beat: {"kind":…, "say":"spoken line", "cite":["S3","D1"], …data}
 hook   {"who":[keys] or "clubs":[keys], "text"}      always first: the conflict in one glance. text = max 5 words, 26 letters, CAPITALS
@@ -180,6 +180,9 @@ RULES='''RULES
 - The film goes out within two days: never say today, yesterday, tonight. "This week" is fine.
 - Voice: an excited friend who knows everything. American English, short, warm, a little funny, never like an ad. 6 to 16 words per line, 75 to 115 words in total. Say soccer, not football. Numbers in "say" as words.
 - The first line must open a question that hurts not to know. The payoff comes in the last two beats before the ask. Something changes in every beat.
+- The subject himself (or the club) is on screen: in the hook, in most scenes and in the verdict. Every scene has at least one person in "who". Nobody appears who is not talked about.
+- A number needs its unit and meaning on screen: label + sub answer "how many of what, for whom", e.g. "YEARS OLD" + "LIVERPOOL'S YOUNGEST IN EUROPE". Pick numbers that make a jaw drop. No money amounts with decimals, no day counts.
+- An age belongs to its moment: "at seventeen" or "back then". Never call somebody by an age he no longer has. Keep every limit of a record ("for his club", "in the FA Cup").
 - No worn-out phrases (you won't believe, let that sink in, game changer, buckle up, the rest is history, against all odds, …).
 - people: use the known keys if they exist. Somebody else gets a short key and an entry in "cast": {"key":"…","full":"Full Name","no":"9","kit":["#shirt","#second","#shorts","#socks"],"hair":"crop|side|quiff|curly|curlymop|afro|dreads|shoulder|long70|ponytail|bun|mohawk|bald|receding|slick|wavy|shaggy|wedge|braids","hc":"black|brown|blond|ginger|grey","beard":""|"stubble"|"goatee"|"full"|"moustache","sk":0-5,"f":"m"|"w"}. Same for clubs in "clubs": {"key":"…","full":"Name","kit":[…]}. Plain colours, no logos.'''
 _s,_n,_a={'type':'string'},{'type':'number'},lambda z,**k:dict(type='array',items=z,**k)
@@ -221,17 +224,17 @@ def ideas(H):
 Lately told (do not repeat subject, angle or structure):\n'''+'\n'.join(f"- {m['hook']} | {m['first'][:80]} | {m['shape']}" for m in M)+'''\n\nAnswer only with JSON: {"ideas":[{"n":number of the subject,"angle":"the question and the twist in one or two sentences","structure":"how the film is built, beat by beat, one sentence","legends":["known names it needs numbers of"],"look":"rain|snow|court|gridiron|ring|street|training|tunnel|podium|home|airport or empty"}]}'''
     def ok(a):
         L=[i for i in a.get('ideas',[]) if isinstance(i,dict) and str(i.get('n','')).isdigit() and 1<=int(i['n'])<=len(H) and i.get('angle')];return L or None
-    return ask(p,ok,.9,IDEAS) or []
+    return ask(p,ok,.9,IDEAS,240,best=True) or []
 def write(x,i,A,complaints=None,old=None):
     M=load(F2,[]);p=head()+f'''Write one film of 30 to 38 seconds.\nSUBJECT: {x['title']} ({x['desc']})\nIDEA: {i['angle']}\nSTRUCTURE: {i.get('structure','')}\n\nSENTENCES YOU MAY USE\n'''+'\n'.join(f'{a} {s}' for a,s,_ in A)+f'''\n\nKNOWN KEYS: {KEYS(x['sport'])}\n\n{SCHEMA}\n\n{SHOW}\n\n{RULES}\n- These hooks and first lines are used up: '''+' / '.join([m['hook']+': '+m['first'] for m in M[-14:]])+'''\n\nAnswer only with JSON: {"title":"max 26 letters, CAPITALS","hook":"same as the text of the hook beat","ask":"same as the text of the ask beat","cast":[people without a known key, each with "key"],"clubs":[clubs without a known key, each with "key"],"beats":[…],"caption":{"title":"a line people would search for, max 90 letters","text":"two or three sentences with the key fact and a real question, no engagement bait"},"look":"place that fits the subject or empty"}'''
     if complaints: p+='\n\nYOUR LAST TRY\n'+json.dumps(old,ensure_ascii=False)+'\n\nWAS REJECTED. Repair exactly these points and keep the rest:\n- '+'\n- '.join(complaints[:14])
-    return ask(p,lambda a:a if isinstance(tidy(a),dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95,FILM,150,bool(complaints))
+    return ask(p,lambda a:a if isinstance(tidy(a),dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95,FILM,240,best=True)
 def sceptic(f,cites,small=False):
     """a second reader who tries to prove the film wrong"""
     L=[f"{n}. SAYS: {b.get('say','')} | SHOWS: "+' / '.join(str(b[k]) for k in('text','label','sub','txt','line') if b.get(k))+' | SOURCE: '+(' '.join(c) or '-') for n,(b,c) in enumerate(zip(f['beats'],cites),1) if b['kind'] not in('wait',)]
-    p='You check a short sports video before it is published. Compare every line with its SOURCE sentences. Report a line only when it contains a checkable FACT (number, name, club, date, order of events, record, "first", "only", "most", who did what) that the SOURCE contradicts or does not contain, that is about somebody else, or that is out of date; or when the line hints at death, injury, crime, betting, politics or private life. Excitement, adjectives, comparisons for fun, mood, questions, common knowledge about how the sport works and simple rewording are fine: do not report them. A fact proved by the SOURCE of another line is fine too.\n\n'+'\n'.join(L)+'\n\nAnswer only with JSON: {"wrong":[{"line":number,"fact":true if a checkable fact is wrong or missing, false if it is only a matter of tone,"why":"short"}]}. Nothing to report: {"wrong":[]}'
+    p=f'Today is {now():%B} {now().day}, {now().year}. '+'You check a short sports video before it is published. Compare every line with its SOURCE sentences. Report a line only when it contains a checkable FACT (number, name, club, date, order of events, record, "first", "only", "most", who did what) that the SOURCE contradicts or does not contain, that is about somebody else, or that is out of date today (an age or a club of back then told as if it were now); when a limit that matters was dropped ("the youngest player of his club in Europe" became "the youngest in Europe"); or when the line hints at death, injury, crime, betting, politics or private life. Excitement, adjectives, comparisons for fun, mood, questions, common knowledge about how the sport works and simple rewording are fine: do not report them. A fact proved by the SOURCE of another line is fine too.\n\n'+'\n'.join(L)+'\n\nAnswer only with JSON: {"wrong":[{"line":number,"fact":true if a checkable fact is wrong or missing, false if it is only a matter of tone,"why":"short"}]}. Nothing to report: {"wrong":[]}'
     def ok(a): a={'wrong':a} if isinstance(a,list) else a;return a if isinstance(a,dict) and isinstance(a.get('wrong'),list) else None
-    a=ask(p,ok,.1,WRONG,90,small)
+    a=ask(p,ok,.1,WRONG,200,small,not small)
     return None if a is None else [(w.get('line'),str(w.get('why'))) for w in a['wrong'] if isinstance(w,dict) and w.get('fact',True) is not False]
 # ---------- from the answer to a film, and every check a machine can do
 HEX=lambda c:c if re.fullmatch(r'#[0-9a-fA-F]{6}',str(c)) else None
@@ -306,6 +309,12 @@ def plain(s):
 def rules(f,C,A,x):
     """numbers, names, forbidden themes, lengths, repetition"""
     e=[z for z in check.film(f)];allt=norm(' '.join(s for _,s,_ in A)+' '+x['title']+' '+' '.join(l.get('full') or l.get('from') or '' for l in [*f['who'].values(),*f['clubs'].values()])+' '+' '.join(l['n'] for l in [*f['who'].values(),*f['clubs'].values()]));words=set(allt.split())
+    me=norm(re.sub(r'\s*\(.*','',x['title']));names=[norm(str(l.get('full') or l.get('from') or l.get('n') or '')) for l in [*f['who'].values(),*f['clubs'].values()]]
+    if me and me in norm(' '.join(str(b.get('say','')) for b in f['beats'])+' '+f['title']+' '+f['caption']['title']+' '+f['caption']['text']) and not any(n and (n in me or me in n or n.split()[-1]==me.split()[-1]) for n in names): e.append(f"{x['title']} is talked about but not on screen: put him in the cast, the hook, the scenes and the verdict")
+    for b in f['beats']:
+        if b['kind']=='scene' and not b.get('who'): e.append(f"scene \"{b.get('say','')[:40]}\": nobody in it")
+        if b['kind']=='count' and isinstance(b.get('v'),float) and b['v']!=int(b['v']) and x['sport']=='soccer': e.append(f"count {b['v']}: a number with decimals is weak, choose another")
+    if len({(b.get('label'),b.get('v')) for b in f['beats'] if b['kind']=='count'})<sum(b['kind']=='count' for b in f['beats']): e.append('the same number twice')
     for b,src in zip(f['beats'],C):
         say=b.get('say','');shown=[str(b[k]) for k in('text','label','sub','line') if b.get(k)];full=' '.join([say,*shown]);facts=' . '.join(src);k=b['kind']
         for r,w in((BAN,'forbidden theme'),(WHEN,'time word that is wrong after a day'),(WORN,'worn-out phrase'),(r'\bfootball(er)?s?\b(?!.*american)','say soccer, not football')):
@@ -370,14 +379,16 @@ def main(force=False):
         if x['dos']: H.append(x)
         else: print('  nothing to tell about',x['title'])
         if len(H)>=11: break
-    print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=len([m for m in keep if m['day']==day]);seen=set();us=0;long=600 if QUICK else 1700
+    print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=len([m for m in keep if m['day']==day]);seen=set();us=0;away=0;long=600 if QUICK else 1700
     for n,i in enumerate(I[:TRIES]):
         x=H[int(i['n'])-1]
-        if made>=WANT or time.time()-t0>long or CALLS[0]>60: break
+        if made>=WANT or time.time()-t0>long or CALLS[0]>40: break
         if x['title'] in seen or x['sport']!='soccer' and us>=2: continue
         seen.add(x['title'])
         try: f,e=one(x,i,n)
         except Exception as z: f,e=None,[repr(z)[:120]]
+        if not f and e and ('usable' in e[0] or 'opinion' in e[0]): away+=1;print('  no writer free for',x['title'])
+        if away>1: break
         if not f:
             print('  dropped:',x['title'],'|',' | '.join(e)[:260])
             if len(e)>1 or 'usable' not in e[0] and 'opinion' not in e[0]: out.append(x['title']);dump(F1,J)   # not again today; when only the model was away, it may come back
