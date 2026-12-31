@@ -40,6 +40,28 @@
 },
 "bad": {},
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2026-12-31-r2",
+"rec": {
+"t": "num:uc:real",
+"f": "number",
+"s": "soccer",
+"w": [
+"real"
+],
+"no": 3
+},
+"at": "2026-12-31T17:00:00-05:00",
+"cap": {
+"title": "Real Madrid has more than Juventus, Benfica, Chelsea, Manchester United and Barcelona together",
+"text": "Real Madrid has more than Juventus, Benfica, Chelsea, Manchester United and Barcelona together\n\nEuropean Cups, incl. champions league: 15 against 14.\n\nHonestly, did you know this?\n\nNumbers: Wikipedia, December 2026.",
+"tags": "#soccer #football #realmadrid #barcelona #sportshistory"
+},
+"v": "1718031066682066",
+"box": [
+"17920673028286649"
+],
+"boxed": "2026-12-31T16:22:59-05:00"
+},
 "pause": null
 }
