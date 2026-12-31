@@ -1,0 +1,13 @@
+[
+{
+"t": "duel:messi:pele",
+"who": [
+"messi",
+"pele"
+],
+"hook": "OLD KING OR NEW KING?",
+"first": "Pelé had three World Cups. Messi has everything else. Or does he?",
+"last": "Which round surprised you?",
+"shape": "hook duel duel duel duel duel verdict ask"
+}
+]
