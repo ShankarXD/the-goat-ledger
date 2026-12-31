@@ -1,6 +1,6 @@
 {
 "start": "2026-12-31T09:28:45-05:00",
-"no": 1,
+"no": 2,
 "cards": 0,
 "posts": {
 "2026-12-31-r0": {
@@ -14,13 +14,8 @@
 "cover": 1,
 "ig": "18124200604771462",
 "igat": "2026-12-31T09:37:18-05:00"
-}
 },
-"bad": {},
-"tries": {},
-"sending": {
-"key": "2026-12-31-r1",
-"rec": {
+"2026-12-31-r1": {
 "t": "duel:messi:pele",
 "f": "duel",
 "s": "soccer",
@@ -28,19 +23,17 @@
 "messi",
 "pele"
 ],
-"no": 2
-},
-"at": "2026-12-31T12:00:00-05:00",
-"cap": {
-"title": "Lionel Messi vs Pelé: who has the bigger numbers?",
-"text": "Lionel Messi vs Pelé: who has the bigger numbers?\n\nFive rounds: World Cups, Career goals, Goals per game, Champions Leagues, World Cup goals. It is 2-2 before the last one.\n\nWhich round surprised you?\n\nNumbers: Wikipedia, December 2026.",
-"tags": "#soccer #football #messi #pelé #sportshistory"
-},
-"v": "1682197723656083",
-"box": [
+"no": 2,
+"fb": "1682197723656083",
+"at": "2026-12-31T12:00:01-05:00",
+"igbox": [
 "17920621377286649"
 ],
 "boxed": "2026-12-31T11:30:06-05:00"
+}
 },
+"bad": {},
+"tries": {},
+"sending": null,
 "pause": null
 }
