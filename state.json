@@ -1,6 +1,6 @@
 {
 "start": "2026-12-31T09:28:45-05:00",
-"no": 2,
+"no": 3,
 "cards": 1,
 "posts": {
 "2026-12-31-r0": {
@@ -36,32 +36,25 @@
 "at": "2026-12-31T14:30:01-05:00",
 "ig": "17923392564509443",
 "igat": "2026-12-31T14:30:27-05:00"
-}
 },
-"bad": {},
-"tries": {},
-"sending": {
-"key": "2026-12-31-r2",
-"rec": {
+"2026-12-31-r2": {
 "t": "num:uc:real",
 "f": "number",
 "s": "soccer",
 "w": [
 "real"
 ],
-"no": 3
-},
-"at": "2026-12-31T17:00:00-05:00",
-"cap": {
-"title": "Real Madrid has more than Juventus, Benfica, Chelsea, Manchester United and Barcelona together",
-"text": "Real Madrid has more than Juventus, Benfica, Chelsea, Manchester United and Barcelona together\n\nEuropean Cups, incl. champions league: 15 against 14.\n\nHonestly, did you know this?\n\nNumbers: Wikipedia, December 2026.",
-"tags": "#soccer #football #realmadrid #barcelona #sportshistory"
-},
-"v": "1718031066682066",
-"box": [
+"no": 3,
+"fb": "1718031066682066",
+"at": "2026-12-31T17:00:02-05:00",
+"igbox": [
 "17920673028286649"
 ],
 "boxed": "2026-12-31T16:22:59-05:00"
+}
 },
+"bad": {},
+"tries": {},
+"sending": null,
 "pause": null
 }
