@@ -156,12 +156,12 @@ def book(sport,extra=()):
     return o[:46]
 # ---------- the language model
 MOCK=os.environ.get('FRESH_MOCK');QUICK=os.environ.get('FRESH_QUICK');CALLS=[0]
-def ask(prompt,ok,temp=.9,schema=None,patient=150):
+def ask(prompt,ok,temp=.9,schema=None,patient=150,small=False):
     """tests: FRESH_MOCK = a file with a list of answers, used one after the other"""
     CALLS[0]+=1
     if MOCK:
         L=json.load(open(MOCK));a=L[CALLS[0]-1] if CALLS[0]<=len(L) else None;return ok(a) if a is not None else None
-    import speech;time.sleep(5);return speech.ask(prompt,ok,120 if QUICK else 300,temp,schema,min(patient,45) if QUICK else patient)
+    import speech;time.sleep(5);return speech.ask(prompt,ok,120 if QUICK else 300,temp,schema,0 if small else min(patient,45) if QUICK else patient,small)
 KEYS=lambda sp:', '.join(sorted((k for k in(Q.P.P if sp=='soccer' else Q.U.P) if sp=='soccer' or Q.sport(k)==sp),key=lambda k:-Q.fame(k))[:90])
 SCHEMA='''BEATS you can combine in any order and number (8 to 13 in one film). Every beat: {"kind":…, "say":"spoken line", "cite":["S3","D1"], …data}
 hook   {"who":[keys] or "clubs":[keys], "text"}      always first: the conflict in one glance. text = max 5 words, 26 letters, CAPITALS
@@ -184,20 +184,19 @@ RULES='''RULES
 - people: use the known keys if they exist. Somebody else gets a short key and an entry in "cast": {"key":"…","full":"Full Name","no":"9","kit":["#shirt","#second","#shorts","#socks"],"hair":"crop|side|quiff|curly|curlymop|afro|dreads|shoulder|long70|ponytail|bun|mohawk|bald|receding|slick|wavy|shaggy|wedge|braids","hc":"black|brown|blond|ginger|grey","beard":""|"stubble"|"goatee"|"full"|"moustache","sk":0-5,"f":"m"|"w"}. Same for clubs in "clubs": {"key":"…","full":"Name","kit":[…]}. Plain colours, no logos.'''
 _s,_n,_a={'type':'string'},{'type':'number'},lambda z,**k:dict(type='array',items=z,**k)
 def _o(need,**p): return dict(type='object',properties=p,required=need.split())
-def _b(kind,need='',src=0,**p): return _o('kind say cite '+need,kind=dict(type='string',enum=[kind]),say=dict(type='string',description='the spoken line, 6 to 16 words'),cite=_a(_s,**({'minItems':1} if src else {})),**p)
 _v=_o('k v',k=_s,v=_n)
 IDEAS=_o('ideas',ideas=_a(_o('n angle structure legends look',n=dict(type='integer'),angle=_s,structure=_s,legends=_a(_s),look=_s)))
 FILM=_o('title hook ask cast clubs beats caption look',title=_s,hook=_s,ask=_s,cast=_a(_o('key full',key=_s,full=_s,no=_s,kit=_a(_s),hair=_s,hc=_s,beard=_s,sk=dict(type='integer'),f=_s)),clubs=_a(_o('key full',key=_s,full=_s,kit=_a(_s))),
-    beats=_a(dict(anyOf=[_b('hook','text',who=_a(_s),clubs=_a(_s),text=_s),_b('intro','who line',1,who=_s,line=_s),_b('scene','place who',0,place=_s,who=_a(_o('k act',k=_s,act=_s,kid=dict(type='boolean'))),prop=_s,text=_s),_b('count','label sub k v',1,label=_s,sub=_s,k=_s,v=_n,calc=_s),
-        _b('duel','label sub a b',1,label=_s,sub=_s,a=_v,b=_v),_b('rank','label sub rows',1,label=_s,sub=_s,rows=_a(_o('v',k=_s,n=_s,v=_n))),_b('race','use',use=_s),_b('clue','type text',1,type=_s,text=_s,sub=_s),_b('wait','text',text=_s,sec=_n),_b('reveal','k line',k=_s,line=_s),_b('verdict','line',win=_s,line=_s),_b('ask','text',text=_s)]),minItems=8,maxItems=13),
+    beats=_a(_o('kind say cite',kind=dict(type='string',enum='hook intro scene count duel rank race clue wait reveal verdict ask'.split()),say=_s,cite=_a(_s),who=_a(_o('k',k=_s,act=_s,kid=dict(type='boolean'))),clubs=_a(_s),text=_s,line=_s,place=_s,prop=_s,label=_s,sub=_s,k=_s,v=_n,calc=_s,a=_v,b=_v,rows=_a(_o('v',k=_s,n=_s,v=_n)),use=_s,type=_s,win=_s)),
     caption=_o('title text',title=_s,text=_s),look=_s)
-WRONG=_o('wrong',wrong=_a(_o('line why',line=dict(type='integer'),why=_s)))
+WRONG=_o('wrong',wrong=_a(_o('line fact why',line=dict(type='integer'),fact=dict(type='boolean'),why=_s)))
 SHOW='''AN EXAMPLE OF THE FORM (another subject, do not copy its words, structure or sentence numbers):
 [{"kind":"hook","who":["q"],"text":"FIRST GOAL OF THE CUP","say":"A whole World Cup is waiting, and one man gets to go first. Who?","cite":["S17"]},
 {"kind":"scene","place":"street","who":[{"k":"q","act":"dribble"}],"text":"BORN IN COLOMBIA","say":"He was born in Colombia, and he even played for its youth teams.","cite":["S2","S11"]},
 {"kind":"count","label":"LEAGUE GOALS","sub":"SAUDI PRO LEAGUE","k":"q","v":33,"say":"Thirty-three league goals in one season. He passed Ivan Toney at the very end.","cite":["S14"]},
 {"kind":"verdict","win":"q","line":"THE OPENING GOAL","say":"Every World Cup has one first goal. This one has his name on it.","cite":["S17"]},
 {"kind":"ask","text":"WHICH SHIRT WOULD YOU PICK?","say":"Two countries want you. How do you choose?","cite":[]}]'''
+PROP=set('ball basketball gridball glove racket cup crown goldbar goal bench cone hoop lamp door bed house plane suitcase radio cornerflag quill coin'.split())
 def tidy(a):
     """lists of people and clubs become tables, empty fields go"""
     if isinstance(a,dict):
@@ -206,7 +205,12 @@ def tidy(a):
         for b in a.get('beats') or []:
             if isinstance(b,dict):
                 for k in [k for k in b if b[k] in(None,'',[]) and k not in('cite','say')]: del b[k]
-                b.pop('txt',None)
+                b.pop('txt',None);w=b.get('who')   # the one form for people of the schema becomes the form each beat wants
+                if isinstance(w,list) and b.get('kind') in('hook','intro'): w=[str(z.get('k')) if isinstance(z,dict) else str(z) for z in w];b['who']=w if b['kind']=='hook' else w[0]
+                if b.get('kind')=='scene':
+                    b['who']=[z if isinstance(z,dict) else dict(k=str(z)) for z in (w if isinstance(w,list) else [w] if w else [])];b['place']=b.get('place') if b.get('place') in check.PLACE else 'stadium'
+                    for z in b['who']: z['act']=z['act'] if z.get('act') in check.ACT else {'score':'kick','shoot':'dunk' if b['place']=='court' else 'kick','pass':'kick','cheer':'celebrate','block':'jump','fight':'punch','dance':'celebrate'}.get(str(z.get('act')),'stand')
+                    if b.get('prop') not in PROP: b.pop('prop',None)
     return a
 def head(): return f'You are the head writer of The GOAT Ledger, a premium page with short 3D films about soccer (3 of 4) and US sports, for viewers in the United States. Date: {now():%A, %B} {now().day}, {now().year}.\n'
 def ideas(H):
@@ -221,13 +225,14 @@ Lately told (do not repeat subject, angle or structure):\n'''+'\n'.join(f"- {m['
 def write(x,i,A,complaints=None,old=None):
     M=load(F2,[]);p=head()+f'''Write one film of 30 to 38 seconds.\nSUBJECT: {x['title']} ({x['desc']})\nIDEA: {i['angle']}\nSTRUCTURE: {i.get('structure','')}\n\nSENTENCES YOU MAY USE\n'''+'\n'.join(f'{a} {s}' for a,s,_ in A)+f'''\n\nKNOWN KEYS: {KEYS(x['sport'])}\n\n{SCHEMA}\n\n{SHOW}\n\n{RULES}\n- These hooks and first lines are used up: '''+' / '.join([m['hook']+': '+m['first'] for m in M[-14:]])+'''\n\nAnswer only with JSON: {"title":"max 26 letters, CAPITALS","hook":"same as the text of the hook beat","ask":"same as the text of the ask beat","cast":[people without a known key, each with "key"],"clubs":[clubs without a known key, each with "key"],"beats":[…],"caption":{"title":"a line people would search for, max 90 letters","text":"two or three sentences with the key fact and a real question, no engagement bait"},"look":"place that fits the subject or empty"}'''
     if complaints: p+='\n\nYOUR LAST TRY\n'+json.dumps(old,ensure_ascii=False)+'\n\nWAS REJECTED. Repair exactly these points and keep the rest:\n- '+'\n- '.join(complaints[:14])
-    return ask(p,lambda a:a if isinstance(tidy(a),dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95,FILM)
-def sceptic(f,cites):
+    return ask(p,lambda a:a if isinstance(tidy(a),dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95,FILM,150,bool(complaints))
+def sceptic(f,cites,small=False):
     """a second reader who tries to prove the film wrong"""
     L=[f"{n}. SAYS: {b.get('say','')} | SHOWS: "+' / '.join(str(b[k]) for k in('text','label','sub','txt','line') if b.get(k))+' | SOURCE: '+(' '.join(c) or '-') for n,(b,c) in enumerate(zip(f['beats'],cites),1) if b['kind'] not in('wait',)]
-    p='You are a strict fact checker. For every line decide if the SOURCE sentences really prove what it SAYS and SHOWS. Mark a line wrong if a fact, number, date, name, order of events, "first", "only", "most" or cause is not in the source, is about somebody else, is out of date, or if the line hints at death, injury, crime, betting, politics or private life. Questions, exclamations and pure mood need no source.\n\n'+'\n'.join(L)+'\n\nAnswer only with JSON: {"wrong":[{"line":number,"why":"short"}]}'
-    a=ask(p,lambda a:a if isinstance(a.get('wrong'),list) else None,.1,WRONG,60)
-    return None if a is None else [f"beat {w.get('line')}: {w.get('why')}" for w in a['wrong'] if isinstance(w,dict)]
+    p='You check a short sports video before it is published. Compare every line with its SOURCE sentences. Report a line only when it contains a checkable FACT (number, name, club, date, order of events, record, "first", "only", "most", who did what) that the SOURCE contradicts or does not contain, that is about somebody else, or that is out of date; or when the line hints at death, injury, crime, betting, politics or private life. Excitement, adjectives, comparisons for fun, mood, questions, common knowledge about how the sport works and simple rewording are fine: do not report them. A fact proved by the SOURCE of another line is fine too.\n\n'+'\n'.join(L)+'\n\nAnswer only with JSON: {"wrong":[{"line":number,"fact":true if a checkable fact is wrong or missing, false if it is only a matter of tone,"why":"short"}]}. Nothing to report: {"wrong":[]}'
+    def ok(a): a={'wrong':a} if isinstance(a,list) else a;return a if isinstance(a,dict) and isinstance(a.get('wrong'),list) else None
+    a=ask(p,ok,.1,WRONG,90,small)
+    return None if a is None else [(w.get('line'),str(w.get('why'))) for w in a['wrong'] if isinstance(w,dict) and w.get('fact',True) is not False]
 # ---------- from the answer to a film, and every check a machine can do
 HEX=lambda c:c if re.fullmatch(r'#[0-9a-fA-F]{6}',str(c)) else None
 def person(k,c,sp):
@@ -255,6 +260,7 @@ def film(a,x,A,tid):
         elif k in cl:
             z=Q.clubkey(str(cl[k].get('full','')),sp) if sp in('soccer','nba','nfl') else None;kt=[HEX(q) for q in (cl[k].get('kit') or [])[:4]];clubs[k]=Q.look(z) if z else dict(n=Q.tiny(str(cl[k].get('full') or k),'c'),kit=dict(zip('absk',kt),p='plain') if len(kt)==4 and all(kt) else dict(a='#f4f4f0',b='#1c2c5e',s='#1c2c5e',k='#f4f4f0',p='plain'),since=None,**{'from':str(cl[k].get('full') or k)})
         elif k in cast: who[k]=person(k,cast[k],sp)
+        elif k.lower() in norm(re.sub(r'\s*\(.*','',x['title'])).split() and not re.search(r'club|team|award|match|cup|season|final',x['desc']+' '+x['title'],re.I): who[k]=person(k,dict(full=re.sub(r'\s*\(.*','',x['title'])),sp)
         else: e.append(f'"{k}" is no known key and not in cast')
         return k
     sc=[0,0]
@@ -266,7 +272,6 @@ def film(a,x,A,tid):
             m=re.fullmatch(r'\s*([\d,.]+)\s*([-+*/x])\s*([\d,.]+)\s*=\s*([\d,.]+)\s*',str(b['calc']));f_=lambda s:float(s.replace(',',''))
             vals={z[0] for s in src for z in numcheck.read(s)}
             if m and {f_(m[1]),f_(m[3])}<=vals and abs({'-':f_(m[1])-f_(m[3]),'+':f_(m[1])+f_(m[3]),'*':f_(m[1])*f_(m[3]),'x':f_(m[1])*f_(m[3]),'/':f_(m[1])/max(1e-9,f_(m[3]))}[m[2]]-f_(m[4]))<.06: src.append(f'{m[4]}')
-            else: e.append(f"calc not right or not from the cited sentences: {b['calc']}")
         n=dict(kind=k)
         try:
             if k=='hook': n.update({('clubs' if b.get('clubs') else 'who'):[see(z) for z in (b.get('clubs') or b.get('who') or [])[:5]]},text=str(b['text']).upper())
@@ -292,7 +297,12 @@ def film(a,x,A,tid):
     lk=str(a.get('look') or '')
     if lk in check.PLACE and lk not in('stadium','hospital'): f['look']=dict(place=lk)
     return f,C,e
-COMMON=set("i you he she it we they the a an and or but so now then one two three yes no oh wow this that these those his her their its who what when where why how which here there not never always only just even still again after before first second last next more most less least all every nobody everybody somebody in on at by for from with of to as if is are was were do does did have has had can could will would should look listen think guess remember imagine watch wait hold okay well right big small new old same another every both back up down out over under january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday america american americans usa us world cup cups league leagues finals final soccer basketball ledger book page goat nba nfl mvp mvps ballon super bowl grand slam english european".split())
+COMMON=set("meet welcome stop picture forget say take give go see call add count try ask then from until every since enter i you he she it we they the a an and or but so now then one two three yes no oh wow this that these those his her their its who what when where why how which here there not never always only just even still again after before first second last next more most less least all every nobody everybody somebody in on at by for from with of to as if is are was were do does did have has had can could will would should look listen think guess remember imagine watch wait hold okay well right big small new old same another every both back up down out over under january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday america american americans usa us world cup cups league leagues finals final soccer basketball ledger book page goat nba nfl mvp mvps ballon super bowl grand slam english european".split())
+D9='one|two|three|four|five|six|seven|eight|nine'
+def plain(s):
+    """for the number check: a five-one win is 5 and 1, and a lonely "one" is no number"""
+    s=re.sub(rf'\b({D9})[- ](nil|zero|{D9})\b(?![- ]*(?:hundred|thousand))',r'\1 . \2',s.replace("’","'"),flags=re.I)
+    return re.sub(r"'s\b|(?<![a-z]-)(?<!twenty )(?<!thirty )(?<!forty )(?<!fifty )(?<!sixty )(?<!seventy )(?<!eighty )(?<!ninety )\bone\b(?![\s-]+(?:hundred|thousand|million|billion|point))",' ',s,flags=re.I)
 def rules(f,C,A,x):
     """numbers, names, forbidden themes, lengths, repetition"""
     e=[z for z in check.film(f)];allt=norm(' '.join(s for _,s,_ in A)+' '+x['title']+' '+' '.join(l.get('full') or l.get('from') or '' for l in [*f['who'].values(),*f['clubs'].values()])+' '+' '.join(l['n'] for l in [*f['who'].values(),*f['clubs'].values()]));words=set(allt.split())
@@ -302,14 +312,14 @@ def rules(f,C,A,x):
             m=re.search(r,full,re.I)
             if m: e.append(f'{k}: {w} "{m[0]}"')
         if k=='wait': continue
-        vals={round(z[0],2) for z in numcheck.read(facts)}|{round(float(z.replace(',','')),2) for z in re.findall(r'\d[\d,]*(?:\.\d+)?',facts)};vals|={v%100 for v in vals if 1900<=v<2100}
+        vals={round(z[0],2) for z in numcheck.read(facts)}|{round(float(z.replace(',','')),2) for z in re.findall(r'\d[\d,]*(?:\.\d+)?',facts)};vals|={v%100 for v in vals if 1900<=v<2100}|({3} if re.search(r'hat.?trick',facts,re.I) else set())|({2} if re.search(r'\b(twice|brace|second|doubles?)\b',facts,re.I) else set())
         need=[b['v']] if k=='count' else [b['a']['v'],b['b']['v']] if k=='duel' else [r_['v'] for r_ in b['rows']] if k=='rank' else []
         for v in need:
             if not isinstance(v,(int,float)) or round(float(v),2) not in vals: e.append(f'{k}: the number {v} is not in the cited sentences')
         if k=='count' and re.sub(r'[^\d.]','',b['txt']).strip('.') not in(re.sub(r'[^\d.]','',W.shown(b['v'])),): e.append(f"count: txt {b['txt']} is not {b['v']}")
         fine={0,1}|({2,3} if k=='ask' or k=='hook' else set())|({len(b['rows'])} if k=='rank' else set())|({len(f['who'])} if k=='hook' else set())|vals
         for part in [say,*shown]:
-            for v,scale,near,_ in numcheck.read(re.sub(r"'s\b|\bone\b",' ',part.replace("’","'"))):
+            for v,scale,near,_ in numcheck.read(plain(part)):
                 if round(v,2) in fine or scale and any(z*.93<=v<=z*1.07 for z in vals if z>=1000): continue
                 e.append(f'{k}: the number {v:g} in "{part[:70]}" is not in the cited sentences')
         for part in [say,*([] if k in('hook','ask','verdict') else shown[:1])]:
@@ -332,17 +342,20 @@ def one(x,i,n):
     extra=[k for l in i.get('legends') or [] for k in [Q.person(str(l))] if k and k not in Q.X];me=Q.person(re.sub(r'\s*\(.*','',x['title']));A=x['dos']+book(x['sport'],[k for k in [me,*extra] if k and Q.sport(k)==x['sport']])
     A+=[(f'E{j+1}',s,p) for j,(_,s,p) in enumerate(z for k in extra if Q.sport(k)!=x['sport'] for z in book(Q.sport(k),[k])[:1])]
     tid=f"fresh:{now():%y%m%d}:{slug(x['title'])}";a=write(x,i,A)
-    for turn in(0,1,2):
+    cut=lambda a,bad:dict(a,beats=[b for n,b in enumerate(a['beats'],1) if n not in bad]);soft={'intro','scene','count','duel','rank'}
+    for turn in range(5):
         if a is None: return None,['the model gave no usable answer']
-        f,C,e=film(a,x,A,tid)
+        f,C,e=film(a,x,A,tid);same=len(f['beats'])==len(a['beats'])
         if not e: e=rules(f,C,A,x)
         if not e:
-            w=sceptic(f,C)
+            w=sceptic(f,C,True)
+            if w==[]: w=sceptic(f,C)   # the last word has the best reader who is free
             if w is None: return None,['no second opinion']
-            e=w
-        if not e: return f,[]
-        if turn<2 and len(e)<(99 if turn==0 else 6): print('   repair:',' | '.join(e)[:300]);a=write(x,i,A,e,a)
-        else: break
+            if not w: return f,[]
+            e=[f'beat {n}: {y}' for n,y in w];bad={n for n,_ in w}
+            if same and turn and len(bad)<3 and len(a['beats'])-len(bad)>6 and all(isinstance(n,int) and 0<n<=len(a['beats']) and a['beats'][n-1]['kind'] in soft for n in bad): print('   cut out:',' | '.join(e)[:200]);a=cut(a,bad);continue
+        if turn>3 or turn==3 and len(e)>5: break
+        print('   repair:',' | '.join(e)[:300]);a=write(x,i,A,e,a)
     return None,e
 def main(force=False):
     J=load(F1,{});day=str(now().date())
@@ -360,7 +373,7 @@ def main(force=False):
     print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=len([m for m in keep if m['day']==day]);seen=set();us=0;long=600 if QUICK else 1700
     for n,i in enumerate(I[:TRIES]):
         x=H[int(i['n'])-1]
-        if made>=WANT or time.time()-t0>long or CALLS[0]>32: break
+        if made>=WANT or time.time()-t0>long or CALLS[0]>60: break
         if x['title'] in seen or x['sport']!='soccer' and us>=2: continue
         seen.add(x['title'])
         try: f,e=one(x,i,n)

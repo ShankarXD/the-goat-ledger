@@ -21,11 +21,11 @@ def models():
 
 # ---------------------------------------------------------------- text model
 PAUSE={};PLAIN=set()   # model: rests until then; models that do not take a schema
-def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0):
-    """patient: so many seconds only the two best models are asked, again and again, because they write much better; after that the small ones may help"""
+def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0,small=False):
+    """patient: so many seconds only the two best models are asked, again and again, because they write much better; after that the small ones may help. small: the other way round, saves the few questions a day the best ones answer"""
     if not KEY: return None
     t0=time.time();end=t0+budget;z=sorted([m for m in models() if re.fullmatch(r'gemini-\d+(\.\d+)?-flash(-lite)?',m)],key=lambda m:-float(re.search(r'\d+(\.\d+)?',m)[0]))
-    full=[m for m in z if 'lite' not in m];lite=[m for m in z if 'lite' in m];every=full[:2]+lite[:2]+full[2:3] or ['gemini-flash-latest','gemini-2.5-flash'];empty=0
+    full=[m for m in z if 'lite' not in m];lite=[m for m in z if 'lite' in m];every=(lite[:2]+full[:3] if small else full[:2]+lite[:2]+full[2:3]) or ['gemini-flash-latest','gemini-2.5-flash'];empty=0
     while True:
         early=patient and time.time()-t0<patient and any(PAUSE.get(m,0)<t0+patient for m in full[:3]);L=full[:3] if early else every
         for m in L:
@@ -34,7 +34,7 @@ def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0):
             if PAUSE.get(m,0)>time.time(): continue
             g=dict(temperature=temp,responseMimeType='application/json',maxOutputTokens=16000 if patient else 8000)
             if float(re.search(r'\d+(\.\d+)?',m)[0] if re.search(r'\d',m) else 3)>=3: g['thinkingConfig']=dict(thinkingLevel='low')   # without this the big ones think for longer than we can wait
-            if schema and m not in PLAIN: g['responseJsonSchema']=schema
+            if schema and (m,id(schema)) not in PLAIN: g['responseJsonSchema']=schema
             try:
                 r=call(f'/models/{m}:generateContent',dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=g),min(150 if patient else 45,left))
                 a=ok(json.loads(re.sub(r'^```\w*|```$','',''.join(q.get('text','') for q in r['candidates'][0]['content']['parts'] if not q.get('thought')).strip())))
@@ -42,7 +42,7 @@ def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0):
                 print('  text',m,'not usable',flush=True);PAUSE[m]=time.time()+3;empty+=1
             except urllib.error.HTTPError as e:
                 b=e.read().decode('utf8','replace');q=re.search(r'"quotaId":\s*"([^"]+)"',b);w=re.search(r'"retryDelay":\s*"(\d+)',b);n=int(w[1]) if w else 25
-                if e.code==400 and 'responseJsonSchema' in g: PLAIN.add(m);print('  text',m,'takes no schema:',hide(re.sub(r'\s+',' ',b)),flush=True);continue
+                if e.code==400 and 'responseJsonSchema' in g: PLAIN.add((m,id(schema)));print('  text',m,'takes no schema:',hide(re.sub(r'\s+',' ',b)),flush=True);continue
                 PAUSE[m]=time.time()+(9e9 if e.code in(400,403,404) or q and 'PerDay' in q[1] else min(n+1,70) if e.code==429 else 12);print('  text',m,e.code,q[1] if q else '',f'{n}s' if w else '',flush=True)
             except Exception as e: PAUSE[m]=time.time()+3;empty+=1;print('  text',m,hide(repr(e)),flush=True)
         if not patient or empty>5 or all(PAUSE.get(m,0)>end for m in every): return None

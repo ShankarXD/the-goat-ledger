@@ -1,37 +1,481 @@
 [
-{"ideas":[{"n":1,"angle":"Two countries wanted him, one goal made him immortal: the man who scored the first goal of the 2026 World Cup.","structure":"riddle without a guess","legends":[],"look":"stadium"},{"n":3,"angle":"A franchise record that Barry Sanders shared is gone.","structure":"numbers fall","legends":["Barry Sanders"],"look":"gridiron"},{"n":2,"angle":"x","structure":"y","legends":[]}]},
-{"title":"THE FIRST GOAL","hook":"FIRST GOAL OF THE CUP","ask":"WHICH SHIRT WOULD YOU PICK?","cast":{"q":{"full":"Julián Quiñones","no":"9","kit":["#167a48","#ffffff","#ffffff","#c4152a"],"hair":"dreads","hc":"black","beard":"stubble","sk":4,"f":"m"}},"clubs":{},"look":"stadium",
-"beats":[{"kind":"hook","who":["q"],"text":"First goal of the cup","say":"Forty-eight teams, and one man got to go first. Who?","cite":["S17"]},
-{"kind":"scene","place":"stadium","who":[{"k":"q","act":"kick"}],"text":"June 11, 2026","say":"June eleventh, Mexico against South Africa, and Julián Quiñones scores.","cite":["S17","S1"]},
-{"kind":"scene","place":"street","who":[{"k":"q","act":"dribble","kid":true}],"say":"But he was born in Colombia, and he played for its youth teams.","cite":["S2","S11"]},
-{"kind":"scene","place":"home","who":[{"k":"q","act":"stand"}],"say":"Yesterday Colombia called. And he said no.","cite":["S12"]},
-{"kind":"count","label":"League goals","sub":"Saudi Pro League 25-26","k":"q","v":34,"txt":"34","say":"Thirty-four league goals in one season, more than Ivan Toney.","cite":["S14"]},
-{"kind":"scene","place":"training","who":[{"k":"q","act":"run"}],"say":"Before that he ended a seventy-year wait at a club called Atlas.","text":"70 years","cite":["S10"]},
-{"kind":"verdict","win":"q","line":"The opening goal","say":"The first goal of the tournament has his name on it. Forever.","cite":["S17"]},
-{"kind":"ask","text":"Which shirt would you pick?","say":"Two countries want you. How do you choose?","cite":[]}],
-"caption":{"title":"Who scored the first goal of the 2026 World Cup?","text":"Born in Colombia, a star for Mexico: Julián Quiñones opened the 2026 World Cup and finished the league season with 33 goals. Which country would you have picked?"}},
-{"title":"THE FIRST GOAL","hook":"FIRST GOAL OF THE CUP","ask":"WHICH SHIRT WOULD YOU PICK?","cast":{"q":{"full":"Julián Quiñones","no":"9","kit":["#167a48","#ffffff","#ffffff","#c4152a"],"hair":"dreads","hc":"black","beard":"stubble","sk":4,"f":"m"}},"clubs":{},"look":"stadium",
-"beats":[{"kind":"hook","who":["q"],"text":"First goal of the cup","say":"A whole World Cup is waiting, and one man gets to go first. Who?","cite":["S17"]},
-{"kind":"scene","place":"stadium","who":[{"k":"q","act":"kick"}],"text":"June 11, 2026","say":"June eleventh, against South Africa. Julián Quiñones, for Mexico.","cite":["S17","S1","S2"]},
-{"kind":"scene","place":"street","who":[{"k":"q","act":"dribble"}],"say":"But he was born in Colombia, and he played for its youth teams.","cite":["S2","S11"]},
-{"kind":"scene","place":"home","who":[{"k":"q","act":"stand"}],"say":"In twenty twenty-three, Colombia called. He had lived in Mexico since seventeen. He said no.","cite":["S12"]},
-{"kind":"count","label":"League goals","sub":"Saudi Pro League 25-26","k":"q","v":33,"txt":"33","say":"Thirty-three league goals in one season. He passed Ivan Toney at the very end.","cite":["S14"]},
-{"kind":"scene","place":"training","who":[{"k":"q","act":"run"}],"say":"Before that he ended a seventy-year wait at a club called Atlas.","text":"70 years","cite":["S10"]},
-{"kind":"verdict","win":"q","line":"The opening goal","say":"Every World Cup has one first goal. This one has his name on it.","cite":["S17"]},
-{"kind":"ask","text":"Which shirt would you pick?","say":"Two countries want you. How do you choose?","cite":[]}],
-"caption":{"title":"Who scored the first goal of the 2026 World Cup?","text":"Born in Colombia, a star for Mexico: Julián Quiñones opened the 2026 World Cup and finished the league season with 33 goals. Which country would you have picked?"}},
-{"wrong":[]},
-{"title":"BARRY'S OLD RECORD","hook":"BARRY HAD THIS. HAD.","ask":"WHO ELSE COULD DO IT?","cast":{"g":{"full":"Jahmyr Gibbs","no":"26","kit":["#2b7fc0","#c8ccd0","#c8ccd0","#2b7fc0"],"hair":"dreads","sk":4,"f":"m"}},"clubs":{},"look":"gridiron",
-"beats":[{"kind":"hook","who":["bsanders","g"],"text":"Barry had this. Had.","say":"There was a page in Detroit with Barry Sanders on it. Somebody turned it.","cite":["S14"]},
-{"kind":"intro","who":"g","line":"Nicknamed Sonic","say":"Jahmyr Gibbs. They call him Sonic, and you will see why.","cite":["S1"]},
-{"kind":"duel","label":"Touchdowns, one season","sub":"Detroit Lions","a":{"k":"g","v":20},"b":{"k":"bsanders","v":17},"say":"The old record was seventeen touchdowns. He scored twenty.","cite":["S14"]},
-{"kind":"scene","place":"gridiron","who":[{"k":"g","act":"run"}],"text":"Pick 12","say":"Detroit picked him twelfth in twenty twenty-three. Straight into a room full of runners.","cite":["S3"]},
-{"kind":"count","label":"High school yards","sub":"Senior year","k":"g","v":2554,"txt":"2,554","say":"As a senior in high school he ran for more than twenty-five hundred yards.","cite":["S8"]},
-{"kind":"scene","place":"tunnel","who":[{"k":"g","act":"walk"}],"text":"3 Pro Bowls","say":"First three seasons, three Pro Bowls. That is not a hot start, that is a habit.","cite":["S6"]},
-{"kind":"verdict","win":"g","line":"20 touchdowns","say":"Twenty touchdowns. No Detroit player ever had more in one season. Page turned.","cite":["S14","S5"]},
-{"kind":"ask","text":"Who else could do it?","say":"So, which record falls next in Detroit?","cite":[]}],
-"caption":{"title":"Jahmyr Gibbs and the Lions record Barry Sanders shared","text":"20 touchdowns in one season, a new franchise record. Which Lions record falls next?"}},
-{"wrong":[]},
-{"title":"BAD IDEA","hook":"HE GOT INJURED TWICE","ask":"WHAT NOW?","cast":{},"clubs":{},"beats":[{"kind":"hook","who":["nobody"],"text":"x","say":"His knee injury changed everything.","cite":["S99"]},{"kind":"count","label":"x","k":"nobody","v":5,"say":"Five."},{"kind":"count","label":"x","k":"nobody","v":5,"say":"Five."},{"kind":"count","label":"x","k":"nobody","v":5,"say":"Five."},{"kind":"ask","text":"what now?","say":"What now?"}],"caption":{"title":"x","text":"x"}},
-{"beats":[1,2,3,4,5]}
+{
+"ideas": [
+{
+"n": 1,
+"angle": "Two countries wanted him, one goal made him immortal: the man who scored the first goal of the 2026 World Cup.",
+"structure": "riddle without a guess",
+"legends": [],
+"look": "stadium"
+},
+{
+"n": 3,
+"angle": "A franchise record that Barry Sanders shared is gone.",
+"structure": "numbers fall",
+"legends": [
+"Barry Sanders"
+],
+"look": "gridiron"
+},
+{
+"n": 2,
+"angle": "x",
+"structure": "y",
+"legends": []
+}
+]
+},
+{
+"title": "THE FIRST GOAL",
+"hook": "FIRST GOAL OF THE CUP",
+"ask": "WHICH SHIRT WOULD YOU PICK?",
+"cast": {
+"q": {
+"full": "Julián Quiñones",
+"no": "9",
+"kit": [
+"#167a48",
+"#ffffff",
+"#ffffff",
+"#c4152a"
+],
+"hair": "dreads",
+"hc": "black",
+"beard": "stubble",
+"sk": 4,
+"f": "m"
+}
+},
+"clubs": {},
+"look": "stadium",
+"beats": [
+{
+"kind": "hook",
+"who": [
+"q"
+],
+"text": "First goal of the cup",
+"say": "Forty-eight teams, and one man got to go first. Who?",
+"cite": [
+"S17"
+]
+},
+{
+"kind": "scene",
+"place": "stadium",
+"who": [
+{
+"k": "q",
+"act": "kick"
+}
+],
+"text": "June 11, 2026",
+"say": "June eleventh, Mexico against South Africa, and Julián Quiñones scores.",
+"cite": [
+"S17",
+"S1"
+]
+},
+{
+"kind": "scene",
+"place": "street",
+"who": [
+{
+"k": "q",
+"act": "dribble",
+"kid": true
+}
+],
+"say": "But he was born in Colombia, and he played for its youth teams.",
+"cite": [
+"S2",
+"S11"
+]
+},
+{
+"kind": "scene",
+"place": "home",
+"who": [
+{
+"k": "q",
+"act": "stand"
+}
+],
+"say": "Yesterday Colombia called. And he said no.",
+"cite": [
+"S12"
+]
+},
+{
+"kind": "count",
+"label": "League goals",
+"sub": "Saudi Pro League 25-26",
+"k": "q",
+"v": 34,
+"txt": "34",
+"say": "Thirty-four league goals in one season, more than Ivan Toney.",
+"cite": [
+"S14"
+]
+},
+{
+"kind": "scene",
+"place": "training",
+"who": [
+{
+"k": "q",
+"act": "run"
+}
+],
+"say": "Before that he ended a seventy-year wait at a club called Atlas.",
+"text": "70 years",
+"cite": [
+"S10"
+]
+},
+{
+"kind": "verdict",
+"win": "q",
+"line": "The opening goal",
+"say": "The first goal of the tournament has his name on it. Forever.",
+"cite": [
+"S17"
+]
+},
+{
+"kind": "ask",
+"text": "Which shirt would you pick?",
+"say": "Two countries want you. How do you choose?",
+"cite": []
+}
+],
+"caption": {
+"title": "Who scored the first goal of the 2026 World Cup?",
+"text": "Born in Colombia, a star for Mexico: Julián Quiñones opened the 2026 World Cup and finished the league season with 33 goals. Which country would you have picked?"
+}
+},
+{
+"title": "THE FIRST GOAL",
+"hook": "FIRST GOAL OF THE CUP",
+"ask": "WHICH SHIRT WOULD YOU PICK?",
+"cast": {
+"q": {
+"full": "Julián Quiñones",
+"no": "9",
+"kit": [
+"#167a48",
+"#ffffff",
+"#ffffff",
+"#c4152a"
+],
+"hair": "dreads",
+"hc": "black",
+"beard": "stubble",
+"sk": 4,
+"f": "m"
+}
+},
+"clubs": {},
+"look": "stadium",
+"beats": [
+{
+"kind": "hook",
+"who": [
+"q"
+],
+"text": "First goal of the cup",
+"say": "A whole World Cup is waiting, and one man gets to go first. Who?",
+"cite": [
+"S17"
+]
+},
+{
+"kind": "scene",
+"place": "stadium",
+"who": [
+{
+"k": "q",
+"act": "kick"
+}
+],
+"text": "June 11, 2026",
+"say": "June eleventh, against South Africa. Julián Quiñones, for Mexico.",
+"cite": [
+"S17",
+"S1",
+"S2"
+]
+},
+{
+"kind": "scene",
+"place": "street",
+"who": [
+{
+"k": "q",
+"act": "dribble"
+}
+],
+"say": "But he was born in Colombia, and he played for its youth teams.",
+"cite": [
+"S2",
+"S11"
+]
+},
+{
+"kind": "scene",
+"place": "home",
+"who": [
+{
+"k": "q",
+"act": "stand"
+}
+],
+"say": "In twenty twenty-three, Colombia called. He had lived in Mexico since seventeen. He said no.",
+"cite": [
+"S12"
+]
+},
+{
+"kind": "count",
+"label": "League goals",
+"sub": "Saudi Pro League 25-26",
+"k": "q",
+"v": 33,
+"txt": "33",
+"say": "Thirty-three league goals in one season. He passed Ivan Toney at the very end.",
+"cite": [
+"S14"
+]
+},
+{
+"kind": "scene",
+"place": "training",
+"who": [
+{
+"k": "q",
+"act": "run"
+}
+],
+"say": "Before that he ended a seventy-year wait at a club called Atlas.",
+"text": "70 years",
+"cite": [
+"S10"
+]
+},
+{
+"kind": "verdict",
+"win": "q",
+"line": "The opening goal",
+"say": "Every World Cup has one first goal. This one has his name on it.",
+"cite": [
+"S17"
+]
+},
+{
+"kind": "ask",
+"text": "Which shirt would you pick?",
+"say": "Two countries want you. How do you choose?",
+"cite": []
+}
+],
+"caption": {
+"title": "Who scored the first goal of the 2026 World Cup?",
+"text": "Born in Colombia, a star for Mexico: Julián Quiñones opened the 2026 World Cup and finished the league season with 33 goals. Which country would you have picked?"
+}
+},
+{
+"wrong": []
+},
+{
+"wrong": []
+},
+{
+"title": "BARRY'S OLD RECORD",
+"hook": "BARRY HAD THIS. HAD.",
+"ask": "WHO ELSE COULD DO IT?",
+"cast": {
+"g": {
+"full": "Jahmyr Gibbs",
+"no": "26",
+"kit": [
+"#2b7fc0",
+"#c8ccd0",
+"#c8ccd0",
+"#2b7fc0"
+],
+"hair": "dreads",
+"sk": 4,
+"f": "m"
+}
+},
+"clubs": {},
+"look": "gridiron",
+"beats": [
+{
+"kind": "hook",
+"who": [
+"bsanders",
+"g"
+],
+"text": "Barry had this. Had.",
+"say": "There was a page in Detroit with Barry Sanders on it. Somebody turned it.",
+"cite": [
+"S14"
+]
+},
+{
+"kind": "intro",
+"who": "g",
+"line": "Nicknamed Sonic",
+"say": "Jahmyr Gibbs. They call him Sonic, and you will see why.",
+"cite": [
+"S1"
+]
+},
+{
+"kind": "duel",
+"label": "Touchdowns, one season",
+"sub": "Detroit Lions",
+"a": {
+"k": "g",
+"v": 20
+},
+"b": {
+"k": "bsanders",
+"v": 17
+},
+"say": "The old record was seventeen touchdowns. He scored twenty.",
+"cite": [
+"S14"
+]
+},
+{
+"kind": "scene",
+"place": "gridiron",
+"who": [
+{
+"k": "g",
+"act": "run"
+}
+],
+"text": "Pick 12",
+"say": "Detroit picked him twelfth in twenty twenty-three. Straight into a room full of runners.",
+"cite": [
+"S3"
+]
+},
+{
+"kind": "count",
+"label": "High school yards",
+"sub": "Senior year",
+"k": "g",
+"v": 2554,
+"txt": "2,554",
+"say": "As a senior in high school he ran for more than twenty-five hundred yards.",
+"cite": [
+"S8"
+]
+},
+{
+"kind": "scene",
+"place": "tunnel",
+"who": [
+{
+"k": "g",
+"act": "walk"
+}
+],
+"text": "3 Pro Bowls",
+"say": "First three seasons, three Pro Bowls. That is not a hot start, that is a habit.",
+"cite": [
+"S6"
+]
+},
+{
+"kind": "verdict",
+"win": "g",
+"line": "20 touchdowns",
+"say": "Twenty touchdowns. No Detroit player ever had more in one season. Page turned.",
+"cite": [
+"S14",
+"S5"
+]
+},
+{
+"kind": "ask",
+"text": "Who else could do it?",
+"say": "So, which record falls next in Detroit?",
+"cite": []
+}
+],
+"caption": {
+"title": "Jahmyr Gibbs and the Lions record Barry Sanders shared",
+"text": "20 touchdowns in one season, a new franchise record. Which Lions record falls next?"
+}
+},
+{
+"wrong": []
+},
+{
+"wrong": []
+},
+{
+"title": "BAD IDEA",
+"hook": "HE GOT INJURED TWICE",
+"ask": "WHAT NOW?",
+"cast": {},
+"clubs": {},
+"beats": [
+{
+"kind": "hook",
+"who": [
+"nobody"
+],
+"text": "x",
+"say": "His knee injury changed everything.",
+"cite": [
+"S99"
+]
+},
+{
+"kind": "count",
+"label": "x",
+"k": "nobody",
+"v": 5,
+"say": "Five."
+},
+{
+"kind": "count",
+"label": "x",
+"k": "nobody",
+"v": 5,
+"say": "Five."
+},
+{
+"kind": "count",
+"label": "x",
+"k": "nobody",
+"v": 5,
+"say": "Five."
+},
+{
+"kind": "ask",
+"text": "what now?",
+"say": "What now?"
+}
+],
+"caption": {
+"title": "x",
+"text": "x"
+}
+},
+{
+"beats": [
+1,
+2,
+3,
+4,
+5
+]
+}
 ]
