@@ -1,5 +1,5 @@
 """One-time connect for The GOAT Ledger. You copy two keys, this puts them into GitHub's secret store. Nothing is shown on screen or saved on this Mac."""
-import getpass,json,subprocess,sys,time,urllib.parse
+import getpass,json,re,subprocess,sys,time,urllib.parse
 R='ShankarXD/the-goat-ledger';NAME='The GOAT Ledger';A='https://graph.facebook.com/v25.0'
 MUST={'pages_show_list','pages_read_engagement','pages_manage_posts'}
 MORE={'instagram_basic','instagram_content_publish','instagram_manage_insights','read_insights','business_management'}
@@ -30,10 +30,15 @@ def main():
         page('https://aistudio.google.com/apikey')
         secret('GEMINI_API_KEY',copied('STEP 1: the voice. In the page that just opened, press "Create API key" (free, no card needed) and copy the key.',lambda v:len(v)>=30 and not v.startswith('EAA') and not any(c.isspace() for c in v)));print('Saved.')
     page('https://developers.facebook.com/tools/explorer/')
-    t=copied(f'\nSTEP 2: the Page. In the Facebook page that just opened:\n  - under "Permissions" these should be ticked: {", ".join(sorted(MUST|MORE))}\n  - press "Generate Access Token"\n  - choose "Edit settings", tick {NAME} (and its Instagram account), leave your other pages ticked\n  - then copy the token with the copy button',token)
-    got={x['permission'] for x in api('me/permissions',access_token=t).get('data',[]) if x.get('status')=='granted'}
-    if not got: sys.exit('Facebook did not accept that token. Copy a new one and start this again.')
-    if MUST-got: sys.exit('These permissions are missing: '+', '.join(sorted(MUST-got))+'\nTick them, press "Generate Access Token" again, then start this again.')
+    ask=(f'\nSTEP 2: the Page. In the Facebook page that just opened:\n  - under "Permissions" these should be ticked: {", ".join(sorted(MUST|MORE))}\n  - press "Generate Access Token"\n  - choose "Edit settings", tick {NAME} (and its Instagram account), leave your other pages ticked\n  - then copy the token with the copy button',token)
+    while True:
+        t=copied(*ask);who=api('me',access_token=t,fields='id,name');err=(who.get('error') or {}).get('message','no answer from Facebook, please try again') if not who.get('id') else ''
+        got={x['permission'] for x in api('me/permissions',access_token=t).get('data',[]) if x.get('status')=='granted'}
+        if not err and got and not MUST-got: break
+        if err: print('\nFacebook says:',re.sub(r'EAA\w+','[key]',err))
+        elif not got: print(f'\nThat key belongs to the Page "{who.get("name")}", but your own key is needed.\nOn the Facebook page, open the box "User or Page" on the right and choose "User Token" (get user access token).')
+        else: print('\nThese permissions are missing: '+', '.join(sorted(MUST-got))+'. Add them under "Permissions".')
+        ask=('\nPress "Generate Access Token" again, copy the new key.',token)
     if MORE-got: print('\nGood to have, but not ticked:',', '.join(sorted(MORE-got)),'\nWithout the instagram ones nothing can go to Instagram.')
     e=api('debug_token',input_token=t,access_token=t).get('data',{}).get('expires_at',1)
     if e and e-time.time()<20*86400:
