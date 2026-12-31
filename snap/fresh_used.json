@@ -9,5 +9,19 @@
 "first": "Pelé had three World Cups. Messi has everything else. Or does he?",
 "last": "Which round surprised you?",
 "shape": "hook duel duel duel duel duel verdict ask"
+},
+{
+"t": "num:uc:real",
+"who": [
+"real",
+"juve",
+"benfica",
+"barca",
+"manutd"
+],
+"hook": "THIS NUMBER IS UNREAL",
+"first": "There is one number next to Real Madrid that looks like a typo.",
+"last": "Honestly, did you know this?",
+"shape": "hook rank count count verdict ask"
 }
 ]
