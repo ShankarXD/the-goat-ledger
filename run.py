@@ -116,7 +116,7 @@ def prepare(dry=False,topic=None):
         import learn
         try: learn.refresh(2)
         except Exception as e: say('learning skipped:',repr(e)[:100])
-        try: do([sys.executable,'topics.py','fresh'],1200)   # new films about what people look up today; works once a morning
+        try: do([sys.executable,'topics.py','fresh'],900,FRESH_QUICK='1')   # normally the early shift (fresh.yml) has done this already
         except Exception as e: say('fresh films skipped:',repr(e)[:100])
         t=now()
     L=topics()
@@ -384,6 +384,7 @@ def main(a):
     elif a[0]=='finish': finish(a[1],int(a[2]),dry)
     elif a[0]=='card': card(dry,topic)
     elif a[0]=='key': key()
+    elif a[0]=='fresh': do([sys.executable,'topics.py','fresh'],2700);store('New films about today',*changed())
     elif a[0]=='now': by_hand(a[1:])
     else: raise SystemExit(__doc__)
 load();BASE=git('rev-parse','HEAD').stdout.strip() if GIT else ''

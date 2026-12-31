@@ -15,6 +15,8 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}'}
         run: |
           gh workflow run post.yml -R "$R" --ref main || true
+          # the early shift: new films about today, one try an hour between 5 and 19 o'clock in New York until there are enough
+          h=$(TZ=America/New_York date +%-H); if [ "$h" -ge 5 ] && [ "$h" -le 19 ] && [ "$(date +%-M)" -lt 20 ]; then gh workflow run fresh.yml -R "$R" --ref main || true; fi
           # without its timer this would turn in circles without a pause, so then only the timetable above is used
           w=$(gh api "repos/$R/environments/clock" --jq '[.protection_rules[]? | select(.type=="wait_timer") | .wait_timer] | max // 0' || echo 0)
           if ! [[ "$w" =~ ^[0-9]+$ ]] || [ "$w" -lt 10 ]; then echo "::warning::The clock environment has no wait timer (Settings > Environments > clock > 20 minutes)."; exit 0; fi

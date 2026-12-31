@@ -155,19 +155,19 @@ def book(sport,extra=()):
     finally: S.OFF=off
     return o[:46]
 # ---------- the language model
-MOCK=os.environ.get('FRESH_MOCK');CALLS=[0]
-def ask(prompt,ok,temp=.9):
+MOCK=os.environ.get('FRESH_MOCK');QUICK=os.environ.get('FRESH_QUICK');CALLS=[0]
+def ask(prompt,ok,temp=.9,schema=None,patient=150):
     """tests: FRESH_MOCK = a file with a list of answers, used one after the other"""
     CALLS[0]+=1
     if MOCK:
         L=json.load(open(MOCK));a=L[CALLS[0]-1] if CALLS[0]<=len(L) else None;return ok(a) if a is not None else None
-    import speech;time.sleep(5);return speech.ask(prompt,ok,100,temp)
+    import speech;time.sleep(5);return speech.ask(prompt,ok,120 if QUICK else 300,temp,schema,min(patient,45) if QUICK else patient)
 KEYS=lambda sp:', '.join(sorted((k for k in(Q.P.P if sp=='soccer' else Q.U.P) if sp=='soccer' or Q.sport(k)==sp),key=lambda k:-Q.fame(k))[:90])
 SCHEMA='''BEATS you can combine in any order and number (8 to 13 in one film). Every beat: {"kind":…, "say":"spoken line", "cite":["S3","D1"], …data}
 hook   {"who":[keys] or "clubs":[keys], "text"}      always first: the conflict in one glance. text = max 5 words, 26 letters, CAPITALS
 intro  {"who":key,"line"}                            one person rises, line max 22 letters
 scene  {"place","who":[{"k":key,"act","kid":true for childhood}],"prop"?,"text"?}   a picture that shows a moment. place: stadium training street dressing tunnel home rain snow airport podium court ring gridiron. act: stand walk run kick header save jump celebrate kneel sit sad point lift carry hug shake juggle dribble dunk throw punch serve sign. prop: ball basketball gridball glove racket cup crown goldbar goal bench cone hoop lamp door bed house plane suitcase radio cornerflag quill coin. text max 22 letters
-count  {"label","sub","k":key,"v":number,"txt"}      one number grows huge. label max 22 letters, sub max 24
+count  {"label","sub","k":key,"v":number}            one number grows huge. label max 22 letters, sub max 24
 duel   {"label","sub","a":{"k":key,"v":number},"b":{"k":key,"v":number}}   two numbers race each other
 rank   {"label","sub","rows":[{"k":key or "n":"NAME","v":number}]}         2 to 6 rows
 race   {"use":"race:<what>:key-key-key"}             career race by age from our own data. what: cg club goals, ig country goals, pts NBA points, ptd touchdown passes, gs Grand Slams, ko knockouts. No cite needed
@@ -181,7 +181,33 @@ RULES='''RULES
 - Voice: an excited friend who knows everything. American English, short, warm, a little funny, never like an ad. 6 to 16 words per line, 75 to 115 words in total. Say soccer, not football. Numbers in "say" as words.
 - The first line must open a question that hurts not to know. The payoff comes in the last two beats before the ask. Something changes in every beat.
 - No worn-out phrases (you won't believe, let that sink in, game changer, buckle up, the rest is history, against all odds, …).
-- people: use the known keys if they exist. Somebody else gets a short key and an entry in "cast": {"key":{"full":"Full Name","no":"9","kit":["#shirt","#second","#shorts","#socks"],"hair":"crop|side|quiff|curly|curlymop|afro|dreads|shoulder|long70|ponytail|bun|mohawk|bald|receding|slick|wavy|shaggy|wedge|braids","hc":"black|brown|blond|ginger|grey","beard":""|"stubble"|"goatee"|"full"|"moustache","sk":0-5,"f":"m"|"w"}}. Same for clubs in "clubs": {"key":{"full":"Name","kit":[…]}}. Plain colours, no logos.'''
+- people: use the known keys if they exist. Somebody else gets a short key and an entry in "cast": {"key":"…","full":"Full Name","no":"9","kit":["#shirt","#second","#shorts","#socks"],"hair":"crop|side|quiff|curly|curlymop|afro|dreads|shoulder|long70|ponytail|bun|mohawk|bald|receding|slick|wavy|shaggy|wedge|braids","hc":"black|brown|blond|ginger|grey","beard":""|"stubble"|"goatee"|"full"|"moustache","sk":0-5,"f":"m"|"w"}. Same for clubs in "clubs": {"key":"…","full":"Name","kit":[…]}. Plain colours, no logos.'''
+_s,_n,_a={'type':'string'},{'type':'number'},lambda z,**k:dict(type='array',items=z,**k)
+def _o(need,**p): return dict(type='object',properties=p,required=need.split())
+def _b(kind,need='',src=0,**p): return _o('kind say cite '+need,kind=dict(type='string',enum=[kind]),say=dict(type='string',description='the spoken line, 6 to 16 words'),cite=_a(_s,**({'minItems':1} if src else {})),**p)
+_v=_o('k v',k=_s,v=_n)
+IDEAS=_o('ideas',ideas=_a(_o('n angle structure legends look',n=dict(type='integer'),angle=_s,structure=_s,legends=_a(_s),look=_s)))
+FILM=_o('title hook ask cast clubs beats caption look',title=_s,hook=_s,ask=_s,cast=_a(_o('key full',key=_s,full=_s,no=_s,kit=_a(_s),hair=_s,hc=_s,beard=_s,sk=dict(type='integer'),f=_s)),clubs=_a(_o('key full',key=_s,full=_s,kit=_a(_s))),
+    beats=_a(dict(anyOf=[_b('hook','text',who=_a(_s),clubs=_a(_s),text=_s),_b('intro','who line',1,who=_s,line=_s),_b('scene','place who',0,place=_s,who=_a(_o('k act',k=_s,act=_s,kid=dict(type='boolean'))),prop=_s,text=_s),_b('count','label sub k v',1,label=_s,sub=_s,k=_s,v=_n,calc=_s),
+        _b('duel','label sub a b',1,label=_s,sub=_s,a=_v,b=_v),_b('rank','label sub rows',1,label=_s,sub=_s,rows=_a(_o('v',k=_s,n=_s,v=_n))),_b('race','use',use=_s),_b('clue','type text',1,type=_s,text=_s,sub=_s),_b('wait','text',text=_s,sec=_n),_b('reveal','k line',k=_s,line=_s),_b('verdict','line',win=_s,line=_s),_b('ask','text',text=_s)]),minItems=8,maxItems=13),
+    caption=_o('title text',title=_s,text=_s),look=_s)
+WRONG=_o('wrong',wrong=_a(_o('line why',line=dict(type='integer'),why=_s)))
+SHOW='''AN EXAMPLE OF THE FORM (another subject, do not copy its words, structure or sentence numbers):
+[{"kind":"hook","who":["q"],"text":"FIRST GOAL OF THE CUP","say":"A whole World Cup is waiting, and one man gets to go first. Who?","cite":["S17"]},
+{"kind":"scene","place":"street","who":[{"k":"q","act":"dribble"}],"text":"BORN IN COLOMBIA","say":"He was born in Colombia, and he even played for its youth teams.","cite":["S2","S11"]},
+{"kind":"count","label":"LEAGUE GOALS","sub":"SAUDI PRO LEAGUE","k":"q","v":33,"say":"Thirty-three league goals in one season. He passed Ivan Toney at the very end.","cite":["S14"]},
+{"kind":"verdict","win":"q","line":"THE OPENING GOAL","say":"Every World Cup has one first goal. This one has his name on it.","cite":["S17"]},
+{"kind":"ask","text":"WHICH SHIRT WOULD YOU PICK?","say":"Two countries want you. How do you choose?","cite":[]}]'''
+def tidy(a):
+    """lists of people and clubs become tables, empty fields go"""
+    if isinstance(a,dict):
+        for k in('cast','clubs'):
+            if isinstance(a.get(k),list): a[k]={str(z['key']):{q:v for q,v in z.items() if q!='key'} for z in a[k] if isinstance(z,dict) and z.get('key')}
+        for b in a.get('beats') or []:
+            if isinstance(b,dict):
+                for k in [k for k in b if b[k] in(None,'',[]) and k not in('cite','say')]: del b[k]
+                b.pop('txt',None)
+    return a
 def head(): return f'You are the head writer of The GOAT Ledger, a premium page with short 3D films about soccer (3 of 4) and US sports, for viewers in the United States. Date: {now():%A, %B} {now().day}, {now().year}.\n'
 def ideas(H):
     """one call: what is the best new film for each hot subject"""
@@ -191,16 +217,16 @@ def ideas(H):
 Lately told (do not repeat subject, angle or structure):\n'''+'\n'.join(f"- {m['hook']} | {m['first'][:80]} | {m['shape']}" for m in M)+'''\n\nAnswer only with JSON: {"ideas":[{"n":number of the subject,"angle":"the question and the twist in one or two sentences","structure":"how the film is built, beat by beat, one sentence","legends":["known names it needs numbers of"],"look":"rain|snow|court|gridiron|ring|street|training|tunnel|podium|home|airport or empty"}]}'''
     def ok(a):
         L=[i for i in a.get('ideas',[]) if isinstance(i,dict) and str(i.get('n','')).isdigit() and 1<=int(i['n'])<=len(H) and i.get('angle')];return L or None
-    return ask(p,ok) or []
+    return ask(p,ok,.9,IDEAS) or []
 def write(x,i,A,complaints=None,old=None):
-    M=load(F2,[]);p=head()+f'''Write one film of 30 to 38 seconds.\nSUBJECT: {x['title']} ({x['desc']})\nIDEA: {i['angle']}\nSTRUCTURE: {i.get('structure','')}\n\nSENTENCES YOU MAY USE\n'''+'\n'.join(f'{a} {s}' for a,s,_ in A)+f'''\n\nKNOWN KEYS: {KEYS(x['sport'])}\n\n{SCHEMA}\n\n{RULES}\n- These hooks and first lines are used up: '''+' / '.join([m['hook']+': '+m['first'] for m in M[-14:]])+'''\n\nAnswer only with JSON: {"title":"max 26 letters, CAPITALS","hook":"same as the text of the hook beat","ask":"same as the text of the ask beat","cast":{},"clubs":{},"beats":[…],"caption":{"title":"a line people would search for, max 90 letters","text":"two or three sentences with the key fact and a real question, no engagement bait"},"look":"place that fits the subject or empty"}'''
+    M=load(F2,[]);p=head()+f'''Write one film of 30 to 38 seconds.\nSUBJECT: {x['title']} ({x['desc']})\nIDEA: {i['angle']}\nSTRUCTURE: {i.get('structure','')}\n\nSENTENCES YOU MAY USE\n'''+'\n'.join(f'{a} {s}' for a,s,_ in A)+f'''\n\nKNOWN KEYS: {KEYS(x['sport'])}\n\n{SCHEMA}\n\n{SHOW}\n\n{RULES}\n- These hooks and first lines are used up: '''+' / '.join([m['hook']+': '+m['first'] for m in M[-14:]])+'''\n\nAnswer only with JSON: {"title":"max 26 letters, CAPITALS","hook":"same as the text of the hook beat","ask":"same as the text of the ask beat","cast":[people without a known key, each with "key"],"clubs":[clubs without a known key, each with "key"],"beats":[…],"caption":{"title":"a line people would search for, max 90 letters","text":"two or three sentences with the key fact and a real question, no engagement bait"},"look":"place that fits the subject or empty"}'''
     if complaints: p+='\n\nYOUR LAST TRY\n'+json.dumps(old,ensure_ascii=False)+'\n\nWAS REJECTED. Repair exactly these points and keep the rest:\n- '+'\n- '.join(complaints[:14])
-    return ask(p,lambda a:a if isinstance(a,dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95)
+    return ask(p,lambda a:a if isinstance(tidy(a),dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95,FILM)
 def sceptic(f,cites):
     """a second reader who tries to prove the film wrong"""
     L=[f"{n}. SAYS: {b.get('say','')} | SHOWS: "+' / '.join(str(b[k]) for k in('text','label','sub','txt','line') if b.get(k))+' | SOURCE: '+(' '.join(c) or '-') for n,(b,c) in enumerate(zip(f['beats'],cites),1) if b['kind'] not in('wait',)]
     p='You are a strict fact checker. For every line decide if the SOURCE sentences really prove what it SAYS and SHOWS. Mark a line wrong if a fact, number, date, name, order of events, "first", "only", "most" or cause is not in the source, is about somebody else, is out of date, or if the line hints at death, injury, crime, betting, politics or private life. Questions, exclamations and pure mood need no source.\n\n'+'\n'.join(L)+'\n\nAnswer only with JSON: {"wrong":[{"line":number,"why":"short"}]}'
-    a=ask(p,lambda a:a if isinstance(a.get('wrong'),list) else None,.1)
+    a=ask(p,lambda a:a if isinstance(a.get('wrong'),list) else None,.1,WRONG,60)
     return None if a is None else [f"beat {w.get('line')}: {w.get('why')}" for w in a['wrong'] if isinstance(w,dict)]
 # ---------- from the answer to a film, and every check a machine can do
 HEX=lambda c:c if re.fullmatch(r'#[0-9a-fA-F]{6}',str(c)) else None
@@ -306,7 +332,7 @@ def one(x,i,n):
     extra=[k for l in i.get('legends') or [] for k in [Q.person(str(l))] if k and k not in Q.X];me=Q.person(re.sub(r'\s*\(.*','',x['title']));A=x['dos']+book(x['sport'],[k for k in [me,*extra] if k and Q.sport(k)==x['sport']])
     A+=[(f'E{j+1}',s,p) for j,(_,s,p) in enumerate(z for k in extra if Q.sport(k)!=x['sport'] for z in book(Q.sport(k),[k])[:1])]
     tid=f"fresh:{now():%y%m%d}:{slug(x['title'])}";a=write(x,i,A)
-    for turn in(0,1):
+    for turn in(0,1,2):
         if a is None: return None,['the model gave no usable answer']
         f,C,e=film(a,x,A,tid)
         if not e: e=rules(f,C,A,x)
@@ -315,30 +341,34 @@ def one(x,i,n):
             if w is None: return None,['no second opinion']
             e=w
         if not e: return f,[]
-        if turn==0: print('   repair:',' | '.join(e)[:300]);a=write(x,i,A,e,a)
+        if turn<2 and len(e)<(99 if turn==0 else 6): print('   repair:',' | '.join(e)[:300]);a=write(x,i,A,e,a)
+        else: break
     return None,e
 def main(force=False):
     J=load(F1,{});day=str(now().date())
-    if J.get('day')==day and (J.get('tries',0)>=2 or len([m for m in J.get('films',[]) if m['day']==day])>=2) and not force: print('fresh films for',day,'are there already');return
-    keep=[m for m in J.get('films',[]) if alive(m)];tries=J.get('tries',0)+1 if J.get('day')==day else 1;J=dict(day=day,tries=tries,films=keep);dump(F1,J)
+    if J.get('day')==day and (J.get('tries',0)>=8 or len([m for m in J.get('films',[]) if m['day']==day])>=2) and not force: print('fresh films for',day,'are there already');return
+    keep=[m for m in J.get('films',[]) if alive(m)];tries=J.get('tries',0)+1 if J.get('day')==day else 1;out=J.get('out',[]) if J.get('day')==day else [];J=dict(day=day,tries=tries,films=keep,out=out);dump(F1,J)
     if not MOCK and not os.environ.get('GEMINI_API_KEY','').strip(): print('no key, the year plan fills in');return
     t0=time.time();H=[]
-    L=hot(16);fetch([x['title'] for x in L])
+    L=[x for x in hot(16+len(out)) if x['title'] not in out and not any(m['day']==day and slug(x['title']) in m['t'] for m in keep)];fetch([x['title'] for x in L])
     for x in L:
         try: x['dos']=dossier(x)
         except Exception as e: print('  left out',x['title'],repr(e)[:70]);continue
         if x['dos']: H.append(x)
         else: print('  nothing to tell about',x['title'])
         if len(H)>=11: break
-    print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=0;seen=set();us=0
+    print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=len([m for m in keep if m['day']==day]);seen=set();us=0;long=600 if QUICK else 1700
     for n,i in enumerate(I[:TRIES]):
         x=H[int(i['n'])-1]
-        if made>=WANT or time.time()-t0>900 or CALLS[0]>16: break
+        if made>=WANT or time.time()-t0>long or CALLS[0]>32: break
         if x['title'] in seen or x['sport']!='soccer' and us>=2: continue
         seen.add(x['title'])
         try: f,e=one(x,i,n)
         except Exception as z: f,e=None,[repr(z)[:120]]
-        if not f: print('  dropped:',x['title'],'|',' | '.join(e)[:260]);continue
+        if not f:
+            print('  dropped:',x['title'],'|',' | '.join(e)[:260])
+            if len(e)>1 or 'usable' not in e[0] and 'opinion' not in e[0]: out.append(x['title']);dump(F1,J)   # not again today; when only the model was away, it may come back
+            continue
         made+=1;us+=x['sport']!='soccer';J['films'].append(dict(day=day,at=now().isoformat(timespec='minutes'),t=f['topic'],shape=f"new-{'-'.join(dict.fromkeys(b['kind'] for b in f['beats'] if b['kind'] not in('hook','ask','verdict','intro','wait')))}"[:40],pitch=i['angle'][:220],film=f));dump(F1,J);print('  new film:',f['topic'],'|',f['hook'],'|',shape(f))
     print(f'{made} fresh films, {CALLS[0]} questions to the model')
 def alive(m): return now()-D.datetime.fromisoformat(m['at'])<D.timedelta(hours=HOURS)

@@ -1,0 +1,27 @@
+name: Fresh films
+# The early shift: looks up what people in the US read about today, invents films about it and checks every fact. Hours before
+# the reels are made, because the free language model is often busy. Enough films for today: over in seconds.
+on:
+  workflow_dispatch:
+    inputs:
+      test: {description: 'Write "yes": nothing is saved, the films are only kept with this run', default: ''}
+permissions: {contents: write}
+concurrency: {group: "${{ inputs.test && format('test-{0}', github.run_id) || 'fresh' }}", cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.test && github.ref || 'main' }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
+      - run: pip install -q -r requirements.txt
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TEST: ${{ inputs.test }}
+          PYTHONUNBUFFERED: '1'
+        run: if [ -n "$TEST" ]; then python3 topics.py fresh force; else python3 run.py fresh; fi
+      - if: ${{ always() && inputs.test }}
+        uses: actions/upload-artifact@v4
+        with: {name: fresh, path: snap/fresh.json, retention-days: 5}
