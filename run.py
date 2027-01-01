@@ -181,7 +181,7 @@ class Boxes:
         f=s.mp4[:-4]+('.small.mp4' if small else '.same.mp4');v=['-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-profile:v','high','-level','4.2','-pix_fmt','yuv420p','-bf','2','-g','120','-flags','+cgop'] if small else ['-c:v','copy']
         try:
             if not os.path.exists(f): do(['ffmpeg','-y','-v','error','-i',s.mp4,*v,'-c:a','aac','-b:a','128k','-ar','48000','-use_editlist','0','-movflags','+faststart',f],1500)
-            return f
+            return G.bare.bare(f)
         except Exception as e: say('  copy as it is:',repr(e)[:100]);return s.mp4
     def push(s):
         n=s.sent;s.sent+=1;s.next=now()+mins((6,9,9)[n]);f=s.copy(n!=1)

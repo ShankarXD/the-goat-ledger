@@ -54,7 +54,10 @@ def retry(f,n=3,wait=20):
             say('  attempt',i+1,'failed:',e)
             if i==n-1 or stop(e): raise
             sleep(wait*(i+1))
-def put(url,f): return call('POST',url,headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {os.path.getsize(f)}','Content-Type: application/octet-stream'],file=f,t=900)
+import bare
+def put(url,f):
+    if f.endswith('.mp4'): bare.bare(f)   # no metadata leaves the house
+    return call('POST',url,headers=[f'Authorization: OAuth {TOK}','offset: 0',f'file_size: {os.path.getsize(f)}','Content-Type: application/octet-stream'],file=f,t=900)
 # ---- Facebook
 def fb_upload(mp4):
     def up():

@@ -8,7 +8,7 @@ sh=lambda *a,**k:subprocess.run(a,check=True,capture_output=True,text=True,**k).
 R=random.Random(5);PEOPLE=[f'p{i}' for i in range(90)];FORMATS='duel clubwar goatrace guess story top number'.split()
 BANK=[dict(t=f'{f}:{n}',format=f,sport=R.choice(['nba','nfl','boxing','tennis','mixed']) if R.random()<.3 else 'soccer',who=R.sample(PEOPLE,2 if f in('duel','clubwar') else 3 if f=='goatrace' else 1),text=f'pitch {n}') for n in range(700) for f in[R.choice(FORMATS)]]
 sh('git','init','-q','--bare',TMP+'/origin.git');os.makedirs(WORK);os.chdir(WORK);sh('git','init','-q');sh('git','remote','add','origin',TMP+'/origin.git')
-for f in('run.py','graph.py','viral.py','learn.py','scout.py','config.json'): shutil.copy(f'{HERE}/{f}',WORK)
+for f in('run.py','graph.py','bare.py','viral.py','learn.py','scout.py','config.json'): shutil.copy(f'{HERE}/{f}',WORK)
 open('topics.py','w').write('import json,sys\nprint(json.dumps(json.load(open("bank.json"))))\n');json.dump(BANK,open('bank.json','w'));json.dump({x['t']:[R.randint(20,95),'2099-01-01'] for x in BANK},open('viral.json','w'));open('.gitignore','w').write('out/\n__pycache__/\n*.new\n')
 sh('git','add','.');sh('git','commit','-qm','start');sh('git','push','-q','origin','HEAD:refs/heads/main')
 sh('ffmpeg','-y','-v','error','-f','lavfi','-i','testsrc2=s=1080x1350','-vf','noise=alls=30:allf=t','-frames:v','1','-q:v','4',TMP+'/card.jpg')
