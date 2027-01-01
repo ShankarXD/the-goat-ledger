@@ -59,5 +59,17 @@
 "first": "Pick a scarf, Liverpool or Manchester United, and do not take it off before the end.",
 "last": "So, do you agree with the book?",
 "shape": "hook duel duel duel duel duel verdict ask"
+},
+{
+"t": "race:lg:barca-dortmund-santos",
+"who": [
+"barca",
+"dortmund",
+"santos"
+],
+"hook": "WHO TOOK OVER?",
+"first": "Barcelona or Borussia Dortmund? Watch who takes over, year by year.",
+"last": "Did you see that coming?",
+"shape": "hook race race rank verdict ask"
 }
 ]
