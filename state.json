@@ -99,6 +99,13 @@
 ]
 },
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2027-01-01-c2",
+"rec": {
+"t": "f:kelce:late"
+},
+"at": "2027-01-01T14:30:00-05:00",
+"text": "62 players were picked before Kelce. Travis Kelce was number 63 in the draft and won three titles.\n\nWhat do you remember first?\n\nNumbers: Wikipedia.\n\n#Kelce #nfl #americanfootball #sportshistory #goat"
+},
 "pause": null
 }
