@@ -1,6 +1,6 @@
 {
 "start": "2026-12-31T09:28:45-05:00",
-"no": 3,
+"no": 4,
 "cards": 1,
 "posts": {
 "2026-12-31-r0": {
@@ -50,13 +50,8 @@
 "cover": 1,
 "ig": "18024906341986279",
 "igat": "2026-12-31T17:00:18-05:00"
-}
 },
-"bad": {},
-"tries": {},
-"sending": {
-"key": "2026-12-31-r3",
-"rec": {
+"2026-12-31-r3": {
 "t": "top:nbatitles",
 "f": "top",
 "s": "nba",
@@ -67,19 +62,17 @@
 "knicks",
 "bulls"
 ],
-"no": 4
-},
-"at": "2026-12-31T21:00:00-05:00",
-"cap": {
-"title": "Lakers or Celtics? Sorry, one of you will not like this page?",
-"text": "Lakers or Celtics? Sorry, one of you will not like this page?\n\nNBA titles, by team. Number one: 18.\n\nDid you get number one right?\n\nNumbers: Wikipedia, January 2027.",
-"tags": "#nba #basketball #rings #sportshistory #goat"
-},
-"v": "887122851162320",
-"box": [
+"no": 4,
+"fb": "887122851162320",
+"at": "2026-12-31T21:00:02-05:00",
+"igbox": [
 "17920700526286649"
 ],
 "boxed": "2026-12-31T20:22:41-05:00"
+}
 },
+"bad": {},
+"tries": {},
+"sending": null,
 "pause": null
 }
