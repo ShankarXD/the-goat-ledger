@@ -84,6 +84,29 @@
 ]
 },
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2027-01-01-r1",
+"rec": {
+"t": "club:liverpool:manutd",
+"f": "clubwar",
+"s": "soccer",
+"w": [
+"liverpool",
+"manutd"
+],
+"no": 5
+},
+"at": "2027-01-01T12:00:00-05:00",
+"cap": {
+"title": "Liverpool vs Manchester United: who has the bigger numbers?",
+"text": "Liverpool vs Manchester United: who has the bigger numbers?\n\nFive rounds: European Cup wins, Golden shoes, European Cups, Ballon d'Ors, Head to head. It is 2-2 before the last one.\n\nDo you agree with the book?\n\nNumbers: Wikipedia, January 2027.",
+"tags": "#soccer #football #liverpool #manunited #sportshistory"
+},
+"v": "1337840661844154",
+"box": [
+"17920842573286649"
+],
+"boxed": "2027-01-01T11:21:49-05:00"
+},
 "pause": null
 }
