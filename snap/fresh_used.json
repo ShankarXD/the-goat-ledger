@@ -23,5 +23,19 @@
 "first": "There is one number next to Real Madrid that looks like a typo.",
 "last": "Honestly, did you know this?",
 "shape": "hook rank count count verdict ask"
+},
+{
+"t": "top:nbatitles",
+"who": [
+"celtics",
+"lakers",
+"warriors",
+"knicks",
+"bulls"
+],
+"hook": "LAKERS OR CELTICS?",
+"first": "Lakers or Celtics? Sorry, one of you will not like this page.",
+"last": "Did you get number one right?",
+"shape": "hook rank rank rank verdict ask"
 }
 ]
