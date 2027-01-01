@@ -72,6 +72,13 @@
 },
 "bad": {},
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2027-01-01-c1",
+"rec": {
+"t": "d:neymar:ronaldinho"
+},
+"at": "2027-01-01T08:00:00-05:00",
+"text": "Neymar or Ronaldinho? The table says it is even.\n\nWhich line matters most to you?\n\nNumbers: Wikipedia. League goals count domestic leagues only.\n\n#Neymar #Ronaldinho #soccer #football #sportshistory"
+},
 "pause": null
 }
