@@ -1,7 +1,7 @@
 {
 "start": "2026-12-31T09:28:45-05:00",
 "no": 5,
-"cards": 2,
+"cards": 3,
 "posts": {
 "2026-12-31-r0": {
 "t": "club:real:barca",
@@ -90,6 +90,11 @@
 "cover": 1,
 "ig": "18215575744373705",
 "igat": "2027-01-01T12:00:19-05:00"
+},
+"2027-01-01-c2": {
+"t": "f:kelce:late",
+"fb": "1545853625275007_122095260555615206",
+"at": "2027-01-01T14:30:01-05:00"
 }
 },
 "bad": {
@@ -99,13 +104,6 @@
 ]
 },
 "tries": {},
-"sending": {
-"key": "2027-01-01-c2",
-"rec": {
-"t": "f:kelce:late"
-},
-"at": "2027-01-01T14:30:00-05:00",
-"text": "62 players were picked before Kelce. Travis Kelce was number 63 in the draft and won three titles.\n\nWhat do you remember first?\n\nNumbers: Wikipedia.\n\n#Kelce #nfl #americanfootball #sportshistory #goat"
-},
+"sending": null,
 "pause": null
 }
