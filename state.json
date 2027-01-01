@@ -54,6 +54,32 @@
 },
 "bad": {},
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2026-12-31-r3",
+"rec": {
+"t": "top:nbatitles",
+"f": "top",
+"s": "nba",
+"w": [
+"celtics",
+"lakers",
+"warriors",
+"knicks",
+"bulls"
+],
+"no": 4
+},
+"at": "2026-12-31T21:00:00-05:00",
+"cap": {
+"title": "Lakers or Celtics? Sorry, one of you will not like this page?",
+"text": "Lakers or Celtics? Sorry, one of you will not like this page?\n\nNBA titles, by team. Number one: 18.\n\nDid you get number one right?\n\nNumbers: Wikipedia, January 2027.",
+"tags": "#nba #basketball #rings #sportshistory #goat"
+},
+"v": "887122851162320",
+"box": [
+"17920700526286649"
+],
+"boxed": "2026-12-31T20:22:41-05:00"
+},
 "pause": null
 }
