@@ -156,7 +156,7 @@ def trim(q,w):
 
 # ---------------------------------------------------------------- voices
 def request(m,turns,name,direction,timeout):
-    if m.startswith('gemini-2.5'):
+    if m.startswith('gemini-2.5') or '-3.1-' in m:   # 3.1 takes its directions as text only
         r=call(f'/models/{m}:generateContent',dict(contents=[dict(parts=[dict(text=direction+'\n\n'+'\n'.join(t['text'] for t in turns))])],generationConfig=dict(responseModalities=['AUDIO'],speechConfig=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=name))))),timeout)
         b=base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data'])
     else:

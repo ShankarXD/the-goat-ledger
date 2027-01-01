@@ -190,7 +190,7 @@ def main(ID):
     for a,b in zip(J['words'],J['words'][1:]): a[2]=round(max(a[1]+.04,min(a[2],b[1])),3)
     from scipy.signal import resample_poly
     v=resample_poly(v,2,1);y,r=score.mix(J,v if J['voiced']!='none' else None);assert np.isfinite(y).all()
-    sf.write(f+'.wav',y,score.SR,subtype='PCM_16');sf.write(f+'.voice.wav',v*.9,score.SR,subtype='PCM_16');json.dump(J,open(f+'.json','w'),ensure_ascii=False)
+    sf.write(f+'.wav',y,score.SR,subtype='PCM_16');open(f+'.mastered','w').write('1') if score.kit.ready() else None;sf.write(f+'.voice.wav',v*.9,score.SR,subtype='PCM_16');json.dump(J,open(f+'.json','w'),ensure_ascii=False)
     q=r.get('ratio') or [0];print(f"{ID}: {D:.1f}s, {J['style']} {bpm} bpm, voice {J['voiced']} x{sp}, payoff {J['pay']:.1f}s, {r['lufs']} LUFS, peak {r['tp']} dBTP, voice over bed {min(q)}..{max(q)} dB, {time.time()-START:.0f}s")
 START=time.time()
 if __name__=='__main__': main(next(a for a in sys.argv[1:] if a[0]!='-'))

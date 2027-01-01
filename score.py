@@ -2,6 +2,8 @@
 python3 score.py <id>   mixes out/<id>.json + out/<id>.voice.wav again -> out/<id>.wav (48 kHz stereo, -14 LUFS)
 plan(J) -> tempo and style (say.py cuts the film on this grid) · events(J) -> sfx list · mix(J,voice) -> stereo, report"""
 import sys,json,time,numpy as np
+import os,kit
+from scipy.signal import sosfiltfilt
 from scipy.signal import butter,sosfilt,lfilter,oaconvolve,resample_poly
 from scipy.ndimage import uniform_filter1d as avg,maximum_filter1d as top
 SR=48000;TAU=2*np.pi;R=np.random.default_rng(1);CACHE={}
@@ -230,7 +232,22 @@ def energy(J):
         if SAD(b): e*=.45
         o.append(e)
     return o,pay
+KG=dict(stadium=['stad'],anthem=['stad','duel'],hybrid=['duel'],chase=['phonk','duel'],noir=['tense'],heart=['heart'])
+def kmusic(J,n):
+    """a real piece of music: its strongest moment falls on the payoff, silence in the breath before it"""
+    P,D=J['pay'],J['dur'];recent=json.loads(os.environ.get('RECENT_MUSIC') or '[]');x,m=kit.bed(KG[J['style']],J['seed'],D,bpm=J['bpm'],peak=P,recent=recent,sr=SR,tail=.5)
+    if x is None: return None
+    s=Song(J,n);s.chant=None;x=x[:n];x=np.pad(x,((0,n-len(x)),(0,0)));t=np.arange(n)/SR;u=sm((t-(P-J['breath']-3.2))/3)*(t<P)
+    lo=sosfiltfilt(butter(2,240,'high',fs=SR,output='sos'),x,axis=0);x=x*(1-u[:,None]*.8)+lo*(u[:,None]*.8)   # the bass leaves before the payoff, so it lands harder
+    x*=(1-(1-db(-30))*sm((t-(P-J['breath']))/.07)*(t<P))[:,None];e=np.sqrt(np.maximum(avg((x**2).mean(1),int(1.2*SR),mode='nearest'),1e-12));x*=.18/np.percentile(e,80)
+    for name,at,g in(('riser2' if P>6 else 'riser1',P-J['breath']*.6,-7),('sub',P,-3)):
+        q=kit.fx(name,J['seed'],SR)
+        if q: put(x,max(0,at-q[1]),q[0],db(g))
+    J['music']=m['id'];print('music',m['id'],m['bpm'],'x',m['rate'],flush=True);return x,s
 def music(J,n):
+    if kit.ready():
+        q=kmusic(J,n)
+        if q: return q
     s=Song(J,n);st=s.style;Q=s.Q;B=J['beats'];E,pay=energy(J);P=J['pay'];D=J['dur'];r=s.r;pro,glo=s.pro,s.glo;br=J['breath'];C=[];k=0
     for i,b in enumerate(B[:pay+1]): # ---- before the payoff: chords restart their count at every cut, so harmony and picture change together
         q0,q1=round(b['t0']/Q),round(min(b['t1'],P)/Q);q=q0
@@ -448,14 +465,35 @@ def stadium(J,n,s,vr):
         if b['kind']=='hook': lv=-15
         pt+=[(b['t0']+.25,lv),(b['t1']-.25,lv+(2 if b['kind'] in('duel','race') else 0))]
     w=[(max(0,P-br-2.6),None),(P-br-.05,-9),(P-br+.12,-27),(P-.02,-25),(P+.2,-6),(P+2.4,-9)];pt=[p for p in pt if not w[0][0]<=p[0]<=w[-1][0]]+w[1:];pt=sorted(pt);c=np.interp(t,[p[0] for p in pt],[p[1] for p in pt])
+    q=kit.fx('stand',0,SR) if kit.ready() else None
+    if q: a=int((J['seed']%9)*SR*.9);o=np.tile(q[0],(2+n//len(q[0]),1))[a:a+n];return flt(o/o.std(),150,'high')*(vr*db(c))[:,None]
     m_=mass(n);v=np.zeros((n,2))
     for _ in range(int(D*4.5)): x=call(R.uniform(.3,1.1),R.uniform(120,330)*1.2,('ah','oh','eh')[R.integers(3)]);put(v,R.uniform(0,D-.5),x,R.uniform(.1,.55)/loud(x,.1),R.uniform(0,1))
     o=m_/m_.std()*.75+v;o=flt(flt(o,170,'high'),5200,'low',1);return o*(vr*db(c))[:,None]
+KX=dict(thump='hit',page='page',shimmer='twinkle',rise='riser1',clunk='lock',net='swish',whistle='whistle',stamp='stamp',quill='write',tick='count',whoosh='whoosh',boom='big',swish='swish',glove='hit',hitpads='hit',rain='rain',roar='roar',cheer='cheer',ooh='roar',claps='applause')
+def kfx(k,d,t):
+    """(sound, seconds before its moment) from recordings, or None"""
+    if k=='kick': # the strike of a boot: a hard tap on top of the thud
+        a,b=kit.fx('tap',int(t*9),SR),kit.fx('hit',2,SR)
+        if not(a and b): return None
+        x=np.zeros((max(len(a[0]),len(b[0]))+200,2));m=max(a[1],b[1]);put(x,m-b[1],b[0]);put(x,m-a[1],a[0],.8);return x,m
+    q=kit.fx(KX[k],int(t*9),SR) if k in KX else None
+    if not q: return None
+    x,sy=q
+    if k=='rise': return x,0.
+    if k in('tick','quill') and d: L=max(.25,d);m=int(L*SR);x=np.concatenate([x]*(1+m//max(1,len(x))))[:m] if k=='quill' else kit.stretch(x,len(x)/SR/L,SR)[:m];return edges(x,.004,.03),0.
+    if k in('rain','roar','cheer','ooh','claps') and d:
+        m=int((d+(.5 if k!='rain' else 0))*SR);c=int(.4*SR);L=len(x)
+        while len(x)<m: w=sm(np.arange(c)/c)[:,None];x=np.concatenate([x[:-c],x[-c:]*(1-w)+x[:c]*w,x[c:L]])
+        return edges(x[:m],.02,min(.8,m/SR/2)),(.1 if k in('roar','cheer') else 0.)
+    return x,sy
 def effects(J,n,s,vr):
-    fx=np.zeros((n,2));send=np.zeros((n,2));P=J['pay']
+    fx=np.zeros((n,2));send=np.zeros((n,2));P=J['pay'];real=kit.ready()
     for t,k,g,d in J['sfx']:
         if k not in FX: print('  no sound for',k);continue
-        x=roar(d,90,max([1.1]+[b-t+.5 for a,b in spans(J) if a<=t+.3<b])) if k=='roar' else FX[k](d,s);y=x*vr*db(LEVEL[k][0]+g)/loud(x,.3 if k in('roar','cheer','ooh','rain','wind','jet','claps','night') else .05);p=R.uniform(.42,.58);put(fx,t,y,1,p);put(send,t,y,LEVEL[k][1],p)
+        K=kfx(k,d,t) if real else None;x,sy=K if K else (None,0);at=max(0,t-sy)
+        if x is None: x=roar(d,90,max([1.1]+[b-t+.5 for a,b in spans(J) if a<=t+.3<b])) if k=='roar' else FX[k](d,s)
+        y=x*vr*db(LEVEL[k][0]+g)/loud(x,.3 if k in('roar','cheer','ooh','rain','wind','jet','claps','night') else .05);p=R.uniform(.42,.58);put(fx,at,y,1,p);put(send,at,y,LEVEL[k][1]*(.5 if K else 1),p)
     h=hall(1.9,220,1);return fx+.55*np.stack([oaconvolve(send[:,c],h[:,c])[:n] for c in(0,1)],1)
 
 # ================================================================ mix
@@ -489,13 +527,13 @@ def spans(J):
 def mix(J,voice=None,log=print):
     global R
     R=np.random.default_rng(J['seed']*31+7);CACHE.clear();n=round(J['dur']*SR);t=np.arange(n)/SR;T0=time.time();vr=.16;P,D=J['pay'],J['dur'];talk=voice is not None and np.abs(voice).max()>1e-3
-    v=np.zeros(n);voice=voice[:n] if talk else v
-    if talk: v[:len(voice)]=voice;v=narrator(v)
+    v=np.zeros(n);voice=voice[:n] if talk else v;real=kit.ready()
+    if talk: v[:len(voice)]=voice;v=kit.polish(v,SR) if real else narrator(v)
     mu,s=music(J,n);T1=time.time();mu*=vr*db(1 if J['style']!='heart' else 2)/loud(mu,2.5);mu*=db(-3*(1-sm((t-P+.2)/.2)))[:,None]
     fx=effects(J,n,s,vr);cr=stadium(J,n,s,vr)
     if s.chant and J['style'] in('stadium','anthem','hybrid','chase'): # the stand sings along
         x=chant(s,P,min(D-1,J['beats'][-1]['t0']+1));fx+=x/max(1e-9,loud(x,.5))*vr*db(-9)
-    sp=spans(J) if talk else [];mid=flt(mu,[900,4200],'band',1);k=fader(sp,n,0.);acc=np.maximum(*[(t>=p-.02)*(1-sm((t-p-.3)/.45)) for p in(0,P)]);punch=lambda f:f+(np.maximum(f,db(-1.5))-f)*acc;f6=punch(fader(sp,n,db(-6),up=.3))[:,None];mu=(mu-.3*mid*(1-k)[:,None])*punch(fader(sp,n,db(-8.5)))[:,None];fx*=f6;cr*=fader(sp,n,db(-3))[:,None]
+    sp=spans(J) if talk else [];mid=flt(mu,[900,4200],'band',1);k=fader(sp,n,0.);acc=np.maximum(*[(t>=p-.02)*(1-sm((t-p-.3)/.45)) for p in(0,P)]);punch=lambda f:f+(np.maximum(f,db(-1.5))-f)*acc;f6=punch(fader(sp,n,db(-6),up=.3))[:,None];mu=(mu-.3*mid*(1-k)[:,None])*punch(fader(sp,n,db(-7.5 if real else -8.5)))[:,None];fx*=f6;cr*=fader(sp,n,db(-3))[:,None]
     # wherever the bed still crowds a line, lean it back exactly there; single hits may punch through
     kw=lambda x:sosfilt(KW,x,axis=0);pw=lambda x,i,j:float(np.mean(x[i:j]**2))+1e-15
     if talk:
@@ -505,7 +543,7 @@ def mix(J,voice=None,log=print):
                 i,j=int(c*SR),int(min(b,c+.8)*SR)
                 if j-i<.3*SR: i=max(0,j-int(.4*SR))
                 on=any(c<p+.5 and c+.8>p+.05 for p in(0,P));V_,M_,F_=(vh,mh,fh) if on else (vk,mk,fk) # the hook and the payoff may hit: there only the range of the voice is kept clear
-                E=pw(V_,i,j)*10**(-1.08 if on and c<1 else -1.24);m_,f=pw(M_,i,j),pw(F_,i,j);gf=min(1,max(.55*E,E-m_)/f);gm=min(1,max(.45*E,E-gf*f)/m_);lm[i:j]=np.maximum(lm[i:j],-10*np.log10(gm));lf[i:j]=np.maximum(lf[i:j],-10*np.log10(gf))
+                E=pw(V_,i,j)*10**((-1.0 if on and c<1 else -1.1) if real else (-1.08 if on and c<1 else -1.24));m_,f=pw(M_,i,j),pw(F_,i,j);gf=min(1,max(.55*E,E-m_)/f);gm=min(1,max(.45*E,E-gf*f)/m_);lm[i:j]=np.maximum(lm[i:j],-10*np.log10(gm));lf[i:j]=np.maximum(lf[i:j],-10*np.log10(gf))
         lm,lf=(avg(top(x,int(.2*SR)),int(.2*SR)) for x in(lm,lf));mu*=db(-lm)[:,None];fx=(fx+cr)*db(-lf)[:,None]
     else: fx=fx+cr
     vs=np.stack([v,v],1);room=hall(.5,300,2);vs+=.035*np.stack([oaconvolve(v,room[:,c])[:n] for c in(0,1)],1);out=vs+mu+fx;f=np.minimum(1,np.minimum(t/.002,(D-t)/.006))[:,None];g=db(-14-lufs(out))

@@ -5,3 +5,5 @@ out/
 voices-v1.0.bin
 __pycache__/
 *.new
+soundkit/
+soundkit.tar
