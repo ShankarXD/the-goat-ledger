@@ -37,5 +37,27 @@
 "first": "Lakers or Celtics? Sorry, one of you will not like this page.",
 "last": "Did you get number one right?",
 "shape": "hook rank rank rank verdict ask"
+},
+{
+"t": "club:manutd:milan",
+"who": [
+"manutd",
+"milan"
+],
+"hook": "SHOW ME THE TROPHIES",
+"first": "Manchester United says history. AC Milan says history too. Fine, show me the trophies.",
+"last": "And who should face Manchester United next?",
+"shape": "hook duel duel duel duel duel verdict ask"
+},
+{
+"t": "club:liverpool:manutd",
+"who": [
+"liverpool",
+"manutd"
+],
+"hook": "PICK A SCARF",
+"first": "Pick a scarf, Liverpool or Manchester United, and do not take it off before the end.",
+"last": "So, do you agree with the book?",
+"shape": "hook duel duel duel duel duel verdict ask"
 }
 ]
