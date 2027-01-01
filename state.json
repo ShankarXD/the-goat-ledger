@@ -106,6 +106,30 @@
 ]
 },
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2027-01-01-r2",
+"rec": {
+"t": "race:lg:barca-dortmund-santos",
+"f": "goatrace",
+"s": "soccer",
+"w": [
+"barca",
+"dortmund",
+"santos"
+],
+"no": 6
+},
+"at": "2027-01-01T17:00:00-05:00",
+"cap": {
+"title": "Barcelona, Borussia Dortmund or Santos: who was faster?",
+"text": "Barcelona, Borussia Dortmund or Santos: who was faster?\n\nLeague titles year by year, from 1928 to 2027.\n\nDid you see that coming?\n\nNumbers: Wikipedia, January 2027.",
+"tags": "#soccer #football #barcelona #dortmund #sportshistory"
+},
+"v": "1137524109342810",
+"box": [
+"17920888452286649"
+],
+"boxed": "2027-01-01T16:09:26-05:00"
+},
 "pause": null
 }
