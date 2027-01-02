@@ -1,6 +1,6 @@
 {
 "start": "2026-12-31T09:28:45-05:00",
-"no": 6,
+"no": 7,
 "cards": 3,
 "posts": {
 "2026-12-31-r0": {
@@ -113,6 +113,21 @@
 "cover": 1,
 "ig": "18123826924807904",
 "igat": "2027-01-01T17:00:17-05:00"
+},
+"2027-01-01-r3": {
+"t": "num:bo:ronaldo",
+"f": "number",
+"s": "soccer",
+"w": [
+"ronaldo"
+],
+"no": 7,
+"fb": "2289385425323985",
+"at": "2027-01-01T21:00:01-05:00",
+"igbox": [
+"17920916883286649"
+],
+"boxed": "2027-01-01T20:14:35-05:00"
 }
 },
 "bad": {
@@ -122,28 +137,6 @@
 ]
 },
 "tries": {},
-"sending": {
-"key": "2027-01-01-r3",
-"rec": {
-"t": "num:bo:ronaldo",
-"f": "number",
-"s": "soccer",
-"w": [
-"ronaldo"
-],
-"no": 7
-},
-"at": "2027-01-01T21:00:00-05:00",
-"cap": {
-"title": "Ronaldo has more than Ronaldinho, Modrić, Baggio and Zidane together",
-"text": "Ronaldo has more than Ronaldinho, Modrić, Baggio and Zidane together\n\nBallon d'Ors, best player of the year: 5 against 4.\n\nWill anybody ever beat this?\n\nNumbers: Wikipedia, January 2027.",
-"tags": "#soccer #football #ronaldo #zidane #sportshistory"
-},
-"v": "2289385425323985",
-"box": [
-"17920916883286649"
-],
-"boxed": "2027-01-01T20:14:35-05:00"
-},
+"sending": null,
 "pause": null
 }
