@@ -214,6 +214,10 @@ def tidy(a):
                     b['who']=[z if isinstance(z,dict) else dict(k=str(z)) for z in (w if isinstance(w,list) else [w] if w else [])];b['place']=b.get('place') if b.get('place') in check.PLACE else 'stadium'
                     for z in b['who']: z['act']=z['act'] if z.get('act') in check.ACT else {'score':'kick','shoot':'dunk' if b['place']=='court' else 'kick','pass':'kick','cheer':'celebrate','block':'jump','fight':'punch','dance':'celebrate'}.get(str(z.get('act')),'stand')
                     if b.get('prop') not in PROP: b.pop('prop',None)
+        # a picture without anybody in it: the subject of the film stands there
+        L=[b for b in a.get('beats') or [] if isinstance(b,dict)];me=next((str(w[0]) for b in L for w in [b.get('who')] if b.get('kind')=='hook' and isinstance(w,list) and w),None) or next((str(b['who']) for b in L if b.get('kind')=='intro' and isinstance(b.get('who'),str)),None)
+        for b in L:
+            if me and b.get('kind')=='scene' and not b.get('who'): b['who']=[dict(k=me,act='stand')]
     return a
 def head(): return f'You are the head writer of The GOAT Ledger, a premium page with short 3D films about soccer (3 of 4) and US sports, for viewers in the United States. Date: {now():%A, %B} {now().day}, {now().year}.\n'
 def ideas(H):
