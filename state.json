@@ -161,5 +161,24 @@
 "tries": {},
 "sending": null,
 "pause": null,
-"judge": {}
+"judge": {
+"num:ig:pele": {
+"tries": 1,
+"score": 87,
+"leaves": "00:15, because the pacing slows down significantly while showing the individual stats for Pele alone, causing a loss of momentum.",
+"commands": [
+"Shorten the duration of the individual player stat reveals to maintain higher energy.",
+"Add a visual indicator comparing the total of the three players against Pele's total earlier in the video.",
+"Ensure the text overlays are perfectly centered to avoid any slight visual jitter.",
+"Change the picture more often: the longest time without a new view is 4.6 s. Nothing longer than 4 seconds.",
+"Build the chain of questions: now only 3 questions are opened and answered. Every 6 to 10 seconds an answer that opens the next, bigger question, 5 or more links."
+],
+"new": {
+"hook_on_screen": "Pele vs 3 Legends",
+"first_line": "Can one player really have more goals than three legends combined?",
+"cover_text": "Pele Beats Three",
+"ending": "Honestly, did you know this?"
+}
+}
+}
 }
