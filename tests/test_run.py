@@ -77,7 +77,7 @@ def fake_do(cmd,t,**env):
         if x['t'] in BROKEN: raise subprocess.CalledProcessError(1,cmd)
         assert env['ENTRY_NO'].isdigit();json.dump(dict(id=cmd[4],caption=dict(title=x['t'],text=f"[{x['t']}] who?",tags='#a #b #c #d #e')),open(f'out/{cmd[4]}.json','w'))
     elif 'orders.py' in cmd: REMADE.append(json.load(open(f'out/{cmd[2]}.json'))['caption']['title'])
-    elif 'say.py' in cmd: os.makedirs('snap',exist_ok=True);open('snap/good.json','a').write(cmd[2]+' ');f=f'out/{cmd[2]}.json';J=json.load(open(f));J['dur']=35.;json.dump(J,open(f,'w'));open(f[:-4]+'wav','w').write('x');forward(200)
+    elif 'say.py' in cmd: os.makedirs('snap',exist_ok=True);open('snap/good.json','a').write(cmd[2]+' ');f=f'out/{cmd[2]}.json';J=json.load(open(f));J['dur']=52.;json.dump(J,open(f,'w'));open(f[:-4]+'wav','w').write('x');forward(200)
     elif 'cards.py' in cmd:
         forward(60)
         if not CARDS['ok']: raise subprocess.CalledProcessError(1,cmd)
@@ -249,19 +249,19 @@ def test_real_curl():
     w.shutdown()
 def test_film_check():
     """real films: a good one passes, black, silent, short, slow and still ones do not"""
-    def make(n,src,snd='sine=f=300',d=30,fps=60,size='1080x1920'): f=f'{TMP}/{n}.mp4';sh('ffmpeg','-y','-v','error','-f','lavfi','-i',f'{src}{"" if src.endswith("=") else ":"}s={size}:r={fps}:d={d}','-f','lavfi','-i',f'{snd}{":" if "=" in snd else "="}d={d}','-c:v','libx264','-preset','ultrafast','-b:v','3M','-minrate','3M','-maxrate','3M','-bufsize','3M','-x264-params','nal-hrd=cbr','-pix_fmt','yuv420p','-shortest',f);return f
-    REAL_LOOK(make('good','testsrc2='),30)
+    def make(n,src,snd='sine=f=300',d=50,fps=60,size='1080x1920'): f=f'{TMP}/{n}.mp4';sh('ffmpeg','-y','-v','error','-f','lavfi','-i',f'{src}{"" if src.endswith("=") else ":"}s={size}:r={fps}:d={d}','-f','lavfi','-i',f'{snd}{":" if "=" in snd else "="}d={d}','-c:v','libx264','-preset','ultrafast','-b:v','3M','-minrate','3M','-maxrate','3M','-bufsize','3M','-x264-params','nal-hrd=cbr','-pix_fmt','yuv420p','-shortest',f);return f
+    REAL_LOOK(make('good','testsrc2='),50)
     for n,why,a in(('black','black',dict(src='color=c=0x080a08')),('still','stand still',dict(src='smptebars=')),('silent','silent',dict(src='testsrc2=',snd='anullsrc')),('short','length',dict(src='testsrc2=',d=12)),('slow','format',dict(src='testsrc2=',fps=30)),('wide','format',dict(src='testsrc2=',size='1920x1080'))):
-        try: REAL_LOOK(make(n,**a),a.get('d',30))
+        try: REAL_LOOK(make(n,**a),a.get('d',50))
         except RuntimeError as e: assert why in str(e),(n,e)
         else: raise AssertionError(n+' was accepted')
 def test_zz_judge():
-    """ten days with a strict judge: nothing under 90 goes out, nothing twice, the gaps stay, hardly a place stays empty"""
+    """ten days with a strict judge: under 90 only the best of its time goes out, nothing twice, the gaps stay, hardly a place stays empty"""
     STRICT[0]=1;run.do,run.git,run.look=fake_do,racing_git,lambda f,want:None;T[0]=D.datetime(2027,3,1,0,5,tzinfo=NY);a=T[0];simulate(a,10,{});STRICT[0]=0
     F=[(t,k,topic(c)) for t,k,c in M.fb if t>=a];Q=[c for _,k,c in F if k=='reel'];want=sum(s.kind=='r' for n in range(10) for s in run.slots(a.date()+D.timedelta(days=n)))
     assert len(set(Q))==len(Q) and min((y[0]-x[0]).total_seconds() for x,y in zip(F,F[1:]))>=114.9*60 and BACK and REMADE
-    assert all(p['judge']==93 for k,p in run.S['posts'].items() if k>='2027-03' and '-r' in k and p.get('fb')) and not set(Q)&{x for x in BACK if SEEN[x]<2 or sum(map(ord,x))%16==4}
-    print(f'judge: {len(Q)} of {want} places filled, {len(BACK)} sent back, {len(set(REMADE))} made again, {len(set(REMADE)&set(Q))} of them out, {sum(k=="card" for _,k,_ in F)} pictures');assert len(Q)>=want*.85
+    assert all(p['judge'] in(93,84) for k,p in run.S['posts'].items() if k>='2027-03' and '-r' in k and p.get('fb')) and not set(Q)&{x for x in BACK if SEEN[x]<2 and sum(map(ord,x))%16<4}
+    print(f'judge: {len(Q)} of {want} places filled, {len(BACK)} sent back, {len(set(REMADE))} made again, {len(set(REMADE)&set(Q))} of them out, {sum(k=="card" for _,k,_ in F)} pictures');assert len(Q)>=want*.95
 if __name__=='__main__':
     try:
         with contextlib.redirect_stderr(sys.stderr):
