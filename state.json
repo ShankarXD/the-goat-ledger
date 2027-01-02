@@ -144,5 +144,24 @@
 },
 "tries": {},
 "sending": null,
-"pause": null
+"pause": null,
+"judge": {
+"duel:jordan:kobe": {
+"tries": 1,
+"score": 88,
+"leaves": "00:35",
+"commands": [
+"Keep the five-round head-to-head structure as it successfully paces the entire comparison.",
+"Maintain the large, high-contrast yellow text boxes for all stats to ensure readability on muted mobile screens.",
+"Keep the dynamic camera angles and animated scaling visuals that match each specific statistic category.",
+"Change the picture more often: the longest time without a new view is 5.0 s. Nothing longer than 4 seconds."
+],
+"new": {
+"hook_on_screen": "TEACHER OR STUDENT?",
+"first_line": "Kobe spent a lifetime chasing every Jordan move.",
+"cover_text": "JORDAN VS KOBE",
+"ending": "So Jordan officially goes into the ledger as the undisputed GOAT."
+}
+}
+}
 }
