@@ -9,6 +9,7 @@ import datetime as D,json,os,random,re,shutil,subprocess,sys,time
 from zoneinfo import ZoneInfo
 import graph as G
 from graph import say,clean
+import jury
 CFG=json.load(open('config.json'));TZ=ZoneInfo(CFG['timezone']);ST='state.json';mins=lambda n:D.timedelta(minutes=n)
 GAP,LEAD,CLEAD=mins(CFG['gap_minutes']),mins(CFG['reel_lead_minutes']),mins(CFG['card_lead_minutes'])
 GIT=bool(os.environ.get('GITHUB_ACTIONS'))
@@ -86,7 +87,7 @@ def reels(): return [S['posts'][k] for k in sorted(S['posts']) if slot(k) and sl
 def choose(L,day,worth):
     """Hard wishes first: about one in four from US sports, no format twice a day, nobody two days running. Then the highest score."""
     R={k:p for k,p in S['posts'].items() if '-r' in k and p.get('t')};used={p['t'] for p in R.values()}|{(S['sending'] or {}).get('rec',{}).get('t')}
-    ok=lambda x:(b:=S['bad'].get(x['t'])) is None or b[0]<3 and b[1]<=str(day-D.timedelta(days=3))
+    back=S.get('judge',{});ok=lambda x:back.get(x['t'],{}).get('tries',0)<3 and ((b:=S['bad'].get(x['t'])) is None or b[0]<3 and b[1]<=str(day-D.timedelta(days=3)))
     C=[x for x in L if x['t'] not in used and ok(x)]
     if not C: # the bank is empty: what is longest ago comes back with fresh numbers
         ago={p['t']:k for k,p in sorted(R.items())};C=sorted([x for x in L if ok(x) and ago.get(x['t'],'')<str(day-D.timedelta(days=120))],key=lambda x:ago.get(x['t'],''))[:40]
@@ -97,7 +98,7 @@ def choose(L,day,worth):
     def rank(x):
         w=set(x.get('who') or []);broken=4*bool(w&near)+2*(x['format'] in form)+(us(x['sport'])!=want)-3*bool(x.get('fresh') and news<2)   # two of the day's reels are about today
         return broken,-(worth(x)-5*(x['format'] in yform)-6*bool(w&week)),x['t']
-    return sorted(C,key=rank)
+    return sorted([x for x in C if x['t'] in back],key=lambda x:-back[x['t']]['score'])[:2]+[x for x in sorted(C,key=rank) if x['t'] not in back]   # first what the judge sent back, made by his commands
 def scorer(L):
     """viral score from the judge, moved by what our own viewers and the big sports accounts showed"""
     import viral,learn,scout
@@ -129,7 +130,11 @@ def prepare(dry=False,topic=None):
         try:
             for f in os.listdir('out'):
                 if f.startswith(i+'.'): os.remove('out/'+f)
-            do([sys.executable,'topics.py','make',x['t'],i],600,ENTRY_NO=str(S['no']+1));do([sys.executable,'say.py',i],1500)
+            do([sys.executable,'topics.py','make',x['t'],i],600,ENTRY_NO=str(S['no']+1))
+            if x['t'] in S.get('judge',{}):
+                try: do([sys.executable,'orders.py',i],900)
+                except Exception as e: say('not written again:',repr(e)[:120])
+            do([sys.executable,'say.py',i],1500)
             if json.load(open(f'out/{i}.json')).get('voiced')=='none': raise RuntimeError('no voice was recorded')
             J=json.load(open(f'out/{i}.json'));a,b=CFG['seconds'];c=J['caption']
             if not a<=J['dur']<=b: raise RuntimeError(f"{J['dur']:.1f} s long")
@@ -219,16 +224,34 @@ def pause(e,hours=12):
 def link_id():
     try: return G.retry(G.ig_id)
     except (G.Refused,G.Lost) as e: say('Instagram link not readable, Facebook goes on alone:',e);return ''
+jury_ready=lambda:bool(os.environ.get('GEMINI_API_KEY'))
+def judged(i,t,mp4,jpg,c):
+    """search words into the caption, then the judge: under 90 the film stays here and is made again by his commands"""
+    import learn
+    J=json.load(open(f'out/{i}.json'))
+    try: proof=learn.table([])
+    except Exception: proof=''
+    m=dict(page='The GOAT Ledger',niche='animated soccer and US sports comparisons, records and debates',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(b.get('say') or '' for b in J.get('beats',[])),min=26,max=46,proof=proof)
+    try: v,k=jury.one(mp4,m,jpg)
+    except jury.NoVerdict as e: say('no verdict, nothing goes out without one:',e);return None,c
+    say(jury.show(v));c=dict(c,text=m['caption'],tags=m['tags'] if isinstance(m['tags'],str) else ' '.join(m['tags']));B=S.setdefault('judge',{})
+    if v['passed']: B.pop(t,None);return v['score'],c
+    q=B.setdefault(t,dict(tries=0));q.update(tries=q['tries']+1,score=v['score'],leaves=v['leaves_at'],commands=v['commands'],new=v['new']);[B.pop(x) for x in list(B)[:-60]];return False,c
 def finish(i,n,dry=False):
     W=json.load(open(f'out/{i}.slot.json'));key=W.pop('key')
-    if dry: film(i,n);say('Test only, nothing was posted.');return
+    if dry:
+        mp4,jpg,c=film(i,n)
+        if jury_ready(): g,c=judged(i,W['t'],mp4,jpg,c);say('would go out:',g);say(c['text']+'\n\n'+c['tags'])
+        say('Test only, nothing was posted.');return
     s=slot(key);t=now()
     if not s or key in S['posts'] or S['sending']: say('Already done.');return
     try: mp4,jpg,c=film(i,n)
     except Exception as e: failed(key,f'film failed: {clean(repr(e))[:200]}',W['t'])
+    good,c=('by hand',c) if key.endswith('-r0') else judged(i,W['t'],mp4,jpg,c)   # by hand: a person has seen it
+    if not good: save(f"{W['t']}: "+('the judge had no time' if good is None else f"judge {S['judge'][W['t']]['score']}, sent back"));return
     goal=max(s.at,last('at')+GAP)
     if max(goal,t).date()!=s.day: say('Its day is over, it is let go.');return
-    ig=link_id();rec=dict(W,no=S['no']+1);v=None;err=[];B=Boxes(ig,mp4,jpg,(c['text']+'\n\n'+c['tags'])[:2150]) if ig else None;boxed=stamp(now())
+    ig=link_id();rec=dict(W,no=S['no']+1,judge=good);v=None;err=[];B=Boxes(ig,mp4,jpg,(c['text']+'\n\n'+c['tags'])[:2150]) if ig else None;boxed=stamp(now())
     while not v: # when Facebook is away for a while, the finished film waits here for up to an hour
         try: v=G.fb_upload(mp4);err=[]
         except (G.Refused,G.Lost) as e:

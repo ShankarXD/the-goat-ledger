@@ -111,6 +111,7 @@ jobs:
         env:
           FB_PAGE_ID: ${{ !inputs.dry && secrets.FB_PAGE_ID || '' }}
           FB_PAGE_TOKEN: ${{ !inputs.dry && secrets.FB_PAGE_TOKEN || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY: ${{ inputs.dry }}
           ID: ${{ needs.start.outputs.id }}
         run: if [ -n "$DRY" ]; then python3 run.py finish "$ID" 8 --dry; else python3 run.py finish "$ID" 8; fi
