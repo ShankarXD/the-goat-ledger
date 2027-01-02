@@ -143,25 +143,31 @@
 ]
 },
 "tries": {},
-"sending": null,
-"pause": null,
-"judge": {
-"duel:jordan:kobe": {
-"tries": 1,
-"score": 88,
-"leaves": "00:35",
-"commands": [
-"Keep the five-round head-to-head structure as it successfully paces the entire comparison.",
-"Maintain the large, high-contrast yellow text boxes for all stats to ensure readability on muted mobile screens.",
-"Keep the dynamic camera angles and animated scaling visuals that match each specific statistic category.",
-"Change the picture more often: the longest time without a new view is 5.0 s. Nothing longer than 4 seconds."
+"sending": {
+"key": "2027-01-02-r1",
+"rec": {
+"t": "duel:jordan:kobe",
+"f": "duel",
+"s": "nba",
+"w": [
+"jordan",
+"kobe"
 ],
-"new": {
-"hook_on_screen": "TEACHER OR STUDENT?",
-"first_line": "Kobe spent a lifetime chasing every Jordan move.",
-"cover_text": "JORDAN VS KOBE",
-"ending": "So Jordan officially goes into the ledger as the undisputed GOAT."
-}
-}
-}
+"no": 8,
+"judge": 90
+},
+"at": "2027-01-02T10:00:00-05:00",
+"cap": {
+"title": "Michael Jordan vs Kobe Bryant: who has the bigger numbers?",
+"text": "Michael Jordan vs Kobe Bryant: who has the bigger numbers?\n\nFive rounds: Career assists, Points per game, Career rebounds, Finals MVPs, MVP awards. It is 2-2 before the last one.\n\nWhich number did we forget?\n\nNumbers: Wikipedia, January 2027.\n\nThis nba player stats comparison fuels the basketball goat debate through numbers.",
+"tags": "#nba #basketball #comparison #animation #sports"
+},
+"v": "1892645418403217",
+"box": [
+"17921029155286649"
+],
+"boxed": "2027-01-02T09:28:12-05:00"
+},
+"pause": null,
+"judge": {}
 }
