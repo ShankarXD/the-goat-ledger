@@ -20,12 +20,17 @@ def models():
     return ML[0]
 
 # ---------------------------------------------------------------- text model
+def loads(t):
+    t=re.sub(r'^```\w*|```$','',t.strip()).strip()
+    try: return json.loads(t)
+    except ValueError: i=min(t.find(c) for c in '{[' if c in t);return json.loads(t[i:max(t.rfind('}'),t.rfind(']'))+1],strict=False)
 PAUSE={};PLAIN=set()   # model: rests until then; models that do not take a schema
 def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0,small=False,best=False):
     """patient: so many seconds only the two best models are asked, again and again, because they write much better; after that the small ones may help. small: the other way round, saves the few questions a day the best ones answer"""
     if not KEY: return None
     t0=time.time();end=t0+budget;z=sorted([m for m in models() if re.fullmatch(r'gemini-\d+(\.\d+)?-flash(-lite)?',m)],key=lambda m:-float(re.search(r'\d+(\.\d+)?',m)[0]))
     full=[m for m in z if 'lite' not in m];lite=[m for m in z if 'lite' in m];every=(lite[:2]+full[:3] if small else full[:2]+lite[:2]+full[2:3]) or ['gemini-flash-latest','gemini-2.5-flash'];empty=0
+    if 'gemma-4-31b-it' in models(): every=(['gemma-4-31b-it']+every) if small else every[:2]+['gemma-4-31b-it']+every[2:]   # writes well and has far more free questions
     if best: every=full[:3] or every   # rather no answer than one from a small model
     while True:
         early=patient and time.time()-t0<patient and any(PAUSE.get(m,0)<t0+patient for m in full[:3]);L=full[:3] if early else every
@@ -36,9 +41,10 @@ def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0,small=False,best=False
             g=dict(temperature=temp,responseMimeType='application/json',maxOutputTokens=16000 if patient else 8000)
             if float(re.search(r'\d+(\.\d+)?',m)[0] if re.search(r'\d',m) else 3)>=3: g['thinkingConfig']=dict(thinkingLevel='low')   # without this the big ones think for longer than we can wait
             if schema and (m,id(schema)) not in PLAIN: g['responseJsonSchema']=schema
+            if 'gemma' in m: g=dict(temperature=temp,maxOutputTokens=16000)
             try:
-                r=call(f'/models/{m}:generateContent',dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=g),min(150 if patient else 45,left))
-                a=ok(json.loads(re.sub(r'^```\w*|```$','',''.join(q.get('text','') for q in r['candidates'][0]['content']['parts'] if not q.get('thought')).strip())))
+                r=call(f'/models/{m}:generateContent',dict(contents=[dict(parts=[dict(text=prompt+('\n\nAnswer only with one JSON object'+(' that follows this schema: '+json.dumps(schema) if schema else '')+'.' if 'gemma' in m else ''))])],generationConfig=g),min(150 if patient or 'gemma' in m else 45,left))
+                a=ok(loads(''.join(q.get('text','') for q in r['candidates'][0]['content']['parts'] if not q.get('thought'))))
                 if a is not None: print(f'  text by {m}, {time.time()-t0:.0f}s',flush=True);return a
                 print('  text',m,'not usable',flush=True);PAUSE[m]=time.time()+3;empty+=1
             except urllib.error.HTTPError as e:
