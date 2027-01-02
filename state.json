@@ -122,6 +122,28 @@
 ]
 },
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2027-01-01-r3",
+"rec": {
+"t": "num:bo:ronaldo",
+"f": "number",
+"s": "soccer",
+"w": [
+"ronaldo"
+],
+"no": 7
+},
+"at": "2027-01-01T21:00:00-05:00",
+"cap": {
+"title": "Ronaldo has more than Ronaldinho, Modrić, Baggio and Zidane together",
+"text": "Ronaldo has more than Ronaldinho, Modrić, Baggio and Zidane together\n\nBallon d'Ors, best player of the year: 5 against 4.\n\nWill anybody ever beat this?\n\nNumbers: Wikipedia, January 2027.",
+"tags": "#soccer #football #ronaldo #zidane #sportshistory"
+},
+"v": "2289385425323985",
+"box": [
+"17920916883286649"
+],
+"boxed": "2027-01-01T20:14:35-05:00"
+},
 "pause": null
 }
