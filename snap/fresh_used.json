@@ -96,5 +96,18 @@
 "first": "Kobe studied every move of Jordan. Did he pass him anywhere?",
 "last": "Which number did we forget?",
 "shape": "hook duel duel duel duel duel verdict ask"
+},
+{
+"t": "num:ig:pele",
+"who": [
+"pele",
+"yamal",
+"maradona",
+"zidane"
+],
+"hook": "ONE NUMBER. NO SENSE.",
+"first": "I checked this number three times. Pelé, and it makes no sense.",
+"last": "Honestly, did you know this?",
+"shape": "hook rank count count verdict ask"
 }
 ]
