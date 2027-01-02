@@ -71,5 +71,19 @@
 "first": "Barcelona or Borussia Dortmund? Watch who takes over, year by year.",
 "last": "Did you see that coming?",
 "shape": "hook race race rank verdict ask"
+},
+{
+"t": "num:bo:ronaldo",
+"who": [
+"ronaldo",
+"ronaldinho",
+"modric",
+"baggio",
+"zidane"
+],
+"hook": "IS THIS A TYPO?",
+"first": "Somebody wrote a number next to Ronaldo, and I thought it was a mistake.",
+"last": "Will anybody ever beat this?",
+"shape": "hook rank count count verdict ask"
 }
 ]
