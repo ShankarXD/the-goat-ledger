@@ -85,5 +85,16 @@
 "first": "Somebody wrote a number next to Ronaldo, and I thought it was a mistake.",
 "last": "Will anybody ever beat this?",
 "shape": "hook rank count count verdict ask"
+},
+{
+"t": "duel:jordan:kobe",
+"who": [
+"jordan",
+"kobe"
+],
+"hook": "TEACHER OR STUDENT?",
+"first": "Kobe studied every move of Jordan. Did he pass him anywhere?",
+"last": "Which number did we forget?",
+"shape": "hook duel duel duel duel duel verdict ask"
 }
 ]
