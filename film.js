@@ -120,6 +120,8 @@ const riddle = GUESS ? numeral() : null, askMark = (t, k = 1) => { riddle.set('?
 
 const D = {};
 /** picks the shot that is on now: [[from, fn(seconds in the shot, 0..1 of the shot)], …] */
+/** a long wait for the number is cut into views of at most three seconds: true in every second one */
+const other = (u, top) => { const z = top - .55, n = Math.max(1, Math.ceil(z / 3.1)); return u < z && Math.floor(u / (z / n)) % 2 == 1; };
 const cuts = (u, L, list) => { let i = list.length - 1; while (i && u < list[i][0]) i--; const a = list[i][0], z = list[i + 1]?.[0] ?? L; return list[i][1](u - a, cl((u - a) / (z - a)), i); };
 const head = (f, h = 1.62) => { const p = f.root.position; return [p.x, p.y + h * f.height / 1.8 * f.root.scale.y, p.z]; };
 /** the height of the head right now (jumping, crouching); the camera follows it half way */
@@ -247,7 +249,7 @@ D.duel = (b, u, t) => { const L = b.L, W1 = b.win == 'a' ? 0 : b.win == 'b' ? 1 
   const nsh = i => P.tower ? { c: [P.X[i], Y + P.hs[i] + .5, 0], w: 1.45, h: 2.75, az: (i ? 1 : -1) * .14, el: -.1, fov: 40, hf: .46, wf: .95, sy: .55 } : P.np ? { c: [NP[i][0], NP[i][1] + .2, NP[i][2]], w: 1.4, h: .8, az: (i ? 1 : -1) * .12, el: -.02, fov: 40, hf: .4, wf: .85, sy: .53 } : { ...wide(u), w: P.w * .8, h: (P.hi - P.lo) * .8 };
   const med = (f, i, q, hero) => near(f, { c: chase(f, .85), w: 1.0, h: 1.02, az: (i ? -1 : 1) * mix(-.75, -.3, eo(q)), el: hero ? mix(-.4, -.26, q) : mix(.02, .08, q), fov: hero ? 46 : 34, hf: .43, wf: .9, sy: .585 });
   let S; const qa = cl((u - R0) / (Math.min(R1, L, R2) - R0)), qb = cl((u - R1) / (Math.min(L, R2) - R1)), H1 = q => med(fw, win, q, true), L1 = q => med(fl, 1 - win, q, false);
-  if (u < top - .1 || tie && u < R0) S = wide(u);
+  if (other(u, top)) { const z = wide(9); S = { ...z, w: z.w * 1.04, h: z.h * .98, az: -sd * (P.flat ? .28 : .55) + u * .03, el: Math.max(.17, P.el ?? 0) }; } else if (u < top - .1 || tie && u < R0) S = wide(u);
   else if (tie) S = { ...wide(u), az: -sd * (.7 - (u - R0) * .5), el: .02 };
   else if (u >= R2) { const z = wide(9); S = { ...z, w: P.w * .97 - (u - R2) * .15, h: (P.hi - P.lo) * 1.02, az: -sd * mix(.5, .05, eo((u - R2) / .9)), el: Math.max(.08, P.el ?? 0) }; } // both once more, the picture for the score
   else if (u < R0) S = blendShot(wide(u), nsh(win), eo((u - top + .1) / .2) * (CALM ? .22 : 1)); // slam onto the number
@@ -261,7 +263,7 @@ D.count = (b, u, t) => { const way = ['big', 'fall', 'page'][(LOOK.end + b.i) % 
   const Hn = Math.min(1.9, WD.h * .36), e = eo(u / (L * .8)), who = b.k && side(b.k, 0, fall ? .5 : inside ? 1.2 : 1.8, 0, won ? 'celebrate' : fall ? 'hips' : 'stand', won ? u - top : t, { solo: true }); if (who) rise(who, u / .5);
   if (pg) { const g = ledger.g; g.scale.setScalar(.56); g.position.set(0, 1.72, -1.1); ledger.write(b.txt, won ? 1 : cl((u - .1) / (top - .1)) * .995, { size: 1.9, y: .9, side: 'r' }); ledger.write(N(b.k), cl(u * 3), { size: .5, y: .6, side: 'l' }); if (won) ledger.write('IN THE BOOK', 1, { size: .42, y: 3.3, side: 'r', stamp: true, rot: -.1 }); if (who) who.root.position.set(-.72, 0, .2); }
   bigN.set(run(b.txt, fall ? 1 : k), Hn * (.8 + .2 * k + .12 * hit(u, top)), 3.5); const drop = fall ? Math.min(4.5, WD.h - Hn) * (1 - cl(u / top) ** 3) : 0; bigN.position.set(0, Y + (fall ? drop + (who ? 0 : .3) : mix(-2.2, Math.min(1.5, WD.h - Hn - .3), back(u / .5))), fall ? -.7 : -1.4); if (pg) bigN.visible = false; if (fall) bigN.scale.multiplyScalar(1.1); if (fall && who) { const h2 = Hn * 1.1; who.root.position.x = 0; bigN.position.y = Y + drop + .02 + 1.1; }
-  look({ c: [0, Y + 1.7, -.2], w: pg ? 3.1 : b.k ? 2.7 : 3.6, h: 3.2, az: mix([.7, -.6, .1, .5, -.4][LOOK.gram], -.12, e) - u * .03, el: mix([.25, .5, .0, .06, -.15][LOOK.gram], -.02, e), fov: 38, hf: .47, wf: .98, sy: .55 }, t); if (b.k && u > top + (pg ? .9 : .55)) { const f = lead(b.k), q = seg(u, top + .55, L); look(near(f, { c: chase(f, .8), w: 1.15, h: 1.15, az: mix(-.5, -.15, eo(q)), el: -.2, fov: 40, sy: .62 }), t); bigN.position.set(0, Y + 2.15, f.root.position.z - 2.4); bigN.scale.multiplyScalar(Math.min(.62, 1.25 / bigN.w)); G.focus(f, .5); } else if (b.k) G.focus(lead(b.k), .4);
+  const o2 = other(u, top); look(o2 ? { c: [0, Y + 1.8, -.2], w: pg ? 2.7 : 2.3, h: 2.7, az: .5 - u * .06, el: .2, fov: 38, hf: .47, wf: .98, sy: .55 } : { c: [0, Y + 1.7, -.2], w: pg ? 3.1 : b.k ? 2.7 : 3.6, h: 3.2, az: mix([.7, -.6, .1, .5, -.4][LOOK.gram], -.12, e) - u * .03, el: mix([.25, .5, .0, .06, -.15][LOOK.gram], -.02, e), fov: 38, hf: .47, wf: .98, sy: .55 }, t); if (b.k && u > top + (pg ? .9 : .55)) { const f = lead(b.k), q = seg(u, top + .55, L); look(near(f, { c: chase(f, .8), w: 1.15, h: 1.15, az: mix(-.5, -.15, eo(q)), el: -.2, fov: 40, sy: .62 }), t); bigN.position.set(0, Y + 2.15, f.root.position.z - 2.4); bigN.scale.multiplyScalar(Math.min(.62, 1.25 / bigN.w)); G.focus(f, .5); } else if (b.k) G.focus(lead(b.k), .4);
   return () => { mark(); title(b.label, b.sub, u, { end: b.k && L - top > 1 ? top + .5 : 1e9 }); }; };
 
 // ---------- top list: columns like stairs, the camera climbs from the last place to the first

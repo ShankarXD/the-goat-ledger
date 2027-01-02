@@ -20,6 +20,7 @@ Strict: one line for each old line, same order, each at most {room} words longer
 """+'\n'.join(f"{i+1}. ({b['kind']}) {b.get('say','')}" for i,b in enumerate(B))+f"""
 
 hook = words on the first picture, at most 5 words and 26 letters, in normal writing (only names with a capital letter), now: {J['hook']}
+The last line (ask) is short, 4 to 9 words, and throws the question of the first line back with what is known now, so the film runs straight into its start again; never an empty "what did we forget?".
 ask = words on the last picture, at most 30 letters, ends with ?, now: {J['ask']}
 title = first line of the text under the film, at most 90 letters, now: {J['caption']['title']}"""
     a,m=jury.ask([dict(text=p)],jury._o(lines=dict(type='array',items=jury._s),hook=jury._s,ask=jury._s,title=jury._s),.8,big=True,wait=300);L=a['lines']
