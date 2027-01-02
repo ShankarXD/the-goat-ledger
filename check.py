@@ -21,7 +21,7 @@ def film(f):
     for b in B:
         k=b['kind'];s=b.get('say','');c=W.count(s);n+=c
         if k not in KINDS: A('kind '+k)
-        if c>(32 if k in('race','rank') else 26 if k=='duel' else 24): A(f'{k} says too much ({c}): '+s)
+        if c>(44 if k in('race','rank') else 38 if k=='duel' else 36): A(f'{k} says too much ({c}): '+s)
         if '{' in s or '  ' in s or re.search(r'\bNone\b(?! (has|came|of))',s) or re.search(r'\.\.|\?\?|\b(?!twenty)(\w+) \1\b(?!,)',s.replace('Boutros','')) and not re.search(r'that that|had had|very very',s): A('odd words: '+s)
         for x in ([b['who']] if isinstance(b.get('who'),str) else b.get('who') or [])+([b['club']] if b.get('club') else []):
             q=x if isinstance(x,str) else x['k']
@@ -46,7 +46,7 @@ def film(f):
         if k in('verdict',) and b['win'] and not has(b['win']): A('verdict')
         if k=='verdict' and len(b['line'])>28: A('line '+b['line'])
         if k=='reveal' and not has(b['k']): A('reveal')
-    if not 40<=n<=135: A(f'{n} words')
+    if not 40<=n<=195: A(f'{n} words')
     c=f['caption']
     if len(c['tags'].split())!=5 or len(c['title'])>100 or not c['text']: A('caption '+c['tags'])
     if re.search(r'\b(tag a|share (this|it)|follow (us|me|for)|save this|like (this (video|reel|post)|if))\b',c['text'].lower()): A('bait in the caption')

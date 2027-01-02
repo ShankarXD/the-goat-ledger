@@ -3,7 +3,7 @@ Wikipedia's page views, the sports news of its current events page and birthdays
 sentences of the fetched pages; everything it says is checked against these sentences, by rules and by a second, sceptical pass. What fails twice is dropped.
 snap/fresh.json = today's films (valid 48 h), snap/fresh_used.json = memory of all earlier reels. No key, no network, no luck: the year plan fills in."""
 import datetime as D,difflib,json,os,re,time,unicodedata,urllib.parse
-import sources as S,check,words as W,numcheck
+import sources as S,check,words as W,numcheck,jury
 import topics as Q
 try:
     from zoneinfo import ZoneInfo;NY=ZoneInfo('America/New_York')
@@ -178,7 +178,7 @@ RULES='''RULES
 - Only facts from the numbered sentences. Every number, name, date and claim in "say", "text", "label", "line" must be in the sentences you cite in that beat. A sum or difference is allowed if you add "calc":"146-126=20".
 - Never: deaths, injuries, illness, crime, scandals, betting, politics, religion, private life, family, insults, "better" without a number. Respect everybody.
 - The film goes out within two days: never say today, yesterday, tonight. "This week" is fine.
-- Voice: an excited friend who knows everything. American English, short, warm, a little funny, never like an ad. 6 to 16 words per line, 75 to 115 words in total. Say soccer, not football. Numbers in "say" as words.
+- Voice: an excited friend who knows everything. American English, short, warm, a little funny, never like an ad. 8 to 22 words per line, 130 to 160 words in total. Say soccer, not football. Numbers in "say" as words.
 - The first line must open a question that hurts not to know. The payoff comes in the last two beats before the ask. Something changes in every beat.
 - The subject himself (or the club) is on screen: in the hook, in most scenes and in the verdict. Every scene has at least one person in "who". Nobody appears who is not talked about.
 - A number needs its unit and meaning on screen: label + sub answer "how many of what, for whom", e.g. "YEARS OLD" + "LIVERPOOL'S YOUNGEST IN EUROPE". Pick numbers that make a jaw drop. No money amounts with decimals, no day counts.
@@ -226,7 +226,7 @@ Lately told (do not repeat subject, angle or structure):\n'''+'\n'.join(f"- {m['
         L=[i for i in a.get('ideas',[]) if isinstance(i,dict) and str(i.get('n','')).isdigit() and 1<=int(i['n'])<=len(H) and i.get('angle')];return L or None
     return ask(p,ok,.9,IDEAS,240,best=True) or []
 def write(x,i,A,complaints=None,old=None):
-    M=load(F2,[]);p=head()+f'''Write one film of 30 to 38 seconds.\nSUBJECT: {x['title']} ({x['desc']})\nIDEA: {i['angle']}\nSTRUCTURE: {i.get('structure','')}\n\nSENTENCES YOU MAY USE\n'''+'\n'.join(f'{a} {s}' for a,s,_ in A)+f'''\n\nKNOWN KEYS: {KEYS(x['sport'])}\n\n{SCHEMA}\n\n{SHOW}\n\n{RULES}\n- These hooks and first lines are used up: '''+' / '.join([m['hook']+': '+m['first'] for m in M[-14:]])+'''\n\nAnswer only with JSON: {"title":"max 26 letters, CAPITALS","hook":"same as the text of the hook beat","ask":"same as the text of the ask beat","cast":[people without a known key, each with "key"],"clubs":[clubs without a known key, each with "key"],"beats":[…],"caption":{"title":"a line people would search for, max 90 letters","text":"two or three sentences with the key fact and a real question, no engagement bait"},"look":"place that fits the subject or empty"}'''
+    M=load(F2,[]);p=head()+f'''Write one film of 50 to 60 seconds.\n{jury.CHAIN}\nSUBJECT: {x['title']} ({x['desc']})\nIDEA: {i['angle']}\nSTRUCTURE: {i.get('structure','')}\n\nSENTENCES YOU MAY USE\n'''+'\n'.join(f'{a} {s}' for a,s,_ in A)+f'''\n\nKNOWN KEYS: {KEYS(x['sport'])}\n\n{SCHEMA}\n\n{SHOW}\n\n{RULES}\n- These hooks and first lines are used up: '''+' / '.join([m['hook']+': '+m['first'] for m in M[-14:]])+'''\n\nAnswer only with JSON: {"title":"max 26 letters, CAPITALS","hook":"same as the text of the hook beat","ask":"same as the text of the ask beat","cast":[people without a known key, each with "key"],"clubs":[clubs without a known key, each with "key"],"beats":[…],"caption":{"title":"a line people would search for, max 90 letters","text":"two or three sentences with the key fact and a real question, no engagement bait"},"look":"place that fits the subject or empty"}'''
     if complaints: p+='\n\nYOUR LAST TRY\n'+json.dumps(old,ensure_ascii=False)+'\n\nWAS REJECTED. Repair exactly these points and keep the rest:\n- '+'\n- '.join(complaints[:14])
     return ask(p,lambda a:a if isinstance(tidy(a),dict) and isinstance(a.get('beats'),list) and len(a['beats'])>5 and all(isinstance(b,dict) for b in a['beats']) and isinstance(a.get('cast') or {},dict) and isinstance(a.get('clubs') or {},dict) else None,.6 if complaints else .95,FILM,240,best=True)
 def sceptic(f,cites,small=False):

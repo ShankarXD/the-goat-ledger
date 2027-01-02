@@ -97,7 +97,7 @@ jobs:
     needs: [start, render]
     if: ${{ !cancelled() && needs.start.result == 'success' && needs.start.outputs.id }}
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 210
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4

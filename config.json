@@ -3,9 +3,9 @@
  "graph_version": "v25.0",
  "timezone": "America/New_York",
  "gap_minutes": 115,
- "reel_lead_minutes": 110,
+ "reel_lead_minutes": 150,
  "card_lead_minutes": 45,
- "weekday": {"reels": ["12:00", "17:00", "21:00"], "cards": ["08:00", "14:30"]},
- "weekend": {"reels": ["10:00", "14:00", "18:00", "22:00"], "cards": ["08:00", "12:00"]},
- "seconds": [28, 45]
+ "weekday": {"reels": ["10:00", "13:00", "16:00", "19:00", "22:00"], "cards": ["07:30"]},
+ "weekend": {"reels": ["10:00", "13:00", "16:00", "19:00", "22:00"], "cards": ["07:30"]},
+ "seconds": [36, 62]
 }

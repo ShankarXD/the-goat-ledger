@@ -131,7 +131,7 @@ def prepare(dry=False,topic=None):
             for f in os.listdir('out'):
                 if f.startswith(i+'.'): os.remove('out/'+f)
             do([sys.executable,'topics.py','make',x['t'],i],600,ENTRY_NO=str(S['no']+1))
-            if x['t'] in S.get('judge',{}):
+            if 1:   # the chain of questions goes through every film; what the judge sent back follows his commands too
                 try: do([sys.executable,'orders.py',i],900)
                 except Exception as e: say('not written again:',repr(e)[:120])
             do([sys.executable,'say.py',i],1500)
@@ -213,7 +213,7 @@ class Boxes:
                 if x in('ERROR','EXPIRED'): say('  instagram refused a copy');s.box.remove(b);s.next=min(s.next,now())
             s.asked+=1;left=(until-now()).total_seconds()
             if left<=0 or(s.sent==3 and not s.box): return
-            sleep(min(left,20 if s.asked<8 else 60 if s.sent<3 else 150))
+            sleep(min(left,20 if s.asked<8 else 60 if s.sent<3 else 240))
 def ready_to_send(key,rec,**more):
     """Written down on GitHub BEFORE anything goes out, with the numbers of the uploads. A crash can then be cleared up exactly."""
     r=on_github()
@@ -225,17 +225,19 @@ def link_id():
     try: return G.retry(G.ig_id)
     except (G.Refused,G.Lost) as e: say('Instagram link not readable, Facebook goes on alone:',e);return ''
 jury_ready=lambda:bool(os.environ.get('GEMINI_API_KEY'))
-def judged(i,t,mp4,jpg,c):
+def judged(i,t,mp4,jpg,c,at=None):
     """search words into the caption, then the judge: under 90 the film stays here and is made again by his commands"""
     import learn
     J=json.load(open(f'out/{i}.json'))
     try: proof=learn.table([])
     except Exception: proof=''
-    m=dict(page='The GOAT Ledger',niche='animated soccer and US sports comparisons, records and debates',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(b.get('say') or '' for b in J.get('beats',[])),min=26,max=46,proof=proof)
+    m=dict(page='The GOAT Ledger',niche='animated soccer and US sports comparisons, records and debates',title=c['title'],caption=c['text'],tags=c['tags'],script=' '.join(b.get('say') or '' for b in J.get('beats',[])),min=46,max=62,proof=proof)
     try: v,k=jury.one(mp4,m,jpg)
     except jury.NoVerdict as e: say('no verdict, nothing goes out without one:',e);return None,c
     say(jury.show(v));c=dict(c,text=m['caption'],tags=m['tags'] if isinstance(m['tags'],str) else ' '.join(m['tags']));B=S.setdefault('judge',{})
-    if v['passed']: B.pop(t,None);return v['score'],c
+    if jury.ok(v,at,now()):
+        if not v['passed']: say(f"its time has come: the best there is goes out with {v['score']}")
+        B.pop(t,None);return v['score'],c
     q=B.setdefault(t,dict(tries=0));q.update(tries=q['tries']+1,score=v['score'],leaves=v['leaves_at'],commands=v['commands'],new=v['new']);[B.pop(x) for x in list(B)[:-60]];return False,c
 def finish(i,n,dry=False):
     W=json.load(open(f'out/{i}.slot.json'));key=W.pop('key')
@@ -247,7 +249,7 @@ def finish(i,n,dry=False):
     if not s or key in S['posts'] or S['sending']: say('Already done.');return
     try: mp4,jpg,c=film(i,n)
     except Exception as e: failed(key,f'film failed: {clean(repr(e))[:200]}',W['t'])
-    good,c=('by hand',c) if key.endswith('-r0') else judged(i,W['t'],mp4,jpg,c)   # by hand: a person has seen it
+    good,c=('by hand',c) if key.endswith('-r0') else judged(i,W['t'],mp4,jpg,c,max(s.at,last('at')+GAP))   # by hand: a person has seen it
     if not good: save(f"{W['t']}: "+('the judge had no time' if good is None else f"judge {S['judge'][W['t']]['score']}, sent back"));return
     goal=max(s.at,last('at')+GAP)
     if max(goal,t).date()!=s.day: say('Its day is over, it is let go.');return

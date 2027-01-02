@@ -7,7 +7,7 @@ import numpy as np,soundfile as sf
 import speech,score,numcheck
 SR=speech.SR
 MIN=dict(hook=1.6,intro=1.2,duel=3.5,count=2,rank=4,race=8,clue=2,wait=2.5,reveal=2,scene=2,verdict=2.5,ask=1.8)
-MAX=dict(hook=3.2,intro=2.5,duel=6,count=4,rank=9,race=14,clue=4,wait=3.6,reveal=4,scene=5,verdict=4.6,ask=3)
+MAX=dict(hook=4.4,intro=4,duel=8.6,count=6.4,rank=11.5,race=17,clue=6,wait=3.6,reveal=5.4,scene=7.4,verdict=6.6,ask=4.2)
 LEAD=dict(hook=.18,duel=.42,wait=.2,rank=.4,race=.3,reveal=0,verdict=.2,intro=.2)            # quiet before the voice
 TAIL=dict(hook=.14,duel=.55,wait=.3,rank=.7,race=.3,reveal=1.1,verdict=1.3,ask=.5,count=.6,clue=.35)   # time to look after it
 plain=lambda s:re.sub(r'[^a-z0-9 ]','',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode())
@@ -160,13 +160,13 @@ def schedule(J,T,C):
     B=J['beats'];b0=J['bpm'];cand=[]
     for sq in(1.,.6,.3):
         for sp in(1.,1.05,1.1,1.15):
-            for db_ in(0,3,-3,6,-6): D,o=layout(J,T,C,sp,b0+db_,sq);cand.append((max(0,D-38.8)*10+max(0,31-D)*.6+(sp-1)*14+(1-sq)*2+abs(db_)*.08,sp,b0+db_,D,o))
+            for db_ in(0,3,-3,6,-6): D,o=layout(J,T,C,sp,b0+db_,sq);cand.append((max(0,D-59)*10+max(0,48-D)*.6+(sp-1)*14+(1-sq)*2+abs(db_)*.08,sp,b0+db_,D,o))
     _,sp,bpm,D,o=min(cand,key=lambda c:c[0]);U=60/bpm*J['unit'];pay=payoff(B)
     order=[pay]+[i for k in('duel','rank','count','race','reveal','verdict','scene','clue','ask','intro') for i,b in enumerate(B) if b['kind']==k and i!=pay];slack=0
-    while D<30.6 and slack<4: # too short: give the pictures more time, the best places first
+    while D<46 and slack<4: # too short: give the pictures more time, the best places first
         grown=False
         for i in order:
-            if D<30.6 and o[i]['t1']-o[i]['t0']+U<=MAX[B[i]['kind']]+((0,.35,.9)[slack] if slack<3 else 3 if B[i]['kind']=='race' else 1.3): shift(o,i,U);D+=U;grown=True
+            if D<46 and o[i]['t1']-o[i]['t0']+U<=MAX[B[i]['kind']]+((0,.35,.9)[slack] if slack<3 else 3 if B[i]['kind']=='race' else 1.3): shift(o,i,U);D+=U;grown=True
         slack+=not grown
     return sp,bpm,D,o
 def stretch(x,sp):
