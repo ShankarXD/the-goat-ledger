@@ -379,7 +379,7 @@ def main(force=False):
         if x['dos']: H.append(x)
         else: print('  nothing to tell about',x['title'])
         if len(H)>=11: break
-    print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=len([m for m in keep if m['day']==day]);seen=set();us=0;away=0;long=600 if QUICK else 1700
+    print('hot:',', '.join(f"{x['title']} x{x['jump']:.1f}" for x in H));I=ideas(H);made=len([m for m in keep if m['day']==day]);seen=set();us=0;away=0;long=600 if QUICK else 2700
     for n,i in enumerate(I[:TRIES]):
         x=H[int(i['n'])-1]
         if made>=WANT or time.time()-t0>long or CALLS[0]>40: break
@@ -388,7 +388,7 @@ def main(force=False):
         try: f,e=one(x,i,n)
         except Exception as z: f,e=None,[repr(z)[:120]]
         if not f and e and ('usable' in e[0] or 'opinion' in e[0]): away+=1;print('  no writer free for',x['title'])
-        if away>1: break
+        if away>2: break
         if not f:
             print('  dropped:',x['title'],'|',' | '.join(e)[:260])
             if len(e)>1 or 'usable' not in e[0] and 'opinion' not in e[0]: out.append(x['title']);dump(F1,J)   # not again today; when only the model was away, it may come back

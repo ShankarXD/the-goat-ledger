@@ -10,7 +10,7 @@ concurrency: {group: "${{ inputs.test && format('test-{0}', github.run_id) || 'f
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ inputs.test && github.ref || 'main' }}"}

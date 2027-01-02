@@ -30,8 +30,8 @@ def ask(prompt,ok,budget=65,temp=.9,schema=None,patient=0,small=False,best=False
     if not KEY: return None
     t0=time.time();end=t0+budget;z=sorted([m for m in models() if re.fullmatch(r'gemini-\d+(\.\d+)?-flash(-lite)?',m)],key=lambda m:-float(re.search(r'\d+(\.\d+)?',m)[0]))
     full=[m for m in z if 'lite' not in m];lite=[m for m in z if 'lite' in m];every=(lite[:2]+full[:3] if small else full[:2]+lite[:2]+full[2:3]) or ['gemini-flash-latest','gemini-2.5-flash'];empty=0
-    wide=[m for m in('gemma-4-31b-it','gemini-4-helium','gemma-4-26b-a4b-it') if m in models()]   # write well and have far more free questions
-    every=(wide[:1]+every) if small else every[:2]+wide+every[2:]
+    wide=[m for m in('gemini-4-helium','gemma-4-31b-it','gemma-4-26b-a4b-it') if m in models()]   # write well and have far more free questions
+    every=(wide[1:2]+wide[:1]+every) if small else every[:2]+wide+every[2:]
     if best: every=(full[:3]+wide) or every;patient=min(patient,100);budget=max(budget,420);end=t0+budget   # rather no answer than one from a small model
     while True:
         early=patient and time.time()-t0<patient and any(PAUSE.get(m,0)<t0+patient for m in full[:3]);L=full[:3] if early else every
