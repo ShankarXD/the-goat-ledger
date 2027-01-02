@@ -1,6 +1,6 @@
 {
 "start": "2026-12-31T09:28:45-05:00",
-"no": 7,
+"no": 8,
 "cards": 4,
 "posts": {
 "2026-12-31-r0": {
@@ -134,6 +134,23 @@
 "at": "2027-01-02T07:30:01-05:00",
 "ig": "18166411675502265",
 "igat": "2027-01-02T07:30:17-05:00"
+},
+"2027-01-02-r1": {
+"t": "duel:jordan:kobe",
+"f": "duel",
+"s": "nba",
+"w": [
+"jordan",
+"kobe"
+],
+"no": 8,
+"judge": 90,
+"fb": "1892645418403217",
+"at": "2027-01-02T10:00:01-05:00",
+"igbox": [
+"17921029155286649"
+],
+"boxed": "2027-01-02T09:28:12-05:00"
 }
 },
 "bad": {
@@ -143,31 +160,7 @@
 ]
 },
 "tries": {},
-"sending": {
-"key": "2027-01-02-r1",
-"rec": {
-"t": "duel:jordan:kobe",
-"f": "duel",
-"s": "nba",
-"w": [
-"jordan",
-"kobe"
-],
-"no": 8,
-"judge": 90
-},
-"at": "2027-01-02T10:00:00-05:00",
-"cap": {
-"title": "Michael Jordan vs Kobe Bryant: who has the bigger numbers?",
-"text": "Michael Jordan vs Kobe Bryant: who has the bigger numbers?\n\nFive rounds: Career assists, Points per game, Career rebounds, Finals MVPs, MVP awards. It is 2-2 before the last one.\n\nWhich number did we forget?\n\nNumbers: Wikipedia, January 2027.\n\nThis nba player stats comparison fuels the basketball goat debate through numbers.",
-"tags": "#nba #basketball #comparison #animation #sports"
-},
-"v": "1892645418403217",
-"box": [
-"17921029155286649"
-],
-"boxed": "2027-01-02T09:28:12-05:00"
-},
+"sending": null,
 "pause": null,
 "judge": {}
 }
