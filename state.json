@@ -136,6 +136,13 @@
 ]
 },
 "tries": {},
-"sending": null,
+"sending": {
+"key": "2027-01-02-c1",
+"rec": {
+"t": "k:donovan:henry:r9"
+},
+"at": "2027-01-02T07:30:00-05:00",
+"text": "Landon Donovan, Thierry Henry, Ronaldo Nazário. Three legends, one place in your team.\n\nWho stays, and why?\n\nNumbers: Wikipedia.\n\n#Donovan #Henry #soccer #football #sportshistory"
+},
 "pause": null
 }
